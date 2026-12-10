@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素材中心 · 分享行为数据看板</title>
+<meta name="description" content="素材中心分享行为数据看板演示：预览、下载、附件选用与分享传播分析。">
+<style>
+  :root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#303133;background:#f4f6f9;font-size:14px;--line:#e4e7ed;--muted:#606b7b;--blue:#1870d2;--green:#25834b}
+  *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .layout{max-width:1460px;margin:auto;padding:22px 26px 40px}.breadcrumb{color:var(--muted);margin:0 0 15px}.page,.panel,.metric{background:#fff;border:1px solid var(--line);border-radius:6px}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px 12px}h1,h2,p{margin:0}h1{font-size:24px;color:#1f2937}h2{font-size:16px;color:#1f2937}.muted,.note,.footer{color:var(--muted);font-size:13px}.head-actions,.actions,.filters,.tabs,.subtabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tabs{padding:0 22px;border-bottom:1px solid var(--line);gap:24px}.tabs button,.subtabs button{padding:13px 2px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted)}.tabs .active,.subtabs .active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+  .filters{padding:16px 22px 12px;align-items:end}.filters label{display:grid;gap:6px;font-size:12px;color:var(--muted)}.filters label[hidden]{display:none}.date{display:flex;align-items:center;gap:6px}
+  input,select,.btn{height:34px;padding:0 10px;border:1px solid #d3d8e2;border-radius:4px;background:#fff;color:#303133}input[type=date]{width:141px}select{max-width:182px}.btn:hover,.link:hover{color:var(--blue);border-color:#b3d8ff}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#206a3e;color:#fff}.footnote{padding:0 22px 14px;min-height:31px}
+  #company:disabled,#department:disabled{background-color:#eef1f5;border-color:#dce1e9;color:#6b7280;cursor:not-allowed;opacity:1}
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+  .metric{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;min-width:0;text-align:left;color:inherit}
+  .metric:hover,.metric:focus-visible{border-color:#8ab6ea;background:#f8fbff}
+  .metric-label{font-size:13px;line-height:1.4;color:var(--muted)}
+  .metric strong{font-size:30px;line-height:1.1;color:#17263c;font-variant-numeric:tabular-nums}
+  .metric-action{margin-top:auto;padding-top:2px;color:var(--blue);font-size:12px;line-height:1.4}
+  .metric:hover .metric-action,.metric:focus-visible .metric-action{text-decoration:underline}
+  .panels{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.panel{min-width:0}#content>.panel:first-child{margin-top:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 16px}.panel-head select{height:29px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th,td{padding:11px 12px;border-top:1px solid #ebeef5}th{background:#f5f7fa;color:#4b576a;font-weight:600;font-size:13px}tbody tr:hover{background:#f7fbff}.link{background:none;border:0;padding:0;color:var(--blue);text-align:left}.number{text-align:right;font-variant-numeric:tabular-nums}.empty{text-align:center;color:var(--muted);padding:32px}.footer{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .chart{padding:6px 12px 10px;min-width:0}.chart svg{display:block;width:100%;height:auto}.chart text{font-family:inherit;fill:#606b7b;font-size:12px}.chart-range{padding:0 16px 6px;line-height:1.7}.dot{display:inline-block;background:#428de3;width:8px;height:8px;border-radius:50%;margin:0 5px 0 10px}.dot.download{background:#32935b}.trend-data{margin:0 16px 16px}.trend-data summary{color:var(--blue);cursor:pointer;padding:6px 0}.scope-note{padding:0 22px 14px;line-height:1.7}.panel-note{padding:0 16px 12px;line-height:1.7}.attachment-nav{padding:0 16px}.attachment-section{display:grid;gap:14px}.compare-row{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px;margin:9px 0;font-size:12px}.compare-track{height:10px;border-radius:3px;background:#eef2f7;overflow:hidden}.compare-fill{height:100%;background:#428de3}.compare-fill.previous{background:#32935b}.comparison-change{font-size:20px;color:#243c5a;margin:10px 0 2px;font-variant-numeric:tabular-nums}.comparison-item{min-width:0}.comparison-item h3{line-height:1.6}.panel-head .actions label{font-size:12px;color:var(--muted)}
+  dialog{border:1px solid var(--line);border-radius:7px;width:min(1000px,calc(100% - 28px));padding:0;max-height:88vh;color:inherit}dialog::backdrop{background:#15243d60}.dialog-body{padding:0 20px 20px}.dialog-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;z-index:1}.dialog-context{margin:12px 0}.dialog-stats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.subtabs{margin-bottom:12px}
+  .guide-nav{position:sticky;top:67px;z-index:1;background:#fff;border-bottom:1px solid var(--line);gap:18px;padding-top:2px}
+  .guide-section{margin-top:16px}.guide-section h3{font-size:14px;margin:0 0 8px}
+  .guide-list{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .guide-row{display:grid;grid-template-columns:minmax(150px,24%) minmax(0,1fr);line-height:1.65}
+  .guide-row+.guide-row{border-top:1px solid var(--line)}.guide-row dt,.guide-row dd{margin:0;padding:9px 12px;overflow-wrap:anywhere}
+  .guide-row dt{background:#f5f7fa;font-weight:600}.guide-row dd{color:#334155}
+  @media(max-width:600px){.guide-nav{gap:4px 14px}.guide-nav button{padding:7px 2px}.guide-row{grid-template-columns:minmax(0,1fr)}}
+  .comparison-dates{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 16px 14px}.comparison-dates span{display:flex;align-items:center;gap:7px}.comparison-key{display:inline-block;width:9px;height:9px;border-radius:50%;background:#428de3}.comparison-key.previous{background:#32935b}.comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 16px 18px}.comparison-item h3{margin:0 0 10px;font-size:13px;font-weight:600}
+  #content > .panel + .panel{margin-top:14px}
+  .overview-layout{display:grid;gap:14px}.overview-layout .panels{margin-bottom:0}
+  .sort-heading{display:inline-flex;align-items:center;gap:7px}.sort-control{display:inline-flex;flex-direction:column}.sort-direction{display:grid;place-items:center;width:16px;height:10px;padding:0;border:0;background:transparent;color:#aeb7c4}.sort-direction::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent}.sort-direction[data-sort-direction="asc"]::after{border-bottom:4px solid currentColor}.sort-direction[data-sort-direction="desc"]::after{border-top:4px solid currentColor}.sort-direction[aria-pressed="true"],.sort-direction:hover{color:#ed694f}.sort-direction:focus-visible{position:relative;z-index:1;outline-offset:0}
+  .overview-tables{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.overview-attachments th:nth-last-child(-n+2),.overview-attachments td:nth-last-child(-n+2){text-align:right;font-variant-numeric:tabular-nums}.overview-attachments tbody tr:nth-child(even):not(:hover){background:#fafbfd}
+  .attachment-leaders .panel-head{border-bottom:1px solid var(--line)}.attachment-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .attachment-highlight{min-width:0;padding:12px 16px 14px}.attachment-highlight+.attachment-highlight{border-left:1px solid var(--line)}.attachment-highlight h3{margin:0 0 5px;padding:0 7px;color:#536178;font-size:13px;font-weight:500}
+  .attachment-leader-link{display:grid;grid-template-columns:minmax(0,1fr) auto 10px;align-items:center;gap:10px;width:100%;min-height:50px;padding:5px 7px;border:0;border-radius:5px;background:transparent;color:inherit;text-align:left}
+  button.attachment-leader-link:hover{background:#f4f8fd}.attachment-leader-file{display:grid;gap:4px;min-width:0}.attachment-leader-file strong,.attachment-leader-file .note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.attachment-leader-file strong{font-size:15px;color:var(--blue);font-weight:600}
+  .attachment-leader-count{display:flex;align-items:baseline;gap:5px;padding:5px 9px;border:1px solid #e3ecfa;border-radius:5px;background:#f1f6fd;color:#214d85;white-space:nowrap;font-size:12px}.attachment-leader-count strong{font-size:19px;font-variant-numeric:tabular-nums}.attachment-leader-arrow{color:var(--blue);font-size:18px}.attachment-leader-empty{display:flex;color:var(--muted);font-size:13px}
+  @media(max-width:760px){.attachment-highlights{grid-template-columns:1fr}.attachment-highlight+.attachment-highlight{border-left:0;border-top:1px solid var(--line)}}
+  .metrics.overview-sharing{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 16px 14px;gap:10px}.overview-sharing .metric{padding:11px 13px}.overview-sharing .metric strong{font-size:25px}
+  @media(max-width:1000px){.layout{padding:14px}.panels{grid-template-columns:1fr}}
+  @media(max-width:620px){.head,.footer{align-items:flex-start;flex-direction:column}.tabs,.filters,.head{padding-left:12px;padding-right:12px}.tabs{gap:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.comparison-grid{grid-template-columns:1fr}.comparison-item+.comparison-item{border-top:1px solid var(--line);padding-top:12px}.panel-head{flex-wrap:wrap}.scope-note{padding-left:12px;padding-right:12px}.chart text{font-size:14px}.filters label{max-width:100%;min-width:0}.date input{min-width:0;width:min(141px,calc((100vw - 95px)/2))}}
+</style>
+</head>
+<body>
+<main class="layout">
+  <p class="breadcrumb">素材中心 / 数据看板</p>
+  <section class="page" aria-label="看板筛选">
+    <header class="head">
+      <div><h1>分享行为数据看板</h1><p class="note" style="margin-top:6px">客户演示版 · 示例数据，日期随演示当天更新</p></div>
+      <div class="head-actions"><button type="button" class="btn" id="guide">指标口径</button><button type="button" class="btn" id="export">导出当前表</button></div>
+    </header>
+    <nav class="tabs" id="navigation" aria-label="统计视图"></nav>
+    <form class="filters" id="filters">
+      <label id="period-filter">快捷日期<select id="period"></select></label>
+      <label>日期范围<span class="date"><input id="start" type="date" aria-label="开始日期" required><span>至</span><input id="end" type="date" aria-label="结束日期" required></span></label>
+      <label id="role-filter"><span id="role-label">人员类型</span><select id="role"></select></label>
+      <label id="company-filter"><span id="company-label">企业</span><select id="company"></select></label>
+      <label><span id="department-label">部门</span><select id="department"></select></label>
+      <label>素材分类<select id="category"></select></label>
+      <div class="actions"><button class="btn primary">查询数据</button><button type="button" class="btn" id="reset">重置</button></div>
+    </form>
+    <p class="footnote note" id="range" aria-live="polite"></p>
+    <p class="scope-note note">统计分享页的预览发起与下载地址发放。历史数据按行为人当前有效状态、当前组织及素材分类统计；全部数据仅用于演示。</p>
+  </section>
+  <div id="content"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <header class="panel-head dialog-head"><h2 id="dialog-title"></h2><div class="actions"><button class="btn" type="button" id="back" hidden>返回上一级</button><button class="btn" type="button" id="close">关闭</button></div></header>
+  <div class="dialog-body" id="detail"></div>
+</dialog>
+<script>
+  const tabs = { overview:"总览", employee:"员工", dealer:"经销商销售", company:"企业与部门", material:"素材", attachment:"附件", shares:"分享传播" };
+  const fixedRoles = { employee:"员工", dealer:"经销商销售" };
+  const comparisonPeriods = { month:"本月对比上月", quarter:"本季度对比上一季度", year:"本年对比上一年" };
+  const periods = { "":"自定义", week:"本周", month:"本月", quarter:"本季度", year:"本年", previousYear:"上一年" };
+  const filters = ["start","end","role","company","department","category"];
+  let exampleToday = "2026-11-22";
+  const defaultFilters = { start:"2026-10-24", end:exampleToday, role:"", company:"", department:"", category:"" };
+  const $ = id => document.getElementById(id);
+  const people = [
+    { id:"p1", name:"林晨", role:"员工", company:"本公司", department:"品牌市场部", is_del:1, is_frozen:1, deleted_at:0 },
+    { id:"p2", name:"周妍", role:"员工", company:"本公司", department:"渠道运营部", is_del:1, is_frozen:1, deleted_at:0 },
+    { id:"p3", name:"陈磊", role:"经销商销售", company:"华东建材", department:"工程销售部", status:1, deleted_at:0 },
+    { id:"p4", name:"赵雪", role:"经销商销售", company:"华东建材", department:"零售业务部", status:1, deleted_at:0 },
+    { id:"p5", name:"黄涛", role:"经销商销售", company:"南方空间", department:"工程销售部", status:1, deleted_at:0 },
+    { id:"p6", name:"匿名访客", role:"外部访客", company:"", department:"" }
+  ];
+  function countsInDashboard(person) {
+    if (person.role === fixedRoles.employee) {
+      return person.is_del === 1 && person.is_frozen === 1 && person.deleted_at === 0;
+    }
+    if (person.role === fixedRoles.dealer) {
+      return person.status === 1 && person.deleted_at === 0;
+    }
+    return true;
+  }
+  const assets = [
+    { id:"M101", name:"模块地毯产品手册", category:"产品资料", child:"产品手册", files:["模块地毯手册.pdf","产品色卡.jpg"] },
+    { id:"M102", name:"办公空间案例合集", category:"项目案例", child:"办公空间", files:["办公空间案例.pdf","案例效果图.jpg","项目视频.mp4"] },
+    { id:"M103", name:"地面铺装施工指引", category:"技术资料", child:"施工规范", files:["施工指引.pdf","安装演示.mp4"] },
+    { id:"M104", name:"商用地材选型指南", category:"产品资料", child:"选型指南", files:["选型指南.pdf","选型列表.xlsx"] },
+    { id:"M105", name:"酒店公共区参考案例", category:"项目案例", child:"酒店空间", files:["酒店案例.pdf"] }
+  ];
+  const shareLinks = [
+    {id:"S101",name:"地材选型资料包",publisher:people[0],selectedOn:"2026-10-21",assets},
+    {id:"S102",name:"工程项目选材与安装资料",publisher:people[2],selectedOn:"2026-10-25",assets:[assets[2],assets[3]]},
+    {id:"S103",name:"酒店项目参考资料",publisher:people[4],selectedOn:"2026-11-01",assets:[assets[4],assets[1]]},
+    {id:"S104",name:"渠道培训配套资料",publisher:people[1],selectedOn:"2026-11-04",assets:[assets[0],assets[2]]},
+    {id:"S105",name:"零售门店地材选型资料",publisher:people[3],selectedOn:"2026-11-22",assets:[assets[3]]}
+  ];
+  const events = [];
+  const shareOpens = [];
+  const activityDays = [0,0,1,3,4,5,7,7,8,10,11,12,13,14,14,15,15,16,16,17,17,18,19,20,22,23,24,26,28,29,29];
+  for (let index = 0; index < 63; index++) {
+    const date = new Date(Date.UTC(2026,9,24 + activityDays[index % activityDays.length])).toISOString().slice(0,10);
+    const person = people[(index + Math.floor(index / 4)) % people.length];
+    const asset = assets[(index * 3 + Math.floor(index / 4)) % assets.length];
+    const fromShare = person.role === "外部访客" || index % 4 === 0;
+    const link = fromShare && shareLinks.slice(0,4).findLast(item => item.publisher !== person && item.selectedOn <= date && item.assets.includes(asset));
+    if (!link) continue;
+    const hour = String(8 + index % 9).padStart(2,"0");
+    shareOpens.push({link,person,date,time:date + " " + hour + ":08"});
+    const add = (kind, minute, file) => events.push({date,time:date + " " + hour + ":" + minute,person,asset,kind,file,link});
+    if (index % 4 !== 1) add("preview","12",asset.files[index % asset.files.length]);
+    if (index % 3 === 0) {
+      add("download","15",asset.files[0]);
+      if (index % 2 === 0 && asset.files.length > 1) add("download","15",asset.files[1]);
+    }
+  }
+  shareOpens.push({link:shareLinks[0],person:people[2],date:"2026-11-22",time:"2026-11-22 15:30"});
+  shareOpens.push({link:shareLinks[1],person:people[5],date:"2026-11-22",time:"2026-11-22 16:05"});
+  shareOpens.push({link:shareLinks[1],person:{id:"",name:"身份未知",role:"未知"},date:"2026-11-22",time:"2026-11-22 16:20"});
+
+  // 已失效人员仍有历史记录，用于核对各视图的统计范围。
+  const historicalPeople = [
+    { id:"p7", name:"何敏", role:"员工", company:"本公司", department:"培训支持部", is_del:1, is_frozen:2, deleted_at:0 },
+    { id:"p8", name:"郑岚", role:"员工", company:"本公司", department:"渠道运营部", is_del:2, is_frozen:1, deleted_at:0 },
+    { id:"p9", name:"陆诚", role:"经销商销售", company:"海西建材", department:"工程销售部", status:1, deleted_at:Date.parse("2026-11-23T00:00:00+08:00") / 1000 },
+    { id:"p10", name:"孟楠", role:"经销商销售", company:"华东建材", department:"工程销售部", status:2, deleted_at:0 }
+  ];
+  people.push(...historicalPeople);
+  for (const person of historicalPeople) {
+    const link = shareLinks[0];
+    const asset = assets[0];
+    const source = {date:exampleToday,person,link,asset};
+    shareOpens.push({...source,time:exampleToday + " 17:00"});
+    events.push({...source,kind:"download",time:exampleToday + " 17:02",file:asset.files[0]});
+  }
+  const oldPublisherLink = {id:"S106",name:"工程项目资料存档",publisher:historicalPeople[3],selectedOn:"2026-11-06",assets:[assets[0]]};
+  shareLinks.push(oldPublisherLink);
+  shareOpens.push({link:oldPublisherLink,person:people[0],date:exampleToday,time:exampleToday + " 17:10"});
+
+  const exampleLink = shareLinks[0];
+  const exampleFile = assets[0].files[0];
+  const leadVisitor = {id:"p11",name:"刘倩",role:"会员"};
+  const nextVisitor = {id:"p12",name:"吴启",role:"外部访客"};
+  shareOpens.push(
+    {link:exampleLink,person:leadVisitor,date:exampleToday,time:exampleToday + " 15:35",source:people[2]},
+    {link:exampleLink,person:nextVisitor,date:exampleToday,time:exampleToday + " 15:46",source:leadVisitor}
+  );
+  const memberAction = {link:exampleLink,date:exampleToday,person:leadVisitor,asset:assets[0],file:exampleFile};
+  events.push(
+    {...memberAction,time:exampleToday + " 15:41",kind:"preview"},
+    {...memberAction,time:exampleToday + " 15:42",kind:"download"}
+  );
+  const shareLeads = [
+    {link:exampleLink,person:leadVisitor,date:exampleToday,time:exampleToday + " 15:40"}
+  ];
+  for (const [index,date] of ["2025-11-12","2026-07-16","2026-08-06","2026-10-12","2026-10-19"].entries()) {
+    const asset = assets[index % assets.length];
+    const link = {id:"H" + index,name:"往期分享 · " + asset.name,publisher:people[(index + 1) % 5],selectedOn:date,assets:[asset]};
+    shareLinks.push(link);
+    const source = {date,person:people[index],asset,link};
+    shareOpens.push({...source,time:date + " 10:00"});
+    events.push({...source,kind:"download",time:date + " 10:05",file:asset.files[0]});
+  }
+  // 演示数据整体平移到北京时间今天，保持记录之间的时间关系。
+  const today = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const fixtureOffset = new Date(today) - new Date(exampleToday);
+  const shiftDate = value => new Date(new Date(value).getTime() + fixtureOffset).toISOString().slice(0,10);
+  for (const link of shareLinks) link.selectedOn = shiftDate(link.selectedOn);
+  for (const person of people) if (person.deleted_at > 0) person.deleted_at += fixtureOffset / 1000;
+  for (const collection of [events,shareOpens,shareLeads]) {
+    collection.forEach((event,index) => {
+      event.date = shiftDate(event.date);
+      event.time = shiftDate(event.time.slice(0,10)) + event.time.slice(10);
+      event.id = (collection === events ? "file-" : collection === shareOpens ? "visit-" : "lead-") + index;
+    });
+  }
+  defaultFilters.start = shiftDate(defaultFilters.start);
+  defaultFilters.end = exampleToday = today;
+  const selections = shareLinks.flatMap(link => link.assets.flatMap(asset => asset.files.map(file => ({
+    id:JSON.stringify(["selection",link.id,asset.id,file]),
+    date:link.selectedOn,time:link.selectedOn + " 09:00",kind:"select",person:link.publisher,asset,file,link
+  }))));
+  const shareViews = { links:"分享链接", files:"分享附件统计", users:"用户追踪", chain:"传播链路" };
+  const linkScopes = { period:"本期发布或有行为",active:"本期有行为",all:"截至结束日全部链接" };
+
+  const unique = values => new Set(values).size;
+  const labels = { preview:"分享页预览发起", download:"发放下载地址", select:"发布链接时选用" };
+  const state = { view:"overview", period:"", comparePeriod:"month", applied:{...defaultFilters}, organization:{}, shareFilters:{role:"",company:"",department:""}, shareView:"links", linkScope:"period", attachmentView:"behavior", detail:null, stack:[], page:1 };
+  const personKey = person => person.id === "" || person.id == null ? "" : JSON.stringify([person.role,String(person.id)]);
+  function uniqueEvents(rows) {
+    const seen = new Set();
+    return rows.filter(event => {
+      if (!event.id) return true;
+      if (seen.has(event.id)) return false;
+      seen.add(event.id);
+      return true;
+    });
+  }
+  const tableSorts = new Map();
+  const escape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+  const options = (control, items) => $(control).innerHTML = items.map(([val,label]) => '<option value="' + escape(val) + '">' + escape(label) + '</option>').join("");
+  const all = (label,values) => [["",label], ...[...new Set(values)].map(item => [item,item])];
+  options("category",[["","全部分类"],...new Map(assets.flatMap(a => [[a.category,a.category],[a.category + "/" + a.child,"　" + a.child]])).entries()]);
+  options("period",Object.entries(periods));
+  const organizationScope = () => state.view === "shares" ? state.shareFilters : fixedRoles[state.view] ? (state.organization[state.view] ||= {company:"",department:""}) : state.applied;
+  const filterPeople = () => state.view === "shares" ? shareLinks.map(link => link.publisher) : people.filter(countsInDashboard);
+  function departments() {
+    const company = $("company").value;
+    const role = $("role").value;
+    const peopleInScope = filterPeople().filter(p => (!role || p.role === role) && (!company || p.company === company) && p.department);
+    const count = new Set(peopleInScope.map(p => p.company)).size;
+    const fields = new Map(peopleInScope.map(p => [p.company + "/" + p.department, (count > 1 ? p.company + " / " : "") + p.department]));
+    options("department",[["","全部部门"], ...fields.entries()]);
+    $("department").disabled = fields.size === 0;
+  }
+  function loadOrganizations(company,department) {
+    const role = $("role").value;
+    const companies = filterPeople().filter(p => !role || p.role === role).map(p => p.company).filter(Boolean);
+    const items = role === "员工" ? [["本公司","本公司"]] : all(role === "经销商销售" ? "全部经销商" : "全部企业",companies);
+    options("company",items);
+    $("company").value = items.some(([value]) => value === company) ? company : items[0][0];
+    $("company").disabled = items.length === 1;
+    departments();
+    if ([...$("department").options].some(option => option.value === department)) $("department").value = department;
+  }
+  function loadViewFilters() {
+    const sharing = state.view === "shares";
+    const role = fixedRoles[state.view];
+    const items = [["",sharing ? "全部分享人" : "全部人员"],["员工","员工"],["经销商销售","经销商销售"]];
+    if (!sharing) items.push(["会员","会员"],["外部访客","外部访客"]);
+    options("role",items);
+    $("role").value = role || (sharing ? state.shareFilters.role : state.applied.role);
+    $("role-filter").hidden = Boolean(role);
+    const selecting = state.view === "attachment" && state.attachmentView === "selection";
+    $("role-label").textContent = sharing ? "分享人类型" : selecting ? "选用人类型" : "人员类型";
+    $("company-filter").hidden = state.view === "employee";
+    $("company-label").textContent = sharing ? "分享人企业" : selecting ? "选用人企业" : state.view === "dealer" ? "经销商企业" : "企业";
+    $("department-label").textContent = sharing ? "分享人部门" : selecting ? "选用人部门" : state.view === "employee" ? "员工部门" : state.view === "dealer" ? "经销商部门" : "部门";
+    $("period-filter").hidden = state.view !== "overview";
+    $("period").value = state.period;
+    const {company,department} = organizationScope();
+    loadOrganizations(company,department);
+    const scope = organizationScope();
+    scope.company = $("company").value;
+    scope.department = $("department").value;
+  }
+  function loadFilters() {
+    $("end").setCustomValidity("");
+    for (const key of ["start","end","category"]) $(key).value = state.applied[key];
+    loadViewFilters();
+  }
+  function selectedEvents(start = state.applied.start,end = state.applied.end,source = events) {
+    const f = state.applied;
+    const role = fixedRoles[state.view] || f.role;
+    const {company,department} = organizationScope();
+    return uniqueEvents(source).filter(({date,person,asset}) => date >= start && date <= end && countsInDashboard(person) &&
+      (!role || person.role === role) &&
+      (!company || person.company === company) &&
+      (!department || person.company + "/" + person.department === department) &&
+      (!f.category || asset.category === f.category || asset.category + "/" + asset.child === f.category));
+  }
+  function summarize(rows) {
+    rows = uniqueEvents(rows);
+    const downloads = rows.filter(e => e.kind === "download");
+    return {
+      downloads:downloads.length, downloaders:unique(downloads.map(e => personKey(e.person)).filter(Boolean)),
+      previews:rows.filter(e => e.kind === "preview").length
+    };
+  }
+  function group(rows, field) {
+    const groups = new Map();
+    for (const e of rows) {
+      const key = field === "person" ? personKey(e.person) : field === "company" ? (e.person.company || "归属未知")
+        : field === "department" ? (e.person.department || "归属未知") : field === "material" ? e.asset.id
+        : e.file;
+      if (!key) continue;
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(e);
+    }
+    return [...groups].map(([key, rows]) => ({key,rows,count:summarize(rows)}));
+  }
+  const button = (label,kind,key) => '<button class="link" data-kind="' + kind + '" data-key="' + escape(key) + '">' + escape(label) + '</button>';
+  let tableForExport, companyExport;
+  function table(headers, records, pageNumber,{pageField="metric-page",exportTo,rawRows} = {}) {
+    const detail = state.detail;
+    const tableId = JSON.stringify([state.view,state.view === "shares" ? state.shareView : "",detail?.kind,detail?.key,detail?.active,headers]);
+    const sort = tableSorts.get(tableId);
+    const order = records.map((_,index) => index);
+    if (sort) {
+      const numericValue = index => {
+        const value = String((rawRows || records)[index][sort.column]).replace(/%$/,"").trim();
+        return value === "" ? NaN : Number(value);
+      };
+      order.sort((a,b) => {
+        const first = numericValue(a);
+        const second = numericValue(b);
+        if (!Number.isFinite(first)) return Number.isFinite(second) ? 1 : 0;
+        if (!Number.isFinite(second)) return -1;
+        return sort.direction === "asc" ? first - second : second - first;
+      });
+    }
+    if (exportTo) {
+      const report = {headers,rows:order.map(index => rawRows[index])};
+      if (exportTo === "company") companyExport = report;
+      else tableForExport = report;
+    }
+    const pages = Math.max(1,Math.ceil(records.length / perPage));
+    const current = Math.min(pageNumber ?? 1,pages);
+    const visible = (pageNumber === undefined ? order : order.slice((current - 1) * perPage,current * perPage))
+      .map(index => records[index]);
+    const headings = headers.map((label,column) => {
+      if (!/[数率量]$/.test(label)) return "<th>" + escape(label) + "</th>";
+      const active = sort?.column === column ? sort.direction : "";
+      const arrows = [["asc","升序"],["desc","降序"]].map(([direction,action]) =>
+        '<button type="button" class="sort-direction" data-sort-table="' + escape(tableId) + '" data-sort-column="' + column +
+        '" data-sort-direction="' + direction + '" aria-label="' + escape(label + action) + '" title="' + escape(label + action) +
+        '" aria-pressed="' + (active === direction) + '"></button>').join("");
+      return '<th' + (active ? ' aria-sort="' + (active === "asc" ? "ascending" : "descending") + '"' : "") +
+        '><span class="sort-heading">' + escape(label) + '<span class="sort-control">' + arrows + "</span></span></th>";
+    }).join("");
+    return '<div class="scroll"><table><thead><tr>' + headings +
+      "</tr></thead><tbody>" + (visible.length ? visible.map(row => "<tr>" + row.map(value => "<td>" + value + "</td>").join("") + "</tr>").join("")
+        : '<tr><td class="empty" colspan="' + headers.length + '">当前筛选范围暂无记录</td></tr>') + "</tbody></table></div>" +
+      (pageNumber === undefined ? "" : '<div class="footer"><span>共 ' + records.length + ' 条</span><span><button class="btn" data-' + pageField + '="' + (current - 1) + '"' + (current === 1 ? " disabled" : "") + '>上一页</button>　' + current + ' / ' + pages + '　<button class="btn" data-' + pageField + '="' + (current + 1) + '"' + (current === pages ? " disabled" : "") + '>下一页</button></span></div>');
+  }
+  const statFields = { previews:"分享页预览发起次数", downloads:"分享文件下载次数", downloaders:"分享下载人数" };
+  const shareMetrics = {
+    visitors:["链接访问人数"],
+    opens:["链接访问次数","按他人打开记录计数"],
+    files:["分享文件下载次数","按成功发放的文件下载地址计"]
+  };
+  function metricCards(count,kind,metrics) {
+    const layout = { overviewShareMetric:" overview-sharing" };
+    return '<section class="metrics' + (layout[kind] || "") + '" aria-label="核心指标">' + Object.entries(metrics).map(([key,[name]]) =>
+      '<button type="button" class="metric" data-kind="' + kind + '" data-key="' + key +
+      '" aria-haspopup="dialog" aria-label="' + name + '明细，当前 ' + count[key] + '"><span class="metric-label">' + name +
+      '</span><strong>' + count[key] + '</strong><span class="metric-action">查看明细 <span aria-hidden="true">›</span></span></button>'
+    ).join("") + "</section>";
+  }
+  const stats = (counts,keys) => keys.map(key => '<span>' + statFields[key] + ' <strong>' + counts[key] + '</strong></span>').join("");
+  const perPage = 6;
+  function listing(rows,kind,{paged=false,limit=Infinity,remember=false,compact=false} = {}) {
+    const fields = kind === "person" ? ["previews","downloads"]
+      : compact ? ["downloaders","downloads"] : ["previews","downloads","downloaders"];
+    const dealerPeople = kind === "person" && state.view === "dealer";
+    const heading = { person:dealerPeople ? ["销售姓名","所属经销商","部门"] : ["姓名","人员类型","企业","部门"], company:["企业"], department:["部门"], material:compact ? ["素材名称"] : ["素材名称","素材分类"], file:["附件"] }[kind];
+    const records = group(rows,kind).sort((a,b) => b.count.downloads - a.count.downloads || a.key.localeCompare(b.key)).slice(0,limit);
+    const recordCells = record => {
+      const {key, rows:[sample], count} = record;
+      const title = kind === "person" ? sample.person.name : kind === "material" ? sample.asset.name : key;
+      const prefix = [title];
+      if (kind === "person") {
+        if (!dealerPeople) prefix.push(sample.person.role);
+        prefix.push(sample.person.company || "—",sample.person.department || "—");
+      }
+      if (kind === "material" && !compact) prefix.push(sample.asset.category + " / " + sample.asset.child);
+      return [...prefix,...fields.map(key => count[key])];
+    };
+    const headers = [...heading,...fields.map(key => statFields[key])];
+    const rawRows = records.map(recordCells);
+    const body = rawRows.map((row,index) => {
+      const cells = row.map(escape);
+      cells[0] = button(row[0],kind,records[index].key);
+      return cells;
+    });
+    return table(headers,body,paged ? state.page : undefined,{pageField:"page",exportTo:remember,rawRows});
+  }
+  function periodStart(date,period) {
+    const start = new Date(date);
+    if (period === "year") start.setUTCMonth(0,1);
+    if (period === "quarter") start.setUTCMonth(Math.floor(start.getUTCMonth() / 3) * 3,1);
+    if (period === "month") start.setUTCDate(1);
+    if (period === "week") start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
+    return start;
+  }
+  const dateLabel = date => date.toISOString().slice(0,10);
+  const dayMs = 86400000;
+  function presetRange(period) {
+    if (period === "previousYear") {
+      const year = new Date(exampleToday).getUTCFullYear() - 1;
+      return {start:year + "-01-01",end:year + "-12-31"};
+    }
+    return {start:dateLabel(periodStart(exampleToday,period)),end:exampleToday};
+  }
+  function chart(rows) {
+    const {start:from,end:to} = state.applied;
+    const start = new Date(from);
+    const end = new Date(to);
+    const hourly = from === to;
+    const monthly = end - start >= 60 * dayMs;
+    const bars = new Map();
+    if (hourly) {
+      for (let hour = 0; hour < 24; hour++) {
+        const key = String(hour).padStart(2,"0");
+        bars.set(key,{label:key + ":00", range:from + " " + key + ":00–" + key + ":59", preview:0, download:0});
+      }
+    } else {
+      for (const date = new Date(start); date <= end;) {
+        const day = dateLabel(date);
+        if (monthly) {
+          date.setUTCMonth(date.getUTCMonth() + 1,1);
+          const last = dateLabel(new Date(date.getTime() - dayMs));
+          bars.set(day.slice(0,7),{label:day.slice(0,7),range:day + " 至 " + (last > to ? to : last),preview:0,download:0});
+        } else {
+          date.setUTCDate(date.getUTCDate() + 1);
+          bars.set(day,{label:day.slice(5),range:day,preview:0,download:0});
+        }
+      }
+    }
+    for (const e of rows) {
+      const key = hourly ? e.time.slice(11,13) : monthly ? e.date.slice(0,7) : e.date;
+      bars.get(key)[e.kind]++;
+    }
+    const points = [...bars.values()];
+    const peak = points.reduce((highest,b) => Math.max(highest,b.preview,b.download),1);
+    const max = Math.max(4,Math.ceil(peak / 4) * 4);
+    const scope = hourly ? from : from + " 至 " + to;
+    const width = Math.min(720,Math.max(280,window.innerWidth - 82)), left = 38, top = 22, height = 158, plotWidth = width - left - 14;
+    const step = plotWidth / points.length, barWidth = Math.min(16,step * 0.34);
+    const grid = Array.from({length:5},(_,index) => {
+      const value = max * index / 4, y = top + height - height * index / 4;
+      return '<line x1="' + left + '" x2="' + (width-14) + '" y1="' + y + '" y2="' + y + '" stroke="#e8edf3"/><text x="30" y="' + (y + 4) + '" text-anchor="end">' + value + '</text>';
+    }).join("");
+    const tickCount = Math.min(points.length,window.innerWidth < 620 ? 4 : 7);
+    const ticks = new Set(Array.from({length:tickCount},(_,index) => Math.round(index * (points.length - 1) / Math.max(1,tickCount - 1))));
+    const barsSvg = points.map((point,index) => {
+      const center = left + step * (index + 0.5);
+      const title = escape(point.range + "：预览发起 " + point.preview + " 次，下载 " + point.download + " 次");
+      return '<g><title>' + title + '</title>' + [["preview",-barWidth-1,"#428de3"],["download",1,"#32935b"]].map(([kind,offset,color]) => {
+        const size = point[kind] / max * height;
+        return '<rect x="' + (center + offset) + '" y="' + (top + height - size) + '" width="' + barWidth + '" height="' + size + '" rx="2" fill="' + color + '"/>';
+      }).join("") + '</g>' + (ticks.has(index) ? '<text x="' + center + '" y="204" text-anchor="' + (index === 0 ? 'start' : index === points.length - 1 ? 'end' : 'middle') + '">' + point.label + '</text>' : "");
+    }).join("");
+    return '<p class="note chart-range">' + scope + '（北京时间） · 单位：次 · 完整显示所选日期</p><div class="chart"><svg viewBox="0 0 ' + width + ' 220" role="img" aria-label="分享预览发起和下载次数趋势"><title>分享文件行为趋势，具体数值可展开下方数据表查看</title>' + grid + barsSvg + '</svg></div>' +
+      '<details class="trend-data"><summary>查看各时段数据</summary>' + table(["时段",statFields.previews,statFields.downloads],points.map(point => [point.range,point.preview,point.download])) + '</details>';
+  }
+  function comparisonPanel() {
+    const period = state.comparePeriod;
+    const end = new Date(state.applied.end);
+    const currentStart = periodStart(end,period);
+    const previousLast = new Date(currentStart.getTime() - dayMs);
+    const previousStart = periodStart(previousLast,period);
+    const previousEnd = new Date(Math.min(previousLast.getTime(),previousStart.getTime() + (end - currentStart)));
+    const current = summarize(selectedEvents(dateLabel(currentStart),dateLabel(end)));
+    const previous = summarize(selectedEvents(dateLabel(previousStart),dateLabel(previousEnd)));
+    const items = Object.entries(comparisonPeriods).map(([key,label]) =>
+      '<option value="' + key + '"' + (key === period ? " selected" : "") + ">" + label + "</option>").join("");
+    const comparisons = Object.keys(statFields).map(key => {
+      const now = current[key], before = previous[key];
+      const change = before ? 100 * (now-before) / before : null;
+      const rate = change === null ? "—" : (change > 0 ? "+" : "") + change.toFixed(1) + "%";
+      const scale = Math.max(now,before,1);
+      const bar = (label,value,previous) => '<div class="compare-row"><span>' + label + '</span><div class="compare-track"><div class="compare-fill' + (previous ? ' previous' : '') + '" style="width:' + value/scale*100 + '%"></div></div><strong>' + value + '</strong></div>';
+      return '<div class="comparison-item"><h3>' + statFields[key] + '</h3>' + bar("本期",now,false) + bar("上期",before,true) +
+        '<p class="comparison-change">' + rate + '</p><p class="note">' + (before ? "较上期变化" : "上期为 0，暂不计算增长率") + '</p></div>';
+    }).join("");
+    return '<section class="panel"><div class="panel-head"><h2>周期累计对比</h2><select id="compare-period" aria-label="对比周期">' + items +
+      '</select></div><p class="note panel-note">截至查询结束日，比较两期累计；独立于顶部查询开始日。</p><div class="comparison-dates note"><span><i class="comparison-key" aria-hidden="true"></i>本期 ' + dateLabel(currentStart) + " 至 " + dateLabel(end) +
+      '</span><span><i class="comparison-key previous" aria-hidden="true"></i>上期 ' + dateLabel(previousStart) + " 至 " + dateLabel(previousEnd) +
+      '</span></div><div class="comparison-grid">' + comparisons + '</div></section>';
+  }
+  function attachmentTable(rows) {
+    const groups = new Map();
+    for (const event of rows) {
+      if (!event.file || !["preview","download"].includes(event.kind)) continue;
+      const key = JSON.stringify([event.asset.id,event.file]);
+      if (!groups.has(key)) groups.set(key,{asset:event.asset.name,file:event.file,downloads:0,previews:0});
+      const stats = groups.get(key);
+      if (event.kind === "preview") stats.previews++;
+      if (event.kind === "download") stats.downloads++;
+    }
+    const result = [...groups.values()].sort((a,b) => b.downloads - a.downloads || b.previews - a.previews);
+    return table(["素材","附件",statFields.previews,statFields.downloads],
+      result.slice(0,5).map(row => [row.asset,row.file,row.previews,row.downloads].map(escape)));
+  }
+  function attachmentRecords(rows) {
+    const category = state.applied.category;
+    const idFor = (asset,file) => JSON.stringify([asset.id,file]);
+    const records = new Map();
+    for (const asset of assets) {
+      if (category && category !== asset.category && category !== asset.category + "/" + asset.child) continue;
+      for (const file of asset.files) {
+        const id = idFor(asset,file);
+        records.set(id,{id,asset,file,selected:new Map(),previews:[],downloads:[]});
+      }
+    }
+    for (const event of selectedEvents(undefined,undefined,selections)) {
+      const record = records.get(idFor(event.asset,event.file));
+      if (record && !record.selected.has(event.link.id)) record.selected.set(event.link.id,event);
+    }
+    for (const event of rows) {
+      const record = records.get(idFor(event.asset,event.file));
+      if (record && event.kind === "preview") record.previews.push(event);
+      if (record && event.kind === "download") record.downloads.push(event);
+    }
+    return [...records.values()].map(({selected,...record}) => {
+      const links = [...selected.values()];
+      return {
+        ...record,links,
+        people:unique(links.map(event => personKey(event.person)).filter(Boolean)),
+        employee:links.filter(event => event.person.role === fixedRoles.employee).length,
+        dealer:links.filter(event => event.person.role === fixedRoles.dealer).length
+      };
+    }).sort((a,b) => b.links.length - a.links.length || b.previews.length - a.previews.length || a.file.localeCompare(b.file,"zh-CN"));
+  }
+  function attachmentDashboard(rows) {
+    const records = attachmentRecords(rows);
+    const navigation = '<section class="panel"><nav class="tabs attachment-nav" aria-label="附件分析类型">' +
+      [["behavior","附件使用统计"],["selection","附件分享选用"]].map(([key,label]) =>
+        '<button type="button" data-attachment-view="' + key + '"' + (state.attachmentView === key ? ' class="active" aria-current="page"' : '') + '>' + label + '</button>').join("") + '</nav>';
+    if (state.attachmentView === "behavior") {
+      records.sort((a,b) => b.downloads.length - a.downloads.length || b.previews.length - a.previews.length || a.file.localeCompare(b.file,"zh-CN"));
+      const values = records.map(record => [record.file,record.asset.name,record.previews.length,record.downloads.length,
+        unique(record.downloads.map(event => personKey(event.person)).filter(Boolean))]);
+      const kinds = ["attachment-behavior","","attachment-previews","attachment-downloads","attachment-downloaders"];
+      const body = values.map((row,index) => row.map((value,column) => kinds[column] && (column === 0 || value) ? button(String(value),kinds[column],records[index].id) : escape(value)));
+      return navigation + '<div class="panel-head"><h2>全部附件使用统计</h2><span class="note">按实际预览／下载人筛选</span></div>' +
+        table(["附件","所属素材",statFields.previews,statFields.downloads,statFields.downloaders],body,state.page,{pageField:"page",exportTo:true,rawRows:values}) + '</section>';
+    }
+    const highlights = [
+      ["员工选用最多","attachment-employee","条链接",item => item.employee],
+      ["经销商销售选用最多","attachment-dealer","条链接",item => item.dealer],
+      ["员工与经销商销售合计选用最多","attachment-people","条链接",item => item.employee + item.dealer]
+    ].map(([label,kind,unit,count]) => {
+      const leader = records.reduce((best,item) => count(item) > (best ? count(best) : 0) ? item : best,null);
+      const row = leader ? '<button type="button" class="attachment-leader-link" aria-haspopup="dialog" aria-label="' +
+        escape(label + "，" + leader.file + "，" + count(leader) + unit + "，查看明细") + '" data-kind="' + kind +
+        '" data-key="' + escape(leader.id) + '"><span class="attachment-leader-file"><strong title="' + escape(leader.file) +
+        '">' + escape(leader.file) + '</strong><span class="note">' + escape(leader.asset.name) + '</span></span>' +
+        '<span class="attachment-leader-count"><strong>' + count(leader) + "</strong>" + unit +
+        '</span><span class="attachment-leader-arrow" aria-hidden="true">›</span></button>' :
+        '<div class="attachment-leader-link attachment-leader-empty">暂无记录</div>';
+      return '<div class="attachment-highlight"><h3>' + label + "</h3>" + row + "</div>";
+    }).join("");
+    const headers = ["附件","所属素材","分享选用人数","选用链接数","员工选用链接数","经销商销售选用链接数"];
+    const values = records.map(({file,asset,people,links,employee,dealer,previews}) =>
+      [file,asset.name,people,links.length,employee,dealer]);
+    const kinds = ["attachment-links","","attachment-people","attachment-links","attachment-employee","attachment-dealer"];
+    const body = values.map((row,index) => row.map((value,column) =>
+      value && kinds[column] ? button(String(value),kinds[column],records[index].id) : escape(value)));
+    return '<div class="attachment-section">' + navigation + '<div class="panel-head"><h2>附件分享选用</h2><span class="note">按分享人筛选，按已发布链接计数</span></div>' +
+      '<div class="attachment-highlights">' + highlights + '</div>' +
+      table(headers,body,state.page,{pageField:"page",exportTo:true,rawRows:values}) + "</section></div>";
+  }
+  function showAttachmentDetail(kind,key) {
+    const record = attachmentRecords(selectedEvents()).find(item => item.id === key);
+    if (!record) return;
+    const {links,previews,downloads} = record;
+    const previous = state.detail?.kind === kind && state.detail.key === key ? state.detail : null;
+    const active = previous?.active || kind.slice("attachment-".length);
+    const metricPage = previous?.metricPage ?? 1;
+    state.detail = {kind,key,active,metricPage};
+    $("dialog-title").textContent = record.file;
+    const tabs = state.attachmentView === "behavior" ? [["behavior","全部文件行为"],["previews","预览发起明细"],["downloads","文件下载明细"],["downloaders","下载人员"]] :
+      [["links","选用的分享链接"],["people","全部选用人员"],["employee","员工选用"],["dealer","经销商销售选用"]];
+    let report;
+    if (active === "links") {
+      report = table(["分享链接标题","分享人","人员类型","企业","部门","附件选用时间"],
+        [...links].sort((a,b) => b.time.localeCompare(a.time)).map(({link,person,time}) =>
+          [link.name || "—",person.name,person.role,person.company || "—",person.department || "—",time].map(escape)),metricPage);
+    } else if (["behavior","previews","downloads"].includes(active)) {
+      const entries = active === "behavior" ? [...previews,...downloads] : active === "previews" ? previews : downloads;
+      report = table(["时间","行为","行为人","人员类型","企业","部门","分享链接标题"],
+        [...entries].sort((a,b) => b.time.localeCompare(a.time)).map(({time,kind,person,link}) =>
+          [time,labels[kind],person.name || "身份未知",person.role,person.company || "—",person.department || "—",link.name || "—"].map(escape)),metricPage);
+    } else if (active === "downloaders") {
+      report = table(["姓名","人员类型",statFields.downloads,"最近下载"],group(downloads,"person").map(item =>
+        [item.rows[0].person.name,item.rows[0].person.role,item.count.downloads,item.rows.map(event => event.time).sort().at(-1)].map(escape)),metricPage);
+    } else {
+      const role = fixedRoles[active];
+      const people = new Map();
+      for (const {person,time} of links) {
+        if (role && person.role !== role) continue;
+        const id = personKey(person);
+        if (!id) continue;
+        if (!people.has(id)) people.set(id,{person,count:0,latest:time});
+        const entry = people.get(id);
+        entry.count++;
+        if (time > entry.latest) entry.latest = time;
+      }
+      report = table(["姓名","人员类型","企业","部门","选用链接数","最近选用时间"],
+        [...people.values()].sort((a,b) => b.count - a.count || b.latest.localeCompare(a.latest)).map(({person,count,latest}) =>
+          [person.name,person.role,person.company || "—",person.department || "—",count,latest].map(escape)),metricPage);
+    }
+    $("detail").innerHTML = '<p class="muted dialog-context">' + escape($("range").textContent) + '</p><p class="note">所属素材 ' +
+      escape(record.asset.name) + "</p>" + detailTabs(active,tabs) + report;
+  }
+  const selectionTitles = { material:"分享选用最多的素材",attachment:"分享选用最多的附件" };
+  function selectionRanking(rows,ownerKind,subject) {
+    const byPerson = ownerKind === "person";
+    const dealer = state.view === "dealer";
+    const owners = new Map();
+    const levels = ownerKind === "organization" ? (state.applied.department ? ["department"] : ["company","department"]) : [ownerKind];
+    for (const {person,asset,file,kind,link} of rows) {
+      for (const level of levels) {
+        if (level === "person" && !personKey(person)) continue;
+        if (level !== "person" && !person.company) continue;
+        if (level === "department" && !person.department) continue;
+        const key = JSON.stringify(level === "person" ? [level,personKey(person)] :
+          [level,person.company,level === "department" ? person.department : ""]);
+        const fields = level === "person"
+          ? (dealer ? [person.name,person.company || "—",person.department || "—"] : [person.name,person.department || "—"])
+          : [level === "company" ? "企业" : "部门",person.company,level === "department" ? person.department : "—"];
+        if (!owners.has(key)) owners.set(key,{fields,candidates:new Map()});
+        if (kind !== "select") continue;
+        const candidates = owners.get(key).candidates;
+        const subjectKey = JSON.stringify([asset.id,subject === "attachment" ? file : ""]);
+        if (!candidates.has(subjectKey)) candidates.set(subjectKey,{asset:asset.name,file,links:new Set()});
+        candidates.get(subjectKey).links.add(link.id);
+      }
+    }
+    const result = [...owners.values()].map(({fields,candidates}) => {
+      const first = [...candidates.values()].sort((a,b) => b.links.size - a.links.size ||
+        a.asset.localeCompare(b.asset,"zh-CN") || a.file.localeCompare(b.file,"zh-CN"))[0];
+      return [...fields,first?.asset || "—",...(subject === "attachment" ? [first?.file || "—"] : []),
+        first?.links.size ?? 0];
+    }).sort((a,b) => b.at(-1) - a.at(-1) || a.join("|").localeCompare(b.join("|"),"zh-CN"));
+    const ownerHeaders = byPerson ? (dealer ? ["销售姓名","所属经销商","部门"] : ["员工姓名","部门"]) :
+      ["统计层级","企业","部门"];
+    const subjectHeaders = subject === "attachment" ? ["所属素材","附件"] : ["素材"];
+    return table([...ownerHeaders,...subjectHeaders,"选用链接数"],
+      result.map(row => row.map(escape)));
+  }
+  const tables = {
+    employee:{title:"员工使用明细",kind:"person"},
+    dealer:{title:"经销商销售使用明细",kind:"person"},
+    company:{title:"企业使用排行",kind:"company"},
+    material:{title:"素材使用排行",kind:"material"}
+  };
+  function currentExportName() {
+    if (state.view === "overview") return "热门素材";
+    if (state.view === "shares") return shareViews[state.shareView];
+    if (state.view === "attachment") return state.attachmentView === "behavior" ? "附件使用统计" : "附件分享选用";
+    return tables[state.view].title;
+  }
+  function appliedScope() {
+    const {start,end,category} = state.applied;
+    const {company,department} = organizationScope();
+    const sharing = state.view === "shares";
+    const role = sharing ? state.shareFilters.role : fixedRoles[state.view] || state.applied.role;
+    const target = sharing ? "分享人" : state.view === "attachment" && state.attachmentView === "selection" ? "选用人" : "行为人";
+    return [start + " 至 " + end,"北京时间",target + "：" + (role || "全部"),company || "全部企业",department || "全部部门",category || "全部分类"];
+  }
+  function render() {
+    const {view} = state;
+    $("navigation").innerHTML = Object.entries(tabs).map(([key,name]) => '<button data-view="' + key + '" class="' + (key === view ? "active" : "") + '"' + (key === view ? ' aria-current="page"' : "") + ">" + name + "</button>").join("");
+    $("range").textContent = appliedScope().join(" · ");
+    $("export").textContent = "导出" + currentExportName();
+    if (view === "shares") {
+      const links = selectedShares();
+      $("content").innerHTML = metricCards(shareTotals(links),"shareMetric",shareMetrics) +
+        '<section class="panel"><nav class="tabs" aria-label="分享分析视图">' + Object.entries(shareViews).map(([key,label]) =>
+          '<button type="button" data-share-view="' + key + '"' + (key === state.shareView ? ' class="active" aria-current="page"' : '') + '>' + label + '</button>').join("") +
+        '</nav><div class="panel-head"><h2>' + shareViews[state.shareView] + '</h2><div class="actions"><label for="link-scope">链接范围</label><select id="link-scope">' +
+        Object.entries(linkScopes).map(([key,label]) => '<option value="' + key + '"' + (key === state.linkScope ? ' selected' : '') + '>' + label + '</option>').join("") +
+        '</select><button class="btn" type="button" data-export="current">导出 Excel</button></div></div>' +
+        '<p class="note panel-note">文件行为按所选分类统计；链接访问按链接包含的分类统计。' + (state.linkScope === "active" ? '当前只显示本期有行为的链接。' : '零访问链接保留，次数显示 0。') + '</p>' +
+        (state.shareView === "links" ? shareLinkTable(links,{exportable:true}) : trackingTable(links,state.shareView)) + '</section>';
+      return;
+    }
+    const rows = selectedEvents();
+    if (view === "attachment") {
+      $("content").innerHTML = attachmentDashboard(rows);
+      return;
+    }
+    if (view === "overview") {
+      const metrics = Object.fromEntries(Object.entries(statFields).map(([key,label]) => [key,[label]]));
+      const cards = metricCards(summarize(rows),"metric",metrics);
+      const sharing = '<section class="panel"><div class="panel-head"><h2>分享链接统计</h2></div>' +
+        metricCards(shareTotals(selectedShares()),"overviewShareMetric",{visitors:shareMetrics.visitors,opens:shareMetrics.opens}) + "</section>";
+      const trend = '<section class="panel"><div class="panel-head"><h2>分享文件行为趋势</h2></div><p class="note"><span class="dot"></span>' +
+        statFields.previews + ' <span class="dot download"></span>' + statFields.downloads + '</p>' + chart(rows) + "</section>";
+      const popular = '<section class="panel"><div class="panel-head"><h2>热门素材</h2></div>' +
+        listing(rows,"material",{limit:5,remember:true,compact:true}) + "</section>";
+      const attachments = '<section class="panel overview-attachments"><div class="panel-head"><h2>附件使用 Top 5</h2><button type="button" class="link" data-view="attachment">查看全部附件 ›</button></div>' + attachmentTable(rows) + "</section>";
+      const companies = '<section class="panel"><div class="panel-head"><h2>企业使用排行</h2><button class="btn" type="button" data-export="company">导出 Excel</button></div>' +
+        listing(rows,"company",{remember:"company"}) + "</section>";
+      $("content").innerHTML = cards + '<div class="overview-layout">' + sharing +
+        '<div class="panels">' + trend + comparisonPanel() + "</div>" +
+        '<div class="panels overview-tables">' + popular + attachments + "</div>" + companies + "</div>";
+    } else {
+      const {title,kind} = tables[view];
+      const showSelections = view === "employee" || view === "dealer" || view === "company";
+      const scopedRows = showSelections ? [...rows,...selectedEvents(undefined,undefined,selections)] : rows;
+      const rankings = showSelections ? Object.entries(selectionTitles).map(([subject,heading]) =>
+        '<section class="panel"><div class="panel-head"><h2>' + heading + '</h2></div>' +
+        selectionRanking(scopedRows,view === "company" ? "organization" : "person",subject) + "</section>").join("") : "";
+      $("content").innerHTML = '<section class="panel"><div class="panel-head"><h2>' + title +
+        '</h2></div>' + listing(scopedRows,kind,{paged:true,remember:true}) + '</section>' + rankings;
+    }
+  }
+  function timeline(rows) {
+    return table(["时间","行为人","素材","附件","行为","分享链接"],[...rows].sort((a,b) => b.time.localeCompare(a.time))
+      .map(e => [e.time,e.person.name,e.asset.name,e.file,labels[e.kind],e.link.name].map(escape)));
+  }
+  function downloadUserTable(rows,page) {
+    const records = group(rows,"person").filter(item => item.count.downloads)
+      .sort((a,b) => b.count.downloads - a.count.downloads || a.key.localeCompare(b.key));
+    return table(["姓名","人员类型","企业","部门",statFields.previews,statFields.downloads,"首次下载","最近下载"],records.map(({rows,count}) => {
+      const {person} = rows[0];
+      const downloaded = rows.filter(e => e.kind === "download").map(e => e.time).sort();
+      return [button(person.name,"person",personKey(person)),...[person.role,person.company || "—",person.department || "—",count.previews,count.downloads,downloaded[0],downloaded.at(-1)].map(escape)];
+    }),page);
+  }
+  function metricDetails(key,rows,page) {
+    if (key === "downloaders") return downloadUserTable(rows,page);
+    const download = key === "downloads";
+    const entries = rows.filter(e => e.kind === (download ? "download" : "preview")).sort((a,b) => b.time.localeCompare(a.time));
+    const headers = [download ? "地址发放时间" : "预览发起时间","姓名","人员类型","企业","部门","素材","附件","分享链接"];
+    return table(headers,entries.map(({time,person,asset,file,link}) => [
+      escape(time),personKey(person) ? button(person.name,"person",personKey(person)) : escape(person.name),
+      ...[person.role,person.company || "—",person.department || "—"].map(escape),
+      button(asset.name,"material",asset.id),escape(file),escape(link.name)
+    ]),page);
+  }
+  function selectedShares() {
+    const {start,end,role,category} = state.applied;
+    const byVisitor = state.view === "overview";
+    const {company,department} = byVisitor ? state.applied : state.shareFilters;
+    const inRange = date => date >= start && date <= end;
+    const matchingAsset = asset => !category || asset.category === category || asset.category + "/" + asset.child === category;
+    const matchingOrganization = person => (!company || person.company === company) &&
+      (!department || person.company + "/" + person.department === department);
+    const tracked = (entries,link) => uniqueEvents(entries).filter(({link:source,date,person}) => source.id === link.id && inRange(date) &&
+      countsInDashboard(person) &&
+      (!byVisitor || ((!role || person.role === role) && matchingOrganization(person))));
+    return shareLinks.filter(({publisher,assets,selectedOn}) =>
+      selectedOn <= end &&
+      (byVisitor || ((!state.shareFilters.role || publisher.role === state.shareFilters.role) && matchingOrganization(publisher))) &&
+      assets.some(matchingAsset)
+    ).map(link => ({
+      link,
+      published:inRange(link.selectedOn),
+      opens:tracked(shareOpens,link).filter(event => !personKey(event.person) || personKey(event.person) !== personKey(link.publisher)),
+      fileEvents:tracked(events,link).filter(event => matchingAsset(event.asset)),
+      leads:tracked(shareLeads,link)
+    })).filter(record => {
+      const active = record.opens.length || record.fileEvents.length || record.leads.length;
+      return byVisitor ? active : state.linkScope === "all" || active || (state.linkScope === "period" && record.published);
+    });
+  }
+  function shareTotals(records) {
+    const opens = records.flatMap(record => record.opens);
+    return {
+      opens:opens.length,
+      visitors:unique(opens.map(event => personKey(event.person)).filter(Boolean)),
+      files:records.flatMap(record => record.fileEvents).filter(event => event.kind === "download").length
+    };
+  }
+  function shareLinkTable(records,{exportable=false,page} = {}) {
+    const headers = ["链接标题","分享人","分享人类型","分享人企业","分享人部门","发布日期","包含素材数","访问人数","访问次数",statFields.downloads,"最近访问"];
+    const items = records.map(record => ({...record,total:shareTotals([record])}))
+      .sort((a,b) => b.total.opens - a.total.opens || a.link.name.localeCompare(b.link.name,"zh-CN"));
+    const values = items.map(({link,opens,total}) => [
+      link.name,link.publisher.name + (countsInDashboard(link.publisher) ? "" : "（已停用）"),link.publisher.role,link.publisher.company,link.publisher.department,link.selectedOn,
+      link.assets.length,total.visitors,total.opens,total.files,opens.map(event => event.time).sort().at(-1) || "—"
+    ]);
+    return table(headers,values.map(([title,...cells],index) => [
+      button(title,"share",items[index].link.id),...cells.map(escape)
+    ]),page,{exportTo:exportable,rawRows:values});
+  }
+  function shareVisitorTable(opens,page) {
+    const visits = new Map();
+    for (const event of opens) {
+      const id = personKey(event.person);
+      if (!id) continue;
+      if (!visits.has(id)) visits.set(id,[]);
+      visits.get(id).push(event);
+    }
+    const rows = [...visits.values()].map(group => {
+      const dates = group.map(event => event.time).sort();
+      const {person} = group[0];
+      return [person.name,person.role,person.company || "—",person.department || "—",
+        unique(group.map(event => event.link.id)),group.length,dates[0],dates.at(-1),personKey(person)];
+    }).sort((a,b) => b[5] - a[5] || b[7].localeCompare(a[7]));
+    return table(["访问者","访问者类型","企业","部门","打开链接数","访问次数","首次访问","最近访问"],
+      rows.map(([name,...cells]) => [button(name,"trackedUser",cells.at(-1)),...cells.slice(0,-1).map(escape)]),page);
+  }
+  function shareEventTable(entries,kind,page,{showLink=true} = {}) {
+    const viewing = kind === "opens";
+    const headers = ["时间",...(showLink ? ["分享链接"] : []),viewing ? "访问者" : "行为人","人员类型",
+      ...(viewing ? [] : ["行为","素材","附件"])];
+    return table(headers,[...entries].sort((a,b) => b.time.localeCompare(a.time)).map(event => [
+      escape(event.time),...(showLink ? [button(event.link.name,"share",event.link.id)] : []),escape(event.person.name),escape(event.person.role),
+      ...(viewing ? [] : [event.kind === "preview" ? "预览发起" : "发放下载地址",event.asset.name,event.file || "—"].map(escape))
+    ]),page);
+  }
+  function trackingSource(event) {
+    const source = event.source;
+    if (!source) return "—";
+    return countsInDashboard(source) ? source.name : "来源未知";
+  }
+  function trackingReport(records,view) {
+    const opens = records.flatMap(record => record.opens).sort((a,b) => b.time.localeCompare(a.time));
+    const fileEvents = records.flatMap(record => record.fileEvents);
+    const leads = records.flatMap(record => record.leads);
+    if (view === "chain") {
+      return {
+        headers:["分享链接","上一级来源","访问者","访问时间","留资记录"],
+        rows:opens.filter(event => event.source && countsInDashboard(event.source)).reverse().map(event => ({
+          values:[event.link.name,event.source.name,event.person.name,event.time,
+            leads.some(lead => lead.link.id === event.link.id && personKey(lead.person) === personKey(event.person)) ? "已记录" : "—"],
+          target:personKey(event.person) ? ["trackedUser",personKey(event.person),2] : undefined
+        }))
+      };
+    }
+    if (view === "users") {
+      const rows = [...new Map(opens.filter(event => personKey(event.person)).reverse().map(event => [personKey(event.person),event])).values()]
+        .sort((a,b) => b.time.localeCompare(a.time));
+      return {
+        headers:["用户","人员类型","访问次数","最近访问","上一级来源","留资记录时间"],
+        rows:rows.map(event => ({
+          values:[event.person.name,event.person.role,
+            opens.filter(visit => personKey(visit.person) === personKey(event.person)).length,event.time,trackingSource(event),
+            leads.filter(lead => personKey(lead.person) === personKey(event.person)).map(lead => lead.time).sort().at(-1) || "—"],
+          target:["trackedUser",personKey(event.person),0]
+        }))
+      };
+    }
+    const files = new Map();
+    for (const event of fileEvents) {
+      files.set(event.asset.id + "/" + event.file,{asset:event.asset,file:event.file});
+    }
+    return {
+      headers:["文件","所属素材",statFields.previews,statFields.downloads],
+      rows:[...files.values()].map(({asset,file}) => {
+        const matches = event => event.asset.id === asset.id && event.file === file;
+        const visits = fileEvents.filter(matches);
+        return {values:[file,asset.name,visits.filter(e => e.kind === "preview").length,
+          visits.filter(e => e.kind === "download").length]};
+      }).sort((a,b) => b.values[3] - a.values[3] || b.values[2] - a.values[2])
+    };
+  }
+  function trackingTable(records,view,{exportable=true,page} = {}) {
+    const {headers,rows} = trackingReport(records,view);
+    return table(headers,rows.map(({values,target}) => values.map((value,index) =>
+      target && index === target[2] ? button(value,target[0],target[1]) : escape(value))),page,
+      {exportTo:exportable,rawRows:rows.map(row => row.values)});
+  }
+  function showTrackedUser(id) {
+    const previous = state.stack.at(-1);
+    const records = selectedShares().filter(record => previous?.kind !== "share" || record.link.id === previous.key);
+    const opens = records.flatMap(record => record.opens).filter(event => personKey(event.person) === id);
+    if (!opens.length) return;
+    const {person} = opens[0];
+    const leads = records.flatMap(record => record.leads).filter(event => personKey(event.person) === id);
+    const behavior = [
+      ...opens.map(event => ({...event,label:"访问链接"})),
+      ...records.flatMap(record => record.fileEvents).filter(event => personKey(event.person) === id)
+        .map(event => ({...event,label:event.kind === "preview" ? "预览发起" : "发放下载地址"})),
+      ...leads.map(event => ({...event,label:"完成留资"}))
+    ].sort((a,b) => b.time.localeCompare(a.time));
+    state.detail = {kind:"trackedUser",key:id};
+    $("dialog-title").textContent = person.name + " · 用户追踪";
+    $("detail").innerHTML = '<p class="muted dialog-context">' + escape($("range").textContent) + '</p>' +
+      '<p class="note dialog-context">' + escape(person.role) + '</p>' +
+      table(["时间","行为","分享链接","文件","上一级来源"],behavior.map(event =>
+        [event.time,event.label,event.link.name,event.file || "—",trackingSource(event)].map(escape))) +
+      '<h2 class="dialog-context">留资记录</h2>' +
+      table(["记录时间","分享链接"],leads.map(lead => [lead.time,lead.link.name].map(escape)));
+  }
+  function showShareDetail(kind,key) {
+    const metrics = kind.endsWith("Metric");
+    const records = selectedShares();
+    const record = metrics ? null : records.find(item => item.link.id === key);
+    if (!metrics && !record) return;
+    const existing = state.detail?.kind === kind && state.detail.key === key ? state.detail : null;
+    const page = existing?.metricPage ?? 1;
+    const active = existing?.active ?? "visitors";
+    state.detail = {kind,key,metricPage:page,active};
+    const {start,end,role,category} = state.applied;
+    const {company,department} = organizationScope();
+    const overview = state.view === "overview";
+    const scope = [start + " 至 " + end, overview ? (role || "全部访问者") : (state.shareFilters.role || "全部分享人"),
+      company || (overview ? "全部企业" : "全部分享人企业"),department || "全部部门",category || "全部素材分类"];
+    let body;
+    if (metrics) {
+      const [name,description] = shareMetrics[key];
+      $("dialog-title").textContent = name + "明细";
+      const opens = records.flatMap(item => item.opens);
+      const downloads = records.flatMap(item => item.fileEvents).filter(event => event.kind === "download");
+      body = '<div class="dialog-stats"><span>' + name + ' <strong>' + shareTotals(records)[key] +
+        '</strong></span>' + (description ? '<span class="muted">' + description + '</span>' : '') + '</div>' +
+        ({opens:() => shareEventTable(opens,"opens",page),
+          visitors:() => shareVisitorTable(opens,page),
+          files:() => shareEventTable(downloads,"files",page)}[key])();
+    } else {
+      const {link,opens,fileEvents} = record;
+      $("dialog-title").textContent = link.name;
+      body = '<p class="note">分享人 ' + escape(link.publisher.name) + ' · ' + escape(link.publisher.role) +
+        ' · ' + escape(link.publisher.company + " / " + link.publisher.department) +
+        (countsInDashboard(link.publisher) ? "" : " · 分享人已停用，有效访问者的行为仍保留") + '</p>' +
+        '<p class="note dialog-context">包含素材 ' + link.assets.map(asset => escape(asset.name)).join("、") + '</p>' +
+        detailTabs(active,[["visitors","访问用户"],["opens","访问明细"],["files","文件行为"],["chain","传播链路"]]) +
+        ({visitors:() => shareVisitorTable(opens,page),opens:() => shareEventTable(opens,"opens",page,{showLink:false}),
+          files:() => shareEventTable(fileEvents,"files",page,{showLink:false}),chain:() => trackingTable([record],"chain",{exportable:false,page})}[active])();
+    }
+    $("detail").innerHTML = '<p class="muted dialog-context">' + scope.map(escape).join(" · ") + '</p>' + body;
+  }
+  function detailTabs(active,items) {
+    return '<div class="subtabs">' + items.map(([key,label]) => '<button class="' + (key === active ? "active" : "") + '" data-detail="' + key + '">' + label + '</button>').join("") + '</div>';
+  }
+  const guideMetrics = {
+    previews:[statFields.previews,"分享页每记录一次附件预览发起，就计 1 次。"],
+    downloads:[statFields.downloads,"按分享页的文件下载地址发放记录计数。发放 3 个文件的地址，计 3 次；同一记录重复上报只计一次。包含分享人本人对文件的操作，下载地址已发放不代表文件已保存成功。"],
+    downloaders:[statFields.downloaders,"按下载地址发放记录统计能识别的下载人。同一个人收到多个文件地址，只算 1 人。"],
+    visitors:["链接访问人数","按访问记录统计能区分的访客。同一个人打开多条链接，总览只算 1 人。"],
+    opens:["链接访问次数","他人打开分享链接且有访问记录，每条计 1 次，分享人自访不计。分享人停用后，有效访客对其旧链接的行为仍保留。"]
+  };
+  const selectionGuide = ["分享选用排行",[
+    ["素材和附件怎么排名","每人、每家企业或每个部门各自按选用链接数取第一名。素材和附件分开统计。次数相同按名称排序。"],
+    ["素材的选用链接数","一个链接选用了同一素材下的多个附件，这个素材计 1 条链接。"],
+    ["附件的选用链接数","统计有多少条已发布的分享链接选用了这个附件。选用记录归分享人。"]
+  ]];
+  const peopleGuide = [["文件行为",[guideMetrics.previews,guideMetrics.downloads]],selectionGuide];
+  const guidePages = {
+    overview:[
+      ["分享文件行为",[
+        ["统计哪些人员","按记录中的实际行为人统计。选「全部人员」包含员工、经销商销售、会员和外部访客，选指定类型时只统计该类型。"],
+        guideMetrics.previews,guideMetrics.downloads,guideMetrics.downloaders
+      ]],
+      ["分享链接统计",[
+        ["按谁筛选","总览按实际访问者筛选。「分享传播」页按发布链接的人筛选。"],
+        ["分类怎么筛选","文件预览和下载按实际文件的分类统计。链接访问按链接是否包含所选分类统计；一个链接可以属于多个分类，分类间的访问次数不能直接相加。"],
+        guideMetrics.visitors,guideMetrics.opens
+      ]],
+      ["趋势、排行与周期",[
+        ["分享文件行为趋势","按所选范围和筛选统计预览发起次数和下载次数。单日按小时，起止日期相差 60 天及以上按月，其余按日；图表完整显示所选区间，下方可展开各时段数据。"],
+        ["热门素材和附件统计","热门素材按分享文件下载次数取前 5 条。附件统计先按分享文件下载次数、再按分享页预览发起次数取前 5 项。"],
+        ["企业使用排行","按实际行为人可关联的当前组织，统计分享页预览发起次数、分享文件下载次数和分享下载人数。"],
+        ["周期累计对比","独立于查询开始日：从查询结束日所在月、季度或年的第一天累计到结束日，上期从对应周期起点取相同天数，最多到上期末。条形图分别展示两期数值，变化率另行计算；上期为 0 时显示「—」。"]
+      ]]
+    ],
+    employee:[
+      ["统计对象",[["员工","按本公司员工个人汇总。冻结或删除的员工，其以前的行为也排除。"]]],
+      ...peopleGuide
+    ],
+    dealer:[
+      ["统计对象",[["经销商销售","按销售个人汇总，可以按所属经销商和部门筛选。离职或删除的经销商销售，其以前的行为也排除。"]]],
+      ...peopleGuide
+    ],
+    company:[
+      ["企业和部门汇总",[
+        ["按哪个组织归属","按能够关联的当前档案归属。不同企业下的同名部门分开统计，无法关联时显示「归属未知」。"],
+        guideMetrics.previews,guideMetrics.downloads,guideMetrics.downloaders
+      ]],
+      selectionGuide
+    ],
+    material:[
+      ["每条素材的统计",[guideMetrics.previews,guideMetrics.downloads,guideMetrics.downloaders]],
+      ["素材明细",[
+        ["下载用户","按该素材的分享下载记录列出可识别用户，每人一行。首次和最近下载取所选期间内的第一条和最后一条记录。"],
+        ["附件排行和行为明细","按具体附件汇总预览发起和下载。行为明细可查看时间、附件、行为人及分享链接。"]
+      ]]
+    ],
+    attachment:[
+      ["附件使用统计",[
+        ["全部附件","从总览进入时保留相同筛选，展示每个附件的预览发起、下载次数和下载人数，包括没有行为的附件。"],
+        ["明细入口","预览和下载次数分别打开对应事件明细；下载人数打开去重后的下载人员列表。"]
+      ]],
+      ["发布时选用附件",[
+        ["分享选用人数","按已发布链接中的附件选用记录统计分享人。同一个人把它选入多条链接，仍算 1 人。人数打开人员清单，链接数打开链接清单。"],
+        ["选用链接数","统计有多少条已发布链接选用了附件。同一链接重复保存同一个附件只算 1 条。有首次加入该附件的记录时按记录时间计算。"],
+        ["员工选用链接数、经销商销售选用链接数","按发布人身份分别统计选用链接数。点击数字可查看对应人员和链接。"],
+        ["附件榜首","分别按员工、经销商销售以及两类人员合计的选用链接数取第一名。"],
+        guideMetrics.previews
+      ]]
+    ],
+    shares:[
+      ["分享卡片和链接表",[
+        ["谁的链接会列出来","默认展示本期发布或有行为的链接，包含已发布但零访问的链接；可切换为本期有行为，或截至结束日全部已发布链接。分享人停用不会抹去有效访客的历史行为。"],
+        ["文件分类与人数","文件行为按实际文件所属分类筛选，与总览使用相同口径。链接访问按链接包含分类统计。选定分享人时，仍保留各种身份的有效行为人。"],
+        guideMetrics.visitors,guideMetrics.opens,guideMetrics.downloads,
+        ["包含素材数和最近访问","包含素材数取当前链接关联的素材条目数，最近访问取所选范围内最后一次有效打开的时间。"]
+      ]],
+      ["文件、用户和来源",[
+        ["分享附件统计","按所属素材及具体附件分别汇总分享页预览发起和分享文件下载。"],
+        ["用户追踪","按能识别的访客展示访问次数、最近访问及文件行为。能够关联的留资记录展示记录时间。"],
+        ["传播链路","只展示已有上一级来源记录且能关联到访问者的关系。"]
+      ]]
+    ],
+    common:[
+      ["数据范围",[
+        ["日期和人员","日期按北京时间，含开始日和结束日。图表、明细和导出使用相同的筛选与权限。员工和经销商销售按查询时的有效状态统计。"],
+        ["行为人和分享人","预览发起与下载归实际行为人，发布时选用归分享人。分享传播按分享人筛选，仍可查看不同身份的访问者。"],
+        ["当前组织和分类","筛选和排行使用能够关联的当前企业、部门及素材分类。"],
+        ["人数怎么算","只统计能区分的人，演示中以人员类型和账号共同识别。每个统计范围内，同一个人只算 1 人；未知身份只增加次数。"],
+        ["记录去重","每条行为记录有唯一标识，相同记录重复上报只计一次。实际使用时需由数据源提供稳定记录标识，独立发生的操作应有不同标识。"],
+        ["演示数据与导出","日期随北京时间今天更新。数据仅演示功能，不能作为真实经营结果。导出工作簿包含统计数据及筛选与口径两个工作表。"]
+      ]]
+    ]
+  };
+  function showGuide() {
+    const active = state.detail?.kind === "guide" ? state.detail.active : state.view;
+    state.detail = {kind:"guide",active};
+    $("dialog-title").textContent = "指标口径";
+    const links = Object.entries({...tabs,common:"通用规则"}).map(([key,label]) =>
+      '<button type="button" data-detail="' + key + '"' +
+      (key === active ? ' class="active" aria-current="true"' : '') + '>' + label + '</button>'
+    ).join("");
+    const sections = guidePages[active].map(([heading,metrics]) =>
+      '<section class="guide-section"><h3>' + escape(heading) + '</h3><dl class="guide-list">' +
+      metrics.map(([label,description]) => '<div class="guide-row"><dt>' + escape(label) +
+        '</dt><dd>' + escape(description) + '</dd></div>').join("") + '</dl></section>'
+    ).join("");
+    $("detail").innerHTML = '<nav class="subtabs guide-nav" aria-label="各页指标口径">' + links + '</nav>' + sections;
+  }
+  function showDetail(kind,key,base) {
+    if (!base && kind !== "guide") {
+      base = selectedEvents();
+      if (["employee","dealer","company"].includes(state.view)) base.push(...selectedEvents(undefined,undefined,selections));
+    }
+    $("back").hidden = state.stack.length === 0;
+    if (kind === "guide") {
+      showGuide();
+    } else if (kind === "trackedUser") {
+      showTrackedUser(key);
+    } else if (kind.startsWith("attachment-")) {
+      showAttachmentDetail(kind,key);
+    } else if (["share","shareMetric","overviewShareMetric"].includes(kind)) {
+      showShareDetail(kind,key);
+    } else if (kind === "metric") {
+      const page = state.detail?.kind === kind && state.detail.key === key ? state.detail.metricPage : 1;
+      state.detail = {kind,key,base,rows:base,metricPage:page};
+      $("dialog-title").textContent = statFields[key] + "明细";
+      const {start,end,role,company,department,category} = state.applied;
+      const scope = [start + " 至 " + end + "（北京时间）",role || "全部人员",company || "全部企业",
+        department || "全部部门",category || "全部分类"];
+      $("detail").innerHTML = '<p class="muted dialog-context">' + scope.map(escape).join(" · ") +
+        '</p><div class="dialog-stats">' + stats(summarize(base),[key]) + '</div>' + metricDetails(key,base,page);
+    } else {
+      const item = group(base,kind).find(row => row.key === key);
+      if (!item) return;
+      const rows = item.rows;
+      const first = rows[0];
+      const title = kind === "person" ? first.person.name : kind === "material" ? first.asset.name : key;
+      const existing = state.detail?.kind === kind && state.detail.key === key ? state.detail : null;
+      const tab = existing?.active ||
+        ({ material:"download",person:"material",company:"department",department:"person",file:"timeline" }[kind]);
+      state.detail = {kind,key,base,rows,active:tab};
+      $("dialog-title").textContent = title;
+      let body;
+      if (kind === "material") {
+        body = detailTabs(tab,[["download","下载用户"],["files","附件排行"],["timeline","行为明细"]]) +
+          ({ download:() => downloadUserTable(rows), files:() => listing(rows,"file"), timeline:() => timeline(rows) }[tab])();
+      } else {
+        const children = { person:"material",company:"department",department:"person" }[kind];
+        const names = { material:"素材行为",department:"部门明细",person:"人员明细" };
+        const tabs = children ? [[children,names[children]],["timeline","行为明细"]] : [];
+        if (["employee","dealer","company"].includes(state.view) && ["person","company","department"].includes(kind)) {
+          tabs.push(["selection-material",selectionTitles.material],["selection-attachment",selectionTitles.attachment]);
+        }
+        body = detailTabs(tab,tabs) + (tab === "timeline" ? timeline(rows) : tab.startsWith("selection-") ?
+          selectionRanking(rows,kind,tab.slice("selection-".length)) : listing(rows,children));
+      }
+      $("detail").innerHTML = '<p class="muted dialog-context">' + escape($("range").textContent) + '</p><div class="dialog-stats">' +
+        stats(item.count,Object.keys(statFields)) + '</div>' + body;
+    }
+    if (!$("dialog").open) $("dialog").showModal();
+  }
+  $("filters").addEventListener("submit",event => {
+    event.preventDefault();
+    $("end").setCustomValidity($("start").value > $("end").value ? "结束日期应不早于开始日期" : "");
+    if (!$("filters").reportValidity()) return;
+    const applied = Object.fromEntries(filters.map(key => [key,$(key).value]));
+    if (state.view === "overview") state.period = $("period").value;
+    else if (applied.start !== state.applied.start || applied.end !== state.applied.end) state.period = "";
+    if (state.view === "shares") {
+      state.shareFilters = {role:applied.role,company:applied.company,department:applied.department};
+      for (const key of ["role","company","department"]) applied[key] = state.applied[key];
+    }
+    if (fixedRoles[state.view]) {
+      state.organization[state.view] = {company:applied.company,department:applied.department};
+      for (const key of ["role","company","department"]) applied[key] = state.applied[key];
+    }
+    state.applied = applied;
+    state.page = 1;
+    render();
+  });
+  for (const key of ["start","end"]) $(key).addEventListener("input",() => {
+    $("end").setCustomValidity("");
+    if (state.view === "overview") $("period").value = "";
+  });
+  $("period").addEventListener("change",() => {
+    if (!$("period").value) { state.period = ""; return; }
+    const {start,end} = presetRange($("period").value);
+    $("start").value = start;
+    $("end").value = end;
+    $("end").setCustomValidity("");
+    $("filters").requestSubmit();
+  });
+  $("role").addEventListener("change",() => loadOrganizations($("company").value,$("department").value));
+  $("company").addEventListener("change",departments);
+  $("reset").addEventListener("click",() => {
+    $("end").setCustomValidity("");
+    tableSorts.clear();
+    state.applied = {...defaultFilters}; state.organization = {}; state.shareFilters = {role:"",company:"",department:""}; state.linkScope = "period"; state.page = 1; state.period = ""; state.comparePeriod = "month"; loadFilters(); render();
+  });
+  $("guide").addEventListener("click",() => showDetail("guide"));
+  $("close").addEventListener("click",() => $("dialog").close());
+  $("back").addEventListener("click",() => {
+    state.detail = state.stack.pop();
+    showDetail(state.detail.kind,state.detail.key,state.detail.base);
+  });
+  $("dialog").addEventListener("close",() => { state.detail = null; state.stack = []; });
+  // Excel 工作簿使用 OOXML 和无压缩 ZIP，原型可离线导出。
+  function excelWorkbook(report) {
+    const schema = "http://schemas.openxmlformats.org";
+    const office = schema + "/officeDocument/2006/relationships";
+    const packageRels = schema + "/package/2006/relationships";
+    const spreadsheet = schema + "/spreadsheetml/2006/main";
+    const worksheet = rows => '<worksheet xmlns="' + spreadsheet + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+      rows[0].map((_,column) => '<col min="' + (column+1) + '" max="' + (column+1) + '" width="' +
+        Math.min(64,Math.max(18,...rows.map(row => String(row[column] ?? "").length * 1.7 + 2))) + '" customWidth="1"/>').join("") +
+      '</cols><sheetData>' + rows.map(row => "<row>" + row.map(value =>
+        typeof value === "number" && Number.isFinite(value) ? "<c><v>" + value + "</v></c>" :
+          '<c t="inlineStr"><is><t xml:space="preserve">' + escape(value) + "</t></is></c>").join("") + "</row>").join("") + '</sheetData></worksheet>';
+    const parts = {
+      "[Content_Types].xml": '<Types xmlns="' + schema + '/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+      "_rels/.rels": '<Relationships xmlns="' + packageRels + '"><Relationship Id="rId1" Type="' + office + '/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+      "xl/workbook.xml": '<workbook xmlns="' + spreadsheet + '" xmlns:r="' + office + '"><sheets><sheet name="统计数据" sheetId="1" r:id="rId1"/><sheet name="筛选与口径" sheetId="2" r:id="rId2"/></sheets></workbook>',
+      "xl/_rels/workbook.xml.rels": '<Relationships xmlns="' + packageRels + '"><Relationship Id="rId1" Type="' + office + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + office + '/worksheet" Target="worksheets/sheet2.xml"/></Relationships>',
+      "xl/worksheets/sheet1.xml": worksheet([report.headers,...report.rows]),
+      "xl/worksheets/sheet2.xml": worksheet([["项目","内容"],...(report.metadata || [])])
+    };
+    const encoder = new TextEncoder();
+    const header = (length,words) => {
+      const bytes = new Uint8Array(length);
+      const view = new DataView(bytes.buffer);
+      for (const [offset,value,size] of words) {
+        if (size === 4) view.setUint32(offset,value,true);
+        else view.setUint16(offset,value,true);
+      }
+      return bytes;
+    };
+    const files = [], directory = [];
+    let offset = 0, directorySize = 0;
+    for (const [name,xml] of Object.entries(parts)) {
+      const filename = encoder.encode(name);
+      const content = encoder.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + xml);
+      let crc = 0xffffffff;
+      for (const byte of content) {
+        crc ^= byte;
+        for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+      }
+      crc = (~crc) >>> 0;
+      files.push(header(30,[[0,0x04034b50,4],[4,20],[12,0x21],[14,crc,4],[18,content.length,4],[22,content.length,4],[26,filename.length]]),filename,content);
+      directory.push(header(46,[[0,0x02014b50,4],[4,20],[6,20],[14,0x21],[16,crc,4],[20,content.length,4],[24,content.length,4],[28,filename.length],[42,offset,4]]),filename);
+      offset += 30 + filename.length + content.length;
+      directorySize += 46 + filename.length;
+    }
+    const end = header(22,[[0,0x06054b50,4],[8,directory.length/2],[10,directory.length/2],[12,directorySize,4],[16,offset,4]]);
+    return new Blob([...files,...directory,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  }
+  function exportTable(report,name) {
+    const metadata = [["报表",name],["数据类型","客户演示数据，不代表真实业务"],["查询范围",appliedScope().join(" · ")],
+      ["链接范围",state.view === "shares" ? linkScopes[state.linkScope] : "不适用"],
+      ["文件统计口径","预览按发起记录，下载按地址发放记录；包含分享人自身文件操作；按文件分类筛选"],
+      ["访问口径","链接访问排除分享人自访；按链接包含分类筛选；保留有效访客对已停用分享人链接的行为"],
+      ["人员与组织","按行为人当前有效状态和当前组织、分类统计；无法识别的人只计次数"],
+      ["导出时间",new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",dateStyle:"short",timeStyle:"medium"}).format(new Date()) + "（北京时间）"]];
+    const url = URL.createObjectURL(excelWorkbook({...report,metadata}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "素材中心-" + name + "-" + state.applied.start + "至" + state.applied.end + ".xlsx";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function exportCurrent() {
+    exportTable(tableForExport,currentExportName());
+  }
+  $("export").addEventListener("click",exportCurrent);
+  document.addEventListener("click",event => {
+    const control = event.target.closest("button");
+    if (!control) return;
+    const {view,kind,key,detail,page,metricPage,shareView,attachmentView,sortTable,sortColumn,sortDirection} = control.dataset;
+    if (sortTable) {
+      tableSorts.set(sortTable,{column:Number(sortColumn),direction:sortDirection});
+      if ($("dialog").open && state.detail) {
+        if (state.detail.metricPage !== undefined) state.detail.metricPage = 1;
+        showDetail(state.detail.kind,state.detail.key,state.detail.base);
+      } else {
+        state.page = 1;
+        render();
+      }
+      [...document.querySelectorAll(".sort-direction[aria-pressed=true]")].find(button =>
+        button.dataset.sortTable === sortTable)?.focus({preventScroll:true});
+      return;
+    }
+    if (control.dataset.export === "current") exportCurrent();
+    if (control.dataset.export === "company") exportTable(companyExport,"企业使用排行");
+    if (view) { state.view = view; if (view === "attachment") state.attachmentView = "behavior"; state.page = 1; loadFilters(); render(); }
+    if (page) { state.page = Number(page); render(); }
+    if (shareView) { state.shareView = shareView; render(); }
+    if (attachmentView) { state.attachmentView = attachmentView; state.page = 1; loadFilters(); render(); }
+    if (metricPage && state.detail?.metricPage !== undefined) {
+      const {kind,key,base} = state.detail;
+      state.detail.metricPage = Number(metricPage);
+      showDetail(kind,key,base);
+      $("detail").querySelector('button[data-metric-page]:not(:disabled)')?.focus();
+    }
+    if (kind) {
+      if ($("dialog").open && state.detail) state.stack.push(state.detail);
+      showDetail(kind,key,state.stack.at(-1)?.rows);
+    }
+    if (detail && state.detail) {
+      state.detail.active = detail;
+      if (state.detail.metricPage !== undefined) state.detail.metricPage = 1;
+      showDetail(state.detail.kind,state.detail.key,state.detail.base);
+      if (state.detail.kind === "guide") {
+        $("dialog").scrollTop = 0;
+        $("detail").querySelector(".guide-nav .active")?.focus({preventScroll:true});
+      }
+    }
+  });
+  $("content").addEventListener("change",event => {
+    if (event.target.id === "link-scope") {
+      state.linkScope = event.target.value;
+      render();
+      $("link-scope").focus();
+      return;
+    }
+    if (event.target.id !== "compare-period") return;
+    state.comparePeriod = event.target.value;
+    render();
+    $("compare-period").focus();
+  });
+  loadFilters();
+  render();
+  let resizeTimer;
+  window.addEventListener("resize",() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (state.view === "overview" && !$("dialog").open) render(); },150);
+  });
+</script>
+</body>
+</html>

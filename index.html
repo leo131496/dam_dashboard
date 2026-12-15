@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>素材中心 · 分享行为数据看板</title>
-<meta name="description" content="素材中心分享行为数据看板演示：预览、下载、附件选用与分享传播分析。">
+<title>素材中心数据看板 · 客户演示版</title>
+<meta name="description" content="素材中心数据看板演示，覆盖员工与经销商使用、素材领用、分享传播与专项报表。">
 <style>
   :root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#303133;background:#f4f6f9;font-size:14px;--line:#e4e7ed;--muted:#606b7b;--blue:#1870d2;--green:#25834b}
   *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -45,6 +45,50 @@
   .metrics.overview-sharing{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 16px 14px;gap:10px}.overview-sharing .metric{padding:11px 13px}.overview-sharing .metric strong{font-size:25px}
   @media(max-width:1000px){.layout{padding:14px}.panels{grid-template-columns:1fr}}
   @media(max-width:620px){.head,.footer{align-items:flex-start;flex-direction:column}.tabs,.filters,.head{padding-left:12px;padding-right:12px}.tabs{gap:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.comparison-grid{grid-template-columns:1fr}.comparison-item+.comparison-item{border-top:1px solid var(--line);padding-top:12px}.panel-head{flex-wrap:wrap}.scope-note{padding-left:12px;padding-right:12px}.chart text{font-size:14px}.filters label{max-width:100%;min-width:0}.date input{min-width:0;width:min(141px,calc((100vw - 95px)/2))}}
+  [hidden]{display:none!important}#extra-filters{display:contents}.filters input[type=search]{width:165px;max-width:100%}
+  .secondary{margin:16px 0 0;gap:20px}.panel-head,.head-actions,.activity-controls{flex-wrap:wrap}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));margin:6px 16px 16px;background:#f3f7fc;border-radius:5px;gap:1px}
+  .summary>div{display:flex;flex-direction:column;gap:5px;padding:13px 16px;min-width:0}
+  .summary strong{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;color:#17263c}
+  .summary span,.summary small,.flow small{font-size:13px;color:#52647b;font-weight:400}
+  .breakdown,.keywords,.activity-controls{margin:12px 16px 16px}.breakdown summary{color:var(--blue);cursor:pointer;padding:4px 0}
+  .keywords{display:flex;gap:8px;flex-wrap:wrap}.activity-controls label{color:#52647b;font-size:13px}
+  .flow{padding:0 16px 12px;max-width:860px}.flow h3{font-size:15px}.flow h3 small{margin-left:8px}
+  .flow ol{list-style:none;padding:0;margin:0}.flow li{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:18px;position:relative;padding:8px 0 8px 20px}
+  .flow li:before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:#c7daf4}
+  .flow li:first-child:before{top:50%}.flow li:last-child:before{bottom:50%}
+  .flow time{color:#536178;font-size:13px;font-variant-numeric:tabular-nums}.flow time:before{content:"";position:absolute;top:calc(50% - 5px);left:0;width:10px;height:10px;background:#226eb6;border-radius:50%}
+  .route{display:flex;align-items:center;gap:9px}.route span{padding:8px 12px;background:#f4f6fa;border:1px solid #dfe7f0;border-radius:5px;min-width:104px}
+  .route .destination{background:#edf5ff;border-color:#c6dff8;color:#144e8c}.route i{position:relative;width:60px;height:2px;background:#608cc5}
+  .route i:after{content:"";position:absolute;top:-3px;right:0;border-left:6px solid #608cc5;border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .route b{color:#1b7844;font-size:12px;font-weight:500;white-space:nowrap}
+  .link-meta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;line-height:2;overflow-wrap:anywhere}.link-meta svg{width:180px;max-width:100%}.link-meta a{color:var(--blue)}
+  .dialog-body .summary,.dialog-body .breakdown,.dialog-body .activity-controls{margin-inline:0}.dialog-body .panel-note,.dialog-body .flow{padding-inline:0}
+  .dialog-body .subtabs{gap:4px 14px}.dialog-body .subtabs button{padding:9px 0}.dialog-head h2{overflow-wrap:anywhere}.dialog-body h3{font-size:15px}
+  .footer{flex-wrap:wrap}.head-actions button{height:auto;min-height:34px}.panel-head{overflow-wrap:anywhere}.scroll th,.scroll td{font-variant-numeric:tabular-nums}
+  @media(max-width:700px){
+    .flow li{grid-template-columns:1fr;gap:7px;padding-left:17px}.route{gap:5px}.route span{min-width:0;font-size:13px;padding:7px 6px}.route i{width:27px;min-width:14px}
+    .route small{display:block}.summary{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px}.summary>div{padding:9px}.summary strong{font-size:18px}
+    .summary>div:nth-last-child(1):nth-child(odd){grid-column:1/-1}.summary span,.summary small{font-size:12px}.secondary{gap:8px 14px}
+    .filters input[type=search]{max-width:100%}.panel-head .actions{max-width:100%}.head-actions{gap:6px}.dialog-body{padding:0 12px 16px}.guide-nav{position:static}
+    .tabs button{padding:10px 1px}.tabs{row-gap:0}.footer{align-items:stretch}.footer span{font-size:12px}.dialog-head{padding:12px}
+  }
+  .tree,.tree ul{list-style:none;padding-left:16px;margin:0}.tree{padding:6px 0 12px;display:flex;gap:14px;flex-wrap:wrap}.tree li{position:relative;display:flex;align-items:center;gap:6px;padding:5px 0}
+  .tree ul>li{padding-left:14px}.tree ul>li:before{content:"";position:absolute;left:0;top:0;height:100%;border-left:1px solid #88add7}
+  .tree ul>li:first-child:before{top:50%;height:50%}.tree ul>li:last-child:before{height:50%}.tree ul>li:only-child:before{display:none}
+  .tree ul>li:after{content:"";position:absolute;left:0;top:50%;width:14px;border-top:1px solid #88add7}
+  .tree details summary{color:#556477;font-size:12px;white-space:nowrap;cursor:pointer;padding:5px}
+  .branch-name{background:#f0f6fd;color:#155898;border:1px solid #ccddf2;border-radius:6px;min-width:105px;padding:9px;line-height:1.6;font-weight:600}.branch-name:hover{border-color:#1870d2}
+  .branch-name small{display:block;font-weight:400;font-size:11px}.profile{font-size:13px;line-height:1.8;color:#49576a;padding:12px;background:#f5f7fa;margin-bottom:14px;overflow-wrap:anywhere}
+  .preview-sheet{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:16px auto;border:1px solid #e1e5eb;max-width:650px;overflow:hidden}
+  .preview-sheet>div:first-child{padding:15px;overflow-wrap:anywhere}.swatch{display:grid;grid-template-columns:repeat(4,1fr)}.swatch i{aspect-ratio:1;background:repeating-linear-gradient(90deg,transparent 0 3px,#ffffff25 3px 4px),var(--tone)}.swatch i:nth-child(2n){transform:rotate(90deg)}
+  .summary button{border:0;background:none;text-align:left;padding:0;color:var(--blue)}.summary button:hover{text-decoration:underline}
+  @media(max-width:620px){.tree li{display:block}.tree ul{padding-left:8px}.tree ul>li{padding-left:11px}.tree ul>li:after{width:11px;top:30px}.tree ul>li:before,.tree ul>li:first-child:before{top:0;height:100%}.tree ul>li:last-child:before{height:30px}.tree ul>li:only-child:before{display:block}.tree .branch-name{min-width:90px;padding:5px}.preview-sheet{grid-template-columns:1fr}}
+  .link-list :is(th,td):first-child{position:sticky;left:0;z-index:1;background:#f8fafd;border-right:1px solid #e2e9f1}
+  .link-list :is(th,td):last-child{position:sticky;right:0;z-index:1;background:#fff;border-left:1px solid #e2e9f1}
+  .link-list th:last-child{background:#f5f7fa}.link-list .actions{flex-wrap:nowrap}
+  @media(max-width:850px){.link-list :is(th,td):last-child{position:static}.link-list :is(th,td):first-child{max-width:132px;white-space:normal}}
+  @media(max-width:480px){.link-list :is(th,td):first-child{position:static}}
 </style>
 </head>
 <body>
@@ -52,7 +96,7 @@
   <p class="breadcrumb">素材中心 / 数据看板</p>
   <section class="page" aria-label="看板筛选">
     <header class="head">
-      <div><h1>分享行为数据看板</h1><p class="note" style="margin-top:6px">客户演示版 · 示例数据，日期随演示当天更新</p></div>
+      <div><h1>素材中心数据看板</h1><p class="note" style="margin-top:6px">客户演示版 · 示例数据，日期随演示当天更新</p></div>
       <div class="head-actions"><button type="button" class="btn" id="guide">指标口径</button><button type="button" class="btn" id="export">导出当前表</button></div>
     </header>
     <nav class="tabs" id="navigation" aria-label="统计视图"></nav>
@@ -63,10 +107,11 @@
       <label id="company-filter"><span id="company-label">企业</span><select id="company"></select></label>
       <label><span id="department-label">部门</span><select id="department"></select></label>
       <label>素材分类<select id="category"></select></label>
+      <div id="extra-filters"></div>
       <div class="actions"><button class="btn primary">查询数据</button><button type="button" class="btn" id="reset">重置</button></div>
     </form>
     <p class="footnote note" id="range" aria-live="polite"></p>
-    <p class="scope-note note">统计分享页的预览发起与下载地址发放。历史数据按行为人当前有效状态、当前组织及素材分类统计；全部数据仅用于演示。</p>
+    <p class="scope-note note">预览按发起记录、下载按地址发放记录统计。人员按当前状态和组织归属统计。所有数据仅用于演示。</p>
   </section>
   <div id="content"></div>
 </main>
@@ -75,7 +120,7 @@
   <div class="dialog-body" id="detail"></div>
 </dialog>
 <script>
-  const tabs = { overview:"总览", employee:"员工", dealer:"经销商销售", company:"企业与部门", material:"素材", attachment:"附件", shares:"分享传播" };
+  const tabs = { overview:"总览", employee:"员工", dealer:"经销商销售", company:"企业与部门", material:"素材", attachment:"附件", shares:"分享传播", reports:"报表中心" };
   const fixedRoles = { employee:"员工", dealer:"经销商销售" };
   const comparisonPeriods = { month:"本月对比上月", quarter:"本季度对比上一季度", year:"本年对比上一年" };
   const periods = { "":"自定义", week:"本周", month:"本月", quarter:"本季度", year:"本年", previousYear:"上一年" };
@@ -199,7 +244,7 @@
     id:JSON.stringify(["selection",link.id,asset.id,file]),
     date:link.selectedOn,time:link.selectedOn + " 09:00",kind:"select",person:link.publisher,asset,file,link
   }))));
-  const shareViews = { links:"分享链接", files:"分享附件统计", users:"用户追踪", chain:"传播链路" };
+  const shareViews = { links:"分享链接", files:"分享附件统计", users:"用户追踪", chain:"传播链路", behavior:"客户行为数据", flow:"传播时序图" };
   const linkScopes = { period:"本期发布或有行为",active:"本期有行为",all:"截至结束日全部链接" };
 
   const unique = values => new Set(values).size;
@@ -215,6 +260,416 @@
       return true;
     });
   }
+  // 分享页日志、素材中心访问与关键词是三组独立的演示数据。
+  const dayFromToday = n => new Date(Date.parse(today) + n*86400000).toISOString().slice(0,10);
+  const fan = {id:"p13",role:"粉丝",name:"顾岚"};
+  const buyer = {id:"p14",role:"会员",name:"孙宁"};
+  const guest = {id:"p15",role:"外部访客",name:"访客 002"};
+  people.push(leadVisitor,nextVisitor,fan,buyer,guest);
+  const dealers = {
+    p3:["上海市","林晨"],p4:["江苏省","周妍"],p5:["广东省","林晨"],p10:["浙江省","周妍"],p9:["福建省","林晨"]
+  };
+  const contact = p => {
+    if (!p.id || p.role === "外部访客") return ["—","—","—","—","—",p.id ? "demo_"+p.id : "—"];
+    const [job,province,city] = ({
+      p11:["设计总监","江苏省","南京市"], p13:["项目经理","广东省","广州市"], p14:["采购主管","浙江省","杭州市"],
+      p3:["销售经理","上海市","上海市"], p4:["销售顾问","江苏省","苏州市"], p5:["销售经理","广东省","深圳市"]
+    })[p.id] || ["渠道专员","上海市","上海市"];
+    return ["138****"+p.id.slice(1).padStart(4,"0"),p.id+"***@example.com",job,province,city,"demo_"+p.id];
+  };
+  // 用独立账号和行为标识模拟从分享、转发、留资到领取文件的过程。
+  const interactions = [];
+  function addActivity(kind,idx,person,days,hm,source) {
+    const date=dayFromToday(days), link=shareLinks[idx];
+    const target=kind==="访问" ? shareOpens : kind==="留资" ? shareLeads : interactions;
+    target.push({id:"demo-"+kind+"-"+target.length,kind,date,time:date+" "+hm,link,person,source});
+  }
+  addActivity("访问",0,fan,0,"15:48",leadVisitor);
+  addActivity("访问",0,buyer,0,"15:51",fan);
+  addActivity("留资",0,buyer,0,"15:53");
+  addActivity("访问",0,guest,0,"15:56",buyer);
+  addActivity("访问",1,buyer,-3,"11:02",people[2]);
+  addActivity("访问",2,fan,-2,"13:42",people[4]);
+  addActivity("访问",3,leadVisitor,-1,"14:27",people[1]);
+  for (const [idx,p,days,time,kind] of [
+    [0,leadVisitor,0,"15:37","在线查看"],[0,leadVisitor,0,"15:39","发送邮箱"],
+    [0,leadVisitor,0,"15:41","生成下载链接"],[0,fan,0,"15:49","发送邮箱"],
+    [0,buyer,0,"15:54","生成下载链接"],[0,guest,0,"15:58","在线查看"],
+    [0,people[2],0,"15:32","发送邮箱"],[1,buyer,-3,"11:08","生成下载链接"],
+    [1,buyer,-3,"11:13","发送邮箱"],[2,fan,-2,"13:45","在线查看"],
+    [3,leadVisitor,-1,"14:29","发送邮箱"],[3,leadVisitor,-1,"14:30","生成下载链接"]
+  ]) addActivity(kind,idx,p,days,time);
+  const sessions=[], searches=[];
+  for (const [i,n] of [0,1,2,3,6,8,9,12,13,14,16,18,21,23,25,28,32,48,72,365].entries()) {
+    const person=people[(i+Math.floor(i/3))%2], date=dayFromToday(-n);
+    const time=date+" "+(i%2 ? "14:06":"09:18");
+    sessions.push({person,time,date,seconds:168+(i*127)%920});
+    searches.push({person,time:time.slice(0,-2)+(i%2 ? "08":"20"),date,word:["模块地毯","办公空间","安装说明","色卡","模块地毯","酒店案例"][i%6]});
+  }
+  for (const [i,link] of shareLinks.entries()) {
+    link.expires = link.id==="S106" || link.id.startsWith("H") ? dayFromToday(-1) : i%2 ? dayFromToday(30+i) : "";
+    link.notice = i%2===0;
+    link.url = "https://leo131496.github.io/dam_dashboard/#link="+link.id;
+    link.description = link.assets.map(a=>a.name).join("、");
+  }
+  const linkStatus = l => l.expires && l.expires<today ? "已失效" : "生效中";
+  const linkNotice = l => l.notice ? "开启" : "关闭";
+  const inPeriod = date => date>=state.applied.start && date<=state.applied.end;
+  const fitsCategory = a => !state.applied.category || [a.category,a.category+"/"+a.child].includes(state.applied.category);
+  const countUsers = rows => unique(rows.map(e=>personKey(e.person)).filter(Boolean));
+  const duration = seconds => [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
+  const extras = {dealer:{},shares:{},reports:{},material:{}};
+  const reportNames = {words:"搜索关键词",links:"分享链接统计",dealer:"经销商销售分享链接",history:"下载记录"};
+  let reportView="words";
+  const tabsByGroup = {employee:{use:"使用明细",visits:"员工使用情况"},dealer:{use:"使用明细",published:"分享数据分析"},material:{use:"素材使用排行",collect:"素材领用统计"}};
+  const groupView = {employee:"use",dealer:"use",material:"use"};
+  const filterDefinitions = {
+    dealer:[["region","所在地区",["上海市","江苏省","广东省","浙江省"]],["manager","美利肯销售",["林晨","周妍"]]],
+    shares:[["valid","链接状态",["生效中","已失效"]],["notice","互动通知",["开启","关闭"]],["query","链接标题或分享人"]],
+    material:[["title","素材名称"],["format","文件类型",["pdf","jpg","mp4","xlsx"]]],
+    reports:[["word","搜索词或员工"]]
+  };
+  function activeFilters(){
+    const v=state.view;
+    if (v!=="reports") return filterDefinitions[v] || [];
+    return ({words:filterDefinitions.reports,links:filterDefinitions.shares,
+      dealer:[...filterDefinitions.dealer,["org","经销商",["华东建材","南方空间"]]],history:[]})[reportView];
+  }
+  function extraInputs(){
+    const data=extras[state.view]||{};
+    $("extra-filters").innerHTML=activeFilters().map(([k,title,values])=>'<label>'+title+
+      (values?'<select id="extra-'+k+'"><option value="">全部</option>'+values.map(x=>'<option'+(data[k]===x?' selected':'')+'>'+escape(x)+'</option>').join("")+'</select>':
+      '<input type="search" id="extra-'+k+'" maxlength="64" placeholder="输入关键词" value="'+escape(data[k])+'">')+'</label>').join("");
+    const report=state.view==="reports";
+    const session=state.view==="employee" && groupView.employee==="visits";
+    const log=report && reportView==="history";
+    $("filters").hidden=log;
+    $("category").parentElement.hidden=session || (report && reportView==="words");
+    $("role-filter").hidden=report || Boolean(fixedRoles[state.view]);
+    $("company-filter").hidden=report || state.view==="employee";
+    $("department").parentElement.hidden=report;
+    $("export").hidden=log;
+  }
+  function extraScope(){
+    return activeFilters().map(([k,label])=>extras[state.view][k]?label+" "+extras[state.view][k]:"").filter(Boolean);
+  }
+  function matchDealer(p){
+    const f=extras[state.view]||{}, [region,manager]=dealers[p.id]||[];
+    return (!f.region || f.region===region) && (!f.manager || manager===f.manager) && (!f.org || p.company===f.org);
+  }
+  function matchLink(l){
+    const f=extras[state.view]||{};
+    return (!f.valid || f.valid===linkStatus(l)) && (!f.notice || f.notice===linkNotice(l)) &&
+      (!f.query || (l.name+" "+l.publisher.name).toLowerCase().includes(f.query.toLowerCase()));
+  }
+  function matchMaterial(a){
+    const {title,format}=extras.material;
+    return fitsCategory(a) && (!title || a.name.includes(title)) && (!format || a.files.some(file=>file.endsWith("."+format)));
+  }
+  function staffMatches(p) {
+    const {company,department}=organizationScope();
+    return (!company || company===p.company) && (!department || p.company+"/"+p.department===department);
+  }
+
+  const panel = (title,body,hint="",actions="") => '<section class="panel"><div class="panel-head"><h2>'+escape(title)+'</h2>'+actions+'</div>'+
+    (hint?'<p class="note panel-note">'+escape(hint)+'</p>':"")+body+'</section>';
+  const subnav = (items,current) => '<nav class="tabs panel secondary" aria-label="统计内容">'+Object.entries(items).map(([id,label])=>
+    '<button type="button" data-section="'+id+'" '+(id===current?'class="active" aria-current="page"':'')+'>'+label+'</button>').join("")+'</nav>';
+  const strip = (entries,types=[]) => '<div class="summary">'+entries.map(([label,value,more],i)=>
+    '<div><span>'+escape(label)+'</span><strong>'+(types[i]?'<button data-metric-type="'+types[i]+'">'+escape(value)+'</button>':escape(value))+'</strong>'+(more?'<small>'+escape(more)+'</small>':'')+'</div>').join("")+'</div>';
+  const dataTable = (headers,values,cell=(v)=>escape(v))=>table(headers,values.map((row,i)=>row.map((v,c)=>cell(v,c,i))),state.page,
+    {pageField:"page",exportTo:true,rawRows:values});
+  function reportTitle(){
+    const v=state.view;
+    if (v==="reports") return reportNames[reportView];
+    if (tabsByGroup[v] && groupView[v]!=="use") return v==="dealer" ? "经销商分享数据分析":tabsByGroup[v][groupView[v]];
+    return "";
+  }
+  function staffPanel(){
+    const staff=people.filter(p=>p.role==="员工" && countsInDashboard(p) && staffMatches(p));
+    const visits=sessions.filter(e=>inPeriod(e.date) && staff.includes(e.person));
+    const published=shareLinks.filter(l=>staff.includes(l.publisher) && inPeriod(l.selectedOn));
+    const sum=rows=>rows.reduce((n,r)=>n+r.seconds,0);
+    const mean=n=>staff.length?(n/staff.length).toFixed(2):"—";
+    const values=staff.map(p=>{
+      const rows=visits.filter(e=>e.person===p);
+      return [p.name,p.department,rows.length,duration(sum(rows)),rows.length?duration(Math.ceil(sum(rows)/rows.length)):"—",
+        rows.map(e=>e.time).sort().at(-1)||"—",published.filter(l=>l.publisher===p).length];
+    });
+    return panel("员工使用情况",strip([["员工访问总时长",duration(sum(visits)),"时 / 分 / 秒"],
+      ["员工平均访问次数",mean(visits.length),visits.length+" 次访问"],["员工平均分享链接个数",mean(published.length),published.length+" 条已发布链接"]])+
+      dataTable(["员工姓名","部门","访问次数","访问总时长","平均访问时长","最后一次登录时间","分享链接个数"],values,
+        (v,c,i)=>c===0 ? button(v,"sessions",staff[i].id):escape(v)),
+      "统计素材中心的登录和访问。按所选部门的全部有效员工计算人均值，包含未访问员工。点击姓名查看访问记录和发布的链接。");
+  }
+  function staffDetail(id){
+    const p=people.find(p=>p.id===id);
+    const rows=sessions.filter(e=>e.person===p && inPeriod(e.date));
+    const links=shareLinks.filter(l=>l.publisher===p && inPeriod(l.selectedOn));
+    $("dialog-title").textContent=p.name+" · 素材中心使用记录";
+    $("detail").innerHTML='<h3>访问记录</h3>'+table(["登录时间","访问时长"],rows.map(e=>[e.time,duration(e.seconds)]))+
+      '<h3>本期发布的链接</h3>'+table(["分享标题","发布日期","状态"],links.map(l=>[button(l.name,"publishedLink",l.id),l.selectedOn,linkStatus(l)]));
+  }
+  function linkRecord(link,start,end,byVisitor=false,allFiles=false){
+    const {role,company,department}=state.applied;
+    const pick=source=>uniqueEvents(source).filter(e=>e.link.id===link.id && e.date>=start && e.date<=end && countsInDashboard(e.person) &&
+      (!byVisitor || ((!role || e.person.role===role) && (!company || company===e.person.company) &&
+        (!department || department===e.person.company+"/"+e.person.department))));
+    const opens=pick(shareOpens).filter(e=>!personKey(e.person) || personKey(e.person)!==personKey(link.publisher));
+    const fileEvents=pick(events).filter(e=>allFiles || fitsCategory(e.asset));
+    const leads=pick(shareLeads), actions=pick(interactions);
+    return {link,opens,fileEvents,leads,actions,published:link.selectedOn>=start && link.selectedOn<=end};
+  }
+  function dealerReport(){
+    const rows=shareLinks.filter(l=>l.publisher.role==="经销商销售" && inPeriod(l.selectedOn) && l.assets.some(fitsCategory) &&
+      matchDealer(l.publisher) && (state.view==="reports" || staffMatches(l.publisher))).sort((a,b)=>b.selectedOn.localeCompare(a.selectedOn));
+    const values=rows.map(l=>{
+      const p=l.publisher, stats=linkRecord(l,"",state.applied.end);
+      return [p.company,p.name,...dealers[p.id],l.name,l.selectedOn,stats.opens.length,countUsers(stats.opens),
+        stats.opens.filter(e=>inPeriod(e.date)).length,p.department,countsInDashboard(p)?"在职":"已停用"];
+    });
+    return panel("经销商销售分享链接",strip([["发布链接数",rows.length],["发布人数",unique(rows.map(l=>personKey(l.publisher)))],
+      ["链接累计访问次数",values.reduce((n,v)=>n+v[6],0)]])+
+      dataTable(["经销商名称","经销商销售名称","地区","美利肯销售名称","分享素材名称","分享日期","累计访问次数","累计访问人数","本期访问次数","所属部门","人员状态"],
+        values,(v,c,i)=>c===4?button(v,"publishedLink",rows[i].id):escape(v)),
+      "按链接发布日期筛选。原报表的“分享次数”对应链接访问次数，现与实际发布链接数分列。累计值截至查询结束日。");
+  }
+  function selectedForAsset(asset,file="",since=state.applied.start){
+    const {end,role,company,department}=state.applied;
+    return selections.filter(e=>e.date>=since && e.date<=end && e.asset===asset && (!file || e.file===file) &&
+      countsInDashboard(e.person) && (!role || role===e.person.role) && (!company || company===e.person.company) &&
+      (!department || department===e.person.company+"/"+e.person.department));
+  }
+  function collectReport(){
+    const records=assets.filter(matchMaterial);
+    const values=records.map(a=>{
+      const rows=selectedForAsset(a), allRows=selectedForAsset(a,"","");
+      return [a.name,a.category+" / "+a.child,unique(rows.map(e=>e.link.id)),countUsers(rows),unique(allRows.map(e=>e.link.id)),countUsers(allRows),
+        a.files.length,Array.from(new Set(a.files.map(f=>f.split(".").pop().toUpperCase()))).join(" / ")];
+    });
+    return panel("素材领用统计",dataTable(["素材标题","素材分类","本期领用次数","本期领用人数","总计领用次数","总计领用人数","附件数","文件类型"],
+      values,(v,c,i)=>c===0?button(v,"collection",records[i].id):escape(v)),
+      "按分享人筛选，每条已发布链接对同一素材计一次。总计截至查询结束日。点击素材查看单文件统计与关联分享链接。");
+  }
+  function collectDetail(id){
+    const a=assets.find(a=>a.id===id);
+    const file=state.detail.file || "";
+    const chosen=selectedForAsset(a,file,"");
+    const links=Array.from(new Set(chosen.map(e=>e.link)));
+    const files=selectedEvents("",state.applied.end).filter(e=>e.asset===a && (!file || file===e.file));
+    const count=summarize(files);
+    $("dialog-title").textContent=a.name+" · 单文件统计数据";
+    $("detail").innerHTML='<div class="actions dialog-context"><label for="single-file">选择文件</label><select id="single-file"><option value="">全部文件</option>'+
+      a.files.map(f=>'<option'+(f===file?' selected':'')+'>'+escape(f)+'</option>').join("")+'</select><span class="note">累计至 '+state.applied.end+'</span></div>'+
+      strip([["累计领用次数",links.length],["累计领用人数",countUsers(chosen)],["预览数",count.previews],["下载文件次数",count.downloads],["下载文件人数",count.downloaders]])+
+      '<p class="note dialog-context">人员筛选对领用按分享人计算，对预览和下载按操作人计算。关联链接的访问量包含全部有效访客。</p>'+
+      table(["分享标题","生成链接员工或销售","链接状态","总计访问次数","总计访问人数","发布日期"],links.map(l=>{
+        const opens=linkRecord(l,"",state.applied.end).opens;
+        return [button(l.name,"publishedLink",l.id),l.publisher.name,linkStatus(l),opens.length,countUsers(opens),l.selectedOn];
+      }));
+  }
+  function keywordReport(){
+    const search=extras.reports.word || "";
+    const rows=searches.filter(e=>countsInDashboard(e.person) && inPeriod(e.date) && (e.word+" "+e.person.name).includes(search));
+    const ranked=Array.from(new Set(rows.map(e=>e.word))).map(word=>[word,rows.filter(e=>e.word===word).length]).sort((a,b)=>b[1]-a[1]);
+    return panel("搜索关键词",'<div class="keywords">'+ranked.map(([word,n])=>'<button class="btn" data-word="'+escape(word)+'">'+escape(word)+' · '+n+'</button>').join("")+
+      (search?'<button class="link" data-word="">清除搜索</button>':"")+'</div>'+
+      dataTable(["搜索词名称","使用时间","使用员工","手机号","所属部门"],rows.map(e=>[e.word,e.time,e.person.name,contact(e.person)[0],e.person.department])),
+      "按素材中心的搜索时间统计，点击关键词筛选明细。联系方式为演示数据。");
+  }
+  function linksReport(){
+    const records=shareLinks.filter(l=>l.selectedOn<=state.applied.end && l.assets.some(fitsCategory) && matchLink(l))
+      .map(l=>linkRecord(l,state.applied.start,state.applied.end));
+    const values=records.map(({link:l,opens,actions,leads,fileEvents})=>{
+      const generated=actions.filter(e=>e.kind==="生成下载链接"),mail=actions.filter(e=>e.kind==="发送邮箱");
+      return [l.name,l.publisher.name,opens.length,countUsers(opens),actions.filter(e=>e.kind==="在线查看").length,leads.length,countUsers(leads),
+        generated.length,countUsers(generated),mail.length,countUsers(mail),summarize(fileEvents).downloads,linkNotice(l),l.expires||"长期有效",l.selectedOn,l.description,l.url];
+    });
+    return panel("分享链接统计",dataTable(["分享链接名称","归属人","访问数","访问人数","在线查看数","留资数","留资人数","生成下载链接数","生成下载链接人数","发送邮箱数","发送邮箱人数","分享文件下载次数","互动通知","有效期","发布日期","分享链接简介","链接"],
+      values,(v,c,i)=>c===0?button(v,"periodLink",records[i].link.id):escape(v)),"显示截至结束日发布的全部匹配链接。行为仅统计查询期间，链接指向对应的演示详情。");
+  }
+  const storageName="dam-dashboard.reports.v1";
+  let historyRows=[],persisted=false;
+  try {
+    const old=JSON.parse(localStorage.getItem(storageName)||"[]");
+    if(Array.isArray(old)) historyRows=old.filter(r=>r && Array.isArray(r.rows) && Array.isArray(r.headers) && Array.isArray(r.metadata) && typeof r.filename==="string").slice(0,30);
+    persisted=true;
+  } catch {}
+  function historyPanel(){
+    return panel("下载记录",table(["报表名称","导出时间","查询日期","记录数","状态","操作"],historyRows.map((r,i)=>
+      [escape(r.name),escape(r.when),escape(r.range),r.rows.length,"已生成",'<button class="link" data-redownload="'+i+'">重新下载</button>'])),
+      (persisted?"本浏览器保留最近 30 次导出。":"浏览器存储不可用，记录仅保留至关闭页面。")+"重新下载使用导出时的数据与筛选条件。");
+  }
+  function reportCenter(){
+    return subnav(reportNames,reportView)+({words:keywordReport,links:linksReport,dealer:dealerReport,history:historyPanel}[reportView])();
+  }
+
+  // Precomputed 37×37 QR codes for the public demo detail links.
+  const qrBits={
+  "S101": "/lEOS/wSwkCQbpjQirt0AmQ126P0GS7BWD4JB/qqqq/gC1GKAJaqQy0B7Fra21nKOgV3ElpM0wFnTc9hvMNtR5xcA7Qerpj9PhLCNCLqdY7/xI3TlGlx58BQiTBtK5jmKWL+TkOuTIFCMG8BSsRD884bDUrJDkii55oNXnKpvp7WrLqM6f+AQUD0Z/lQkuswX3x3HbpK6Y/F1N2tLW6WVPlzBJF7gg/pvNTngA==",
+  "S102": "/rqAc/wVkjFQbp2M+rt1Ooe126JzBS7BK/kVB/qqqq/gF6BNALc8MupeSSlU46zJJnSxQ61QosDpdSzv4LKqW+5IYnMC17tzBjGDxlMtbc2ztUrRqor/39KHlUGhe1/6WIRSdqAjePCFLAAVOwNfj2+VNaoq0jll1p8RL7VAln1YkvtL9f4AUofsV/vOqiqwV82xEbp+mE/d1D4jFa6zSIi1BHZn88/uhDdpgA==",
+  "S103": "/mIOS/wXqtLQbpxiwrt0IGQ12629Pa7BIxqZB/qqqq/gCwPDAKoSCgiSQUra20PlHpc/OF7emiF2Tc9hnFEkYw/+WpCM5pg9PlJDNLCjVgatjalXlmlx53MZraIvY7x0YCb8TkOueAsLFOOTw+DRfy4bDUoJatrr4r6fF1bojp7WqijFzf2AamRkb/nYkuswR64/GbrYoK/V0B2tLW65cGs7BKXpyy/ovNTngA==",
+  "S104": "/lkOS/wXLtLQbppiwrt0ImQ126n9Pa7BEhqZB/qqqq/gD0PDAKp0CgiSZRra20ulHpc/O17emiFmTc9hmFEkYw3uUpCc9pB9PpIP0LCjV6b9jalT0mlx51ApraItcrx0YGbcTkOuWBMLFPMTQ+DRqw4bDUmButrr4vifF1brjp7WqCnFzf2AamRkb/nYkuswS64/GbraoK/V0Q2tLW67cGs7BKXpyy/ovNTngA==",
+  "S105": "/oGAc/wVFjFQbpuM+rt1OIe126YzBS7BGvkVB/qqqq/gE+BNALdaMupebXlU46SJJnSxQK1QosD5dSzv5LKqW+xYanMSx7MzBvHPIlMtbG3jtUrV7or/3/G3lUGjal/6WMRydqAjWOiFLBCVuwNfW0+VNamiAjll1tkRL7VDln1YkPpL9f4AUofsV/vOqiqwW82xEbp8mE/d1S4jFa6xSIi1BHZn88/uhDdpgA==",
+  "S106": "/omAc/wVWjFQbpnM+rt1OIe126ZzBS7BGPkVB/qqqq/gE2BNALdQMupf4OlU46DNJnSxYJ1QosL5dSzvpLKqW+1YenMSxjMzBjFLzFMtbemztUrZ6Ir/35KnlUGja1/6WMBQdqAheOiFLBiduwNfHw2VNaiGwjll1psRL7Ughn1YkupL9f4AcIfsV/reqiqwXw2xEbpUmE/d1S4jFa6zSIi1BFZn88/vhDdpgA==",
+  "H0": "/gSOS/wWWtLQbpFiwrt0x2Q1262FPa7BItqZB/qqqq/gDIPDAKozCgiWaAra50Whnpcf+NLemSMgzc9hpNAkYwweSpCM4YP9PhJrYrCi0ktdjYlduGlxp6JdraIieJx0YCJvTkOv39sLFOoKg+DRX/gbDUmAWtrr7bifFzaBNp7XuLYlzfyAY2Rkb/mgkuswSi4/GbqgoK/V052tLW658Gs7BAnpyy/q/NTjgA==",
+  "H1": "/jcOS/wWmtLQbpFiwrt052Q1263FPa7BI9qZB/qqqq/gBEPDAKoXCgiVQZra50XHnpcfm8LemSEhzc9hpPAkYw8e0pCM8IO9PhKnhrCi0OIdjYlZnGlx58NdraIiaJx0YGZvTkOt3sMLFPqGg+DRS5obDUkJ2trr6fifFzbCBp7XurYlzfyAQ2Rkb/gokuswTm4/GbrGoK/V092tLW6/8Gs7BAnpyy/q/NTjgA==",
+  "H2": "/uBbG/wQeHhQbqA3lrt0bc6V26CQaK7BSnAxB/qqqq/gCqlpAKMqX1kvzrBwTdzQy8JLcVh0M4RkmJo0zliOyaRLB8XZsq1XlLjy9eX3gOj3JyPAizwk02r3BwiFPckhNQjH5OkHqwZeQbAsqUp7Xs1OWBiOsHBBfM3KQmJKjDR9HfJwmPmAa87MR/tlx6pwRASVE7p39f+F0DcHh+6qpT5vBINDYY/vqYG2gA==",
+  "H3": "/uUAc/wUKjFQbpbs+rt134e126YLBS7BGTkVB/qqqq/gECBNALdVMupYZWlU36rtpnSRgAFQocC+9Szv3DGqW+2Y8nMC0aQzBvHnfFMs6AiTtWrfwor//0LTlUGuYH/6WITjdqAiz6iFLAmEOwNfJxmVNakjojll1bsRL9UpLn1ZgmSr9f8AWYfsV/o2qiqwUg2xEbpKmE/d1j4jFa63yIi1BMpn88/sxDdtgA==",
+  "H4": "/ricA/wQzb9QboW5rrt1jkCl26/MGS7BbmxBB/qqqq/gHJGKAIu7mEfI7gG3UaCzRfqpKYv6C2WihOvzvr+SuGDsLyZXiSsvdzY2hCLr9WSW4D+4zLIcERM0iTJk6tVQ8jgg+JjBPTa9z5oikan1nnaJRG2i0bddCKxEeoBxf7pF/jVs6f6AbtK8Q/tFJCpQQrx3HbrmMu/10FbAm66NKwaNBHDNWW/otfBxgA=="
+};
+  function qrPath(id){
+    const bytes=atob(qrBits[id]);
+    let d="";
+    for(let i=0;i<1369;i++) if(bytes.charCodeAt(i>>3)&(128>>(i%8))) d+="M"+(4+i%37)+" "+(4+Math.floor(i/37))+"h1v1h-1z";
+    return d;
+  }
+
+  const identity = p => p.role==="外部访客"?"游客":p.role;
+  const behaviorTypes=["访问","在线查看","预览","生成下载链接","发放下载地址","发送邮箱","留资"];
+  const identities=["游客","粉丝","会员","员工","经销商销售","未知"];
+  function behaviorEvents(records){
+    return records.flatMap(({opens,fileEvents,leads,actions})=>[
+      ...opens.map(e=>({...e,kind:"访问"})),...fileEvents.map(e=>({...e,kind:e.kind==="preview"?"预览":"发放下载地址"})),
+      ...leads.map(e=>({...e,kind:"留资"})),...actions
+    ]).sort((a,b)=>b.time.localeCompare(a.time));
+  }
+  function behaviorSummary(records){
+    const events=behaviorEvents(records);
+    const types=["访问","生成下载链接","发送邮箱","留资"];
+    const rows=types.map(kind=>events.filter(e=>e.kind===kind));
+    const cols=types.map((kind,i)=>[kind+"数",rows[i].length,countUsers(rows[i])+" 人"]);
+    const split=identities.map(id=>[id,...rows.map(list=>{
+      const group=list.filter(e=>identity(e.person)===id);
+      return group.length+" 次 / "+countUsers(group)+" 人";
+    })]);
+    return strip(cols,types)+'<details class="breakdown"><summary>按客户身份查看次数和人数</summary>'+
+      table(["身份",...types],split)+'</details>';
+  }
+  const eventColumns=["时间","行为名称","身份","姓名","分享链接","文件","手机号","邮箱","职位","省份","城市","OpenID"];
+  function behaviorData(records,detail=false){
+    const f=detail?state.detail:behaviorFilter;
+    const events=behaviorEvents(records).filter(e=>(!f.action || f.action===e.kind) && (!f.identity || f.identity===identity(e.person)));
+    const select=(key,label,items)=>'<label>'+label+' <select data-behavior="'+key+'"><option value="">全部</option>'+
+      items.map(s=>'<option '+(f[key]===s?"selected":"")+'>'+s+'</option>').join("")+'</select></label>';
+    const raw=events.map(e=>[e.time,e.kind,identity(e.person),e.person.name,e.link.name,e.file||"—",...contact(e.person)]);
+    const body=raw.map((row,i)=>row.map((v,c)=>!detail && c===4?button(v,"share",events[i].link.id):escape(v)));
+    if (detail) detailExport={headers:eventColumns,rows:raw};
+    return '<div class="actions activity-controls">'+select("action","行为",behaviorTypes)+select("identity","身份",identities)+
+      (detail?'<button class="btn" data-download-activity>导出行为明细</button>':"")+'</div>'+
+      '<p class="note panel-note">仅展示虚构的客户资料，联系方式已脱敏。未知身份只计次数。</p>'+
+      table(eventColumns,body,detail?state.detail.metricPage:state.page,{pageField:detail?"metric-page":"page",exportTo:!detail,rawRows:raw});
+  }
+  const behaviorFilter={action:"",identity:""};
+  let detailExport;
+  function propagation(records,detail=false){
+    const rows=records.flatMap(({opens})=>opens.filter(e=>e.source && countsInDashboard(e.source) && personKey(e.person))).sort((a,b)=>a.time.localeCompare(b.time));
+    const values=rows.map(e=>[e.time,e.link.name,e.source.name,e.person.name,identity(e.person),
+      records.some(r=>r.link===e.link && r.leads.some(lead=>personKey(lead.person)===personKey(e.person)))?"有留资":"—"]);
+    if (!detail) tableForExport={headers:["访问时间","分享链接","上一级来源","访问者","身份","留资"],rows:values};
+    if (!rows.length) return '<p class="empty">所选范围没有可关联的转发记录，请切换链接或扩大日期范围。</p>';
+    const grouped=[...new Set(rows.map(e=>e.link))].reverse();
+    return '<p class="note panel-note">从上到下按访问时间排列。箭头连接已记录的上一级来源与访问者。</p>'+grouped.map(link=>{
+      const chart=rows.flatMap((e,i)=>{
+        if(e.link!==link) return [];
+        const [time,,source,user,role,lead]=values[i];
+        return ['<li><time>'+time+'</time><div class="route"><span>'+escape(source)+'</span><i aria-hidden="true"></i>'+
+          '<span class="destination">'+escape(user)+' <small>'+role+'</small></span>'+(lead==="有留资"?'<b>已留资</b>':'')+'</div></li>'];
+      });
+      return '<section class="flow"><h3>'+escape(link.name)+' <small>分享人 '+escape(link.publisher.name)+'</small></h3>'+sourceTree(link,rows.filter(e=>e.link===link))+'<ol>'+chart.join("")+'</ol></section>';
+    }).join("");
+  }
+  function fileInventory({link,fileEvents}){
+    const values=link.assets.flatMap(a=>a.files.map(file=>{
+      const count=summarize(fileEvents.filter(e=>e.asset===a && e.file===file));
+      return [a.name,file,a.category,count.previews,count.downloads,count.downloaders];
+    }));
+    return '<p class="note dialog-context">列出链接中的全部附件。行为列沿用当前统计范围，包含零次记录。</p>'+
+      table(["所属素材","文件名","素材分类","预览发起次数","下载次数","下载人数","操作"],
+        values.map(row=>[...row.map(escape),'<button class="link" data-preview="'+escape(row[1])+'">查看文件</button>　'+button("查看素材详情","inventoryAsset",assets.find(a=>a.name===row[0]).id)]))+'<div id="file-preview" aria-live="polite"></div>';
+  }
+  function linkInfo(link){
+    return '<div class="link-meta"><div><p>发布于 '+link.selectedOn+' · '+linkStatus(link)+'</p><p>有效期　'+(link.expires||"长期有效")+
+      '</p><p>互动通知　'+linkNotice(link)+'</p><p class="note">扫码打开此链接的演示统计详情</p><a href="'+link.url+'" target="_blank" rel="noopener">'+link.url+'</a></div>'+
+      '<svg viewBox="0 0 45 45" role="img" aria-label="统计详情二维码" shape-rendering="crispEdges"><rect width="45" height="45" fill="white"/><path d="'+qrPath(link.id)+'"/></svg></div>';
+  }
+  function renderShareTable(links) {
+    switch(state.shareView){
+      case "links":return (removed.size?'<div class="actions panel-note">已从演示列表移除 '+removed.size+' 条链接，历史统计保留。<button class="link" data-restore>全部恢复</button></div>':"")+shareLinkTable(links.filter(r=>!removed.has(r.link.id)),{exportable:true});
+      case "behavior":return behaviorData(links);
+      case "flow":return propagation(links);
+      default:return trackingTable(links,state.shareView);
+    }
+  }
+  const demoRoutes={
+    "#employee":["employee","visits"],"#dealer":["dealer","published"],"#materials":["material","collect"],
+    "#behavior":["shares","behavior"],"#flow":["shares","flow"],"#reports":["reports","words"],
+    "#downloads":["reports","history"],"#links":["shares","links"]
+  };
+  function openDemoLink(){
+    const route=demoRoutes[location.hash];
+    if(route){
+      if($("dialog").open) $("dialog").close();
+      const [view,sub]=route;
+      state.view=view;
+      if(view==="shares") state.shareView=sub;
+      else if(view==="reports") reportView=sub;
+      else groupView[view]=sub;
+      state.page=1;
+      loadFilters();render();return;
+    }
+    const link=shareLinks.find(l=>location.hash==="#link="+l.id);
+    if(!link) return;
+    removed.delete(link.id); state.view="shares"; state.linkScope="all";
+    state.applied={...defaultFilters,start:link.selectedOn};
+    state.shareFilters={role:"",company:"",department:""};
+    extras.shares={};
+    state.shareView="links";state.page=1;
+    loadFilters(); render(); showDetail("share",link.id);
+  }
+  function saveReport(snapshot) {
+    const url=URL.createObjectURL(excelWorkbook(snapshot));
+    const anchor=document.createElement("a");
+    anchor.href=url;
+    anchor.download=snapshot.filename;
+    anchor.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function rememberReport(snapshot){
+    historyRows=[snapshot,...historyRows].slice(0,30);
+    try {localStorage.setItem(storageName,JSON.stringify(historyRows));persisted=true;} catch {persisted=false;}
+  }
+  function setupReports(){
+    document.addEventListener("click",event=>{
+      const control=event.target.closest("button");
+      if (!control) return;
+      const {section,word,redownload}=control.dataset;
+      if(section){
+        if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+        if(state.view==="reports"){ reportView=section;extras.reports={}; }
+        else groupView[state.view]=section;
+        state.page=1;loadFilters();render();
+      }
+      if (word!==undefined) { $("extra-word").value=word; $("filters").requestSubmit(); }
+      if(redownload!==undefined) saveReport(historyRows[Number(redownload)]);
+      if(control.hasAttribute("data-download-activity")) exportTable(detailExport,"客户行为明细");
+    });
+    document.addEventListener("change",event=>{
+      const key=event.target.dataset.behavior;
+      if(key && $("dialog").open){
+        state.detail[key]=event.target.value;state.detail.metricPage=1;
+        showDetail(state.detail.kind,state.detail.key);
+      } else if(key){
+        behaviorFilter[key]=event.target.value;state.page=1;render();
+      }
+      if(event.target.id==="single-file"){
+        state.detail.file=event.target.value;collectDetail(state.detail.key);
+      }
+    });
+    window.addEventListener("hashchange",openDemoLink);
+    openDemoLink();
+  }
+
   const tableSorts = new Map();
   const escape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
   const options = (control, items) => $(control).innerHTML = items.map(([val,label]) => '<option value="' + escape(val) + '">' + escape(label) + '</option>').join("");
@@ -246,7 +701,7 @@
     const sharing = state.view === "shares";
     const role = fixedRoles[state.view];
     const items = [["",sharing ? "全部分享人" : "全部人员"],["员工","员工"],["经销商销售","经销商销售"]];
-    if (!sharing) items.push(["会员","会员"],["外部访客","外部访客"]);
+    if (!sharing) items.push(["会员","会员"],["粉丝","粉丝"],["外部访客","外部访客"]);
     options("role",items);
     $("role").value = role || (sharing ? state.shareFilters.role : state.applied.role);
     $("role-filter").hidden = Boolean(role);
@@ -267,6 +722,7 @@
     $("end").setCustomValidity("");
     for (const key of ["start","end","category"]) $(key).value = state.applied[key];
     loadViewFilters();
+    extraInputs();
   }
   function selectedEvents(start = state.applied.start,end = state.applied.end,source = events) {
     const f = state.applied;
@@ -274,6 +730,7 @@
     const {company,department} = organizationScope();
     return uniqueEvents(source).filter(({date,person,asset}) => date >= start && date <= end && countsInDashboard(person) &&
       (!role || person.role === role) &&
+      (state.view!=="dealer" || matchDealer(person)) && (state.view!=="material" || matchMaterial(asset)) &&
       (!company || person.company === company) &&
       (!department || person.company + "/" + person.department === department) &&
       (!f.category || asset.category === f.category || asset.category + "/" + asset.child === f.category));
@@ -647,8 +1104,9 @@
     material:{title:"素材使用排行",kind:"material"}
   };
   function currentExportName() {
+    if(reportTitle()) return reportTitle();
     if (state.view === "overview") return "热门素材";
-    if (state.view === "shares") return shareViews[state.shareView];
+    if (state.view === "shares") return state.shareView==="flow" ? "传播时序明细" : shareViews[state.shareView];
     if (state.view === "attachment") return state.attachmentView === "behavior" ? "附件使用统计" : "附件分享选用";
     return tables[state.view].title;
   }
@@ -657,14 +1115,25 @@
     const {company,department} = organizationScope();
     const sharing = state.view === "shares";
     const role = sharing ? state.shareFilters.role : fixedRoles[state.view] || state.applied.role;
-    const target = sharing ? "分享人" : state.view === "attachment" && state.attachmentView === "selection" ? "选用人" : "行为人";
-    return [start + " 至 " + end,"北京时间",target + "：" + (role || "全部"),company || "全部企业",department || "全部部门",category || "全部分类"];
+    const dates=[start+" 至 "+end,"北京时间"];
+    if(state.view==="reports") return reportView==="history"?["当前浏览器的导出记录"]:[...dates,...(reportView==="words"?[]:[category||"全部分类"]),...extraScope()];
+    if(state.view==="employee" && groupView.employee==="visits") return [...dates,"员工",department||"全部部门"];
+    if(state.view==="material" && groupView.material==="collect") return [...dates,"领用人 "+(role||"全部"),company||"全部企业",department||"全部部门",category||"全部分类",...extraScope()];
+    const target = sharing || (state.view==="dealer" && groupView.dealer==="published") ? "分享人" : state.view === "attachment" && state.attachmentView === "selection" ? "选用人" : "行为人";
+    return [start + " 至 " + end,"北京时间",target + "：" + (role || "全部"),company || "全部企业",department || "全部部门",category || "全部分类",...extraScope()];
   }
   function render() {
     const {view} = state;
+    $("filters").parentElement.querySelector(".scope-note").hidden=(view==="reports" || groupView[view]==="visits" || groupView[view]==="published" || groupView[view]==="collect");
     $("navigation").innerHTML = Object.entries(tabs).map(([key,name]) => '<button data-view="' + key + '" class="' + (key === view ? "active" : "") + '"' + (key === view ? ' aria-current="page"' : "") + ">" + name + "</button>").join("");
     $("range").textContent = appliedScope().join(" · ");
     $("export").textContent = "导出" + currentExportName();
+    const navigation=tabsByGroup[view]?subnav(tabsByGroup[view],groupView[view]):"";
+    if(view==="reports") { $("content").innerHTML=reportCenter();return; }
+    if(navigation && groupView[view]!=="use"){
+      $("content").innerHTML=navigation+({employee:staffPanel,dealer:dealerReport,material:collectReport}[view])();
+      return;
+    }
     if (view === "shares") {
       const links = selectedShares();
       $("content").innerHTML = metricCards(shareTotals(links),"shareMetric",shareMetrics) +
@@ -674,7 +1143,7 @@
         Object.entries(linkScopes).map(([key,label]) => '<option value="' + key + '"' + (key === state.linkScope ? ' selected' : '') + '>' + label + '</option>').join("") +
         '</select><button class="btn" type="button" data-export="current">导出 Excel</button></div></div>' +
         '<p class="note panel-note">文件行为按所选分类统计；链接访问按链接包含的分类统计。' + (state.linkScope === "active" ? '当前只显示本期有行为的链接。' : '零访问链接保留，次数显示 0。') + '</p>' +
-        (state.shareView === "links" ? shareLinkTable(links,{exportable:true}) : trackingTable(links,state.shareView)) + '</section>';
+        behaviorSummary(links)+renderShareTable(links) + '</section>';
       return;
     }
     const rows = selectedEvents();
@@ -704,7 +1173,7 @@
       const rankings = showSelections ? Object.entries(selectionTitles).map(([subject,heading]) =>
         '<section class="panel"><div class="panel-head"><h2>' + heading + '</h2></div>' +
         selectionRanking(scopedRows,view === "company" ? "organization" : "person",subject) + "</section>").join("") : "";
-      $("content").innerHTML = '<section class="panel"><div class="panel-head"><h2>' + title +
+      $("content").innerHTML = navigation + '<section class="panel"><div class="panel-head"><h2>' + title +
         '</h2></div>' + listing(scopedRows,kind,{paged:true,remember:true}) + '</section>' + rankings;
     }
   }
@@ -733,28 +1202,16 @@
     ]),page);
   }
   function selectedShares() {
-    const {start,end,role,category} = state.applied;
+    const {start,end} = state.applied;
     const byVisitor = state.view === "overview";
     const {company,department} = byVisitor ? state.applied : state.shareFilters;
-    const inRange = date => date >= start && date <= end;
-    const matchingAsset = asset => !category || asset.category === category || asset.category + "/" + asset.child === category;
-    const matchingOrganization = person => (!company || person.company === company) &&
-      (!department || person.company + "/" + person.department === department);
-    const tracked = (entries,link) => uniqueEvents(entries).filter(({link:source,date,person}) => source.id === link.id && inRange(date) &&
-      countsInDashboard(person) &&
-      (!byVisitor || ((!role || person.role === role) && matchingOrganization(person))));
     return shareLinks.filter(({publisher,assets,selectedOn}) =>
       selectedOn <= end &&
-      (byVisitor || ((!state.shareFilters.role || publisher.role === state.shareFilters.role) && matchingOrganization(publisher))) &&
-      assets.some(matchingAsset)
-    ).map(link => ({
-      link,
-      published:inRange(link.selectedOn),
-      opens:tracked(shareOpens,link).filter(event => !personKey(event.person) || personKey(event.person) !== personKey(link.publisher)),
-      fileEvents:tracked(events,link).filter(event => matchingAsset(event.asset)),
-      leads:tracked(shareLeads,link)
-    })).filter(record => {
-      const active = record.opens.length || record.fileEvents.length || record.leads.length;
+      (byVisitor || ((!state.shareFilters.role || publisher.role === state.shareFilters.role) &&
+        (!company || publisher.company===company) && (!department || publisher.company+"/"+publisher.department===department))) &&
+      assets.some(fitsCategory)
+    ).filter(l=>byVisitor || matchLink(l)).map(l=>linkRecord(l,start,end,byVisitor)).filter(record => {
+      const active = record.opens.length || record.fileEvents.length || record.leads.length || record.actions.length;
       return byVisitor ? active : state.linkScope === "all" || active || (state.linkScope === "period" && record.published);
     });
   }
@@ -767,16 +1224,19 @@
     };
   }
   function shareLinkTable(records,{exportable=false,page} = {}) {
-    const headers = ["链接标题","分享人","分享人类型","分享人企业","分享人部门","发布日期","包含素材数","访问人数","访问次数",statFields.downloads,"最近访问"];
+    const headers = ["链接标题","分享人","分享人类型","分享人企业","分享人部门","发布日期","包含素材数","访问人数","访问次数",statFields.downloads,"最近访问","链接有效期","互动通知","链接状态"];
     const items = records.map(record => ({...record,total:shareTotals([record])}))
       .sort((a,b) => b.total.opens - a.total.opens || a.link.name.localeCompare(b.link.name,"zh-CN"));
     const values = items.map(({link,opens,total}) => [
       link.name,link.publisher.name + (countsInDashboard(link.publisher) ? "" : "（已停用）"),link.publisher.role,link.publisher.company,link.publisher.department,link.selectedOn,
-      link.assets.length,total.visitors,total.opens,total.files,opens.map(event => event.time).sort().at(-1) || "—"
+      link.assets.length,total.visitors,total.opens,total.files,opens.map(event => event.time).sort().at(-1) || "—",link.expires?link.selectedOn+" 至 "+link.expires:"长期有效",linkNotice(link),linkStatus(link)
     ]);
-    return table(headers,values.map(([title,...cells],index) => [
-      button(title,"share",items[index].link.id),...cells.map(escape)
+    const managed=exportable && state.view==="shares";
+    const html=table(managed?[...headers,"操作"]:headers,values.map(([title,...cells],index) => [
+      button(title,"share",items[index].link.id),...cells.map(escape),...(managed?[linkActions(items[index].link)]:[])
     ]),page,{exportTo:exportable,rawRows:values});
+    if(managed) tableForExport.headers=headers;
+    return managed ? '<div class="link-list">'+html+'</div>':html;
   }
   function shareVisitorTable(opens,page) {
     const visits = new Map();
@@ -856,9 +1316,19 @@
       target && index === target[2] ? button(value,target[0],target[1]) : escape(value))),page,
       {exportTo:exportable,rawRows:rows.map(row => row.values)});
   }
+  function detailsContext(){
+    const prior=state.stack.findLast(r=>["publishedLink","share","periodLink"].includes(r.kind));
+    if(!prior) return selectedShares();
+    return detailRecords(prior.kind,prior.key);
+  }
+  function detailRecords(kind,key){
+    const link=shareLinks.find(l=>l.id===key);
+    if(kind==="publishedLink") return [linkRecord(link,"",state.applied.end,false,true)];
+    if(kind==="periodLink") return [linkRecord(link,state.applied.start,state.applied.end)];
+    return selectedShares().filter(r=>kind!=="share" || r.link===link);
+  }
   function showTrackedUser(id) {
-    const previous = state.stack.at(-1);
-    const records = selectedShares().filter(record => previous?.kind !== "share" || record.link.id === previous.key);
+    const records = detailsContext();
     const opens = records.flatMap(record => record.opens).filter(event => personKey(event.person) === id);
     if (!opens.length) return;
     const {person} = opens[0];
@@ -867,6 +1337,7 @@
       ...opens.map(event => ({...event,label:"访问链接"})),
       ...records.flatMap(record => record.fileEvents).filter(event => personKey(event.person) === id)
         .map(event => ({...event,label:event.kind === "preview" ? "预览发起" : "发放下载地址"})),
+      ...records.flatMap(r=>r.actions).filter(e=>personKey(e.person)===id).map(e=>({...e,label:e.kind})),
       ...leads.map(event => ({...event,label:"完成留资"}))
     ].sort((a,b) => b.time.localeCompare(a.time));
     state.detail = {kind:"trackedUser",key:id};
@@ -880,18 +1351,20 @@
   }
   function showShareDetail(kind,key) {
     const metrics = kind.endsWith("Metric");
-    const records = selectedShares();
+    const records = detailRecords(kind,key);
     const record = metrics ? null : records.find(item => item.link.id === key);
     if (!metrics && !record) return;
     const existing = state.detail?.kind === kind && state.detail.key === key ? state.detail : null;
     const page = existing?.metricPage ?? 1;
     const active = existing?.active ?? "visitors";
-    state.detail = {kind,key,metricPage:page,active};
+    state.detail = {...existing,kind,key,metricPage:page,active};
     const {start,end,role,category} = state.applied;
     const {company,department} = organizationScope();
     const overview = state.view === "overview";
     const scope = [start + " 至 " + end, overview ? (role || "全部访问者") : (state.shareFilters.role || "全部分享人"),
       company || (overview ? "全部企业" : "全部分享人企业"),department || "全部部门",category || "全部素材分类"];
+    if(kind==="publishedLink") scope.splice(0,scope.length,"累计至 "+end,"全部访客","链接全部文件");
+    if(kind==="periodLink") scope.splice(0,scope.length,start+" 至 "+end,"全部访客",category||"全部分类");
     let body;
     if (metrics) {
       const [name,description] = shareMetrics[key];
@@ -910,8 +1383,10 @@
         ' · ' + escape(link.publisher.company + " / " + link.publisher.department) +
         (countsInDashboard(link.publisher) ? "" : " · 分享人已停用，有效访问者的行为仍保留") + '</p>' +
         '<p class="note dialog-context">包含素材 ' + link.assets.map(asset => escape(asset.name)).join("、") + '</p>' +
-        detailTabs(active,[["visitors","访问用户"],["opens","访问明细"],["files","文件行为"],["chain","传播链路"]]) +
+        behaviorSummary([record])+
+        detailTabs(active,[["visitors","访问用户"],["opens","访问明细"],["files","文件行为"],["chain","传播链路"],["behavior","客户行为数据"],["flow","传播时序图"],["inventory","包含文件"],["settings","链接与二维码"]]) +
         ({visitors:() => shareVisitorTable(opens,page),opens:() => shareEventTable(opens,"opens",page,{showLink:false}),
+          behavior:()=>behaviorData([record],true),flow:()=>propagation([record],true),inventory:()=>fileInventory(record),settings:()=>linkInfo(link),
           files:() => shareEventTable(fileEvents,"files",page,{showLink:false}),chain:() => trackingTable([record],"chain",{exportable:false,page})}[active])();
     }
     $("detail").innerHTML = '<p class="muted dialog-context">' + scope.map(escape).join(" · ") + '</p>' + body;
@@ -935,7 +1410,7 @@
   const guidePages = {
     overview:[
       ["分享文件行为",[
-        ["统计哪些人员","按记录中的实际行为人统计。选「全部人员」包含员工、经销商销售、会员和外部访客，选指定类型时只统计该类型。"],
+        ["统计哪些人员","按记录中的实际行为人统计。选「全部人员」包含员工、经销商销售、会员、粉丝和外部访客，选指定类型时只统计该类型。"],
         guideMetrics.previews,guideMetrics.downloads,guideMetrics.downloaders
       ]],
       ["分享链接统计",[
@@ -1009,6 +1484,11 @@
       ]]
     ]
   };
+  guidePages.employee.push(["员工使用情况",[["访问和登录","按素材中心访问统计总时长、访问次数、单次平均时长和期内最后登录时间。"],["人均统计","访问次数和本期发布链接数分别除以所选部门有效员工数，保留两位小数。包括没有访问的员工。"]]]);
+  guidePages.dealer.push(["分享数据分析",[["查询范围","按链接发布日期筛选，可按地区和对应的美利肯销售查询。按人分析本人使用时采用行为时间。"],["分享次数","原报表此列对应链接访问量。将发布链接数、累计访问次数和本期访问次数分别展示，累计值截至查询结束日。"]]]);
+  guidePages.material.push(["领用统计",[["素材与单文件","查看本期和截至结束日的累计领用次数及人数。同一链接对同一素材或附件只计一次，领用人按分享人去重。"]]]);
+  guidePages.shares.push(["客户行为与传播",[["次数和人数","访问、生成下载链接、发送邮箱和留资按各自的事件记录计次，分别统计可识别人数。身份明细区分游客、粉丝、会员、员工、经销商销售及未知身份。"],["生成下载链接","按生成操作记录计数，发放文件地址另计。单次生成可能涉及多个文件。"],["传播时序图","只展示可关联到上一级来源的访问，时间为访问时间。二维码打开公开演示的统计详情。"]]]);
+  guidePages.reports=[["专项导出",[["搜索关键词","按员工实际搜索时间统计，支持搜索词和姓名筛选。"],["分享链接统计","统计查询期内的链接行为，显示截至结束日已发布的链接。经销商专项表按链接发布日期筛选。"],["下载记录","当前浏览器保留最近 30 次导出的数据与口径，可以重新下载。演示不发邮件，不读取真实客户资料。"]]]];
   function showGuide() {
     const active = state.detail?.kind === "guide" ? state.detail.active : state.view;
     state.detail = {kind:"guide",active};
@@ -1032,11 +1512,22 @@
     $("back").hidden = state.stack.length === 0;
     if (kind === "guide") {
       showGuide();
+    } else if(kind==="inventoryAsset"){
+      const a=assets.find(a=>a.id===key);
+      const record=detailsContext()[0];
+      const rows=record.fileEvents.filter(e=>e.asset===a);
+      state.detail={kind,key};
+      $("dialog-title").textContent=a.name;
+      $("detail").innerHTML='<p class="note dialog-context">'+escape(record.link.name)+' · '+escape(a.category+" / "+a.child)+'</p>'+
+        '<div class="dialog-stats">'+stats(summarize(rows),Object.keys(statFields))+'</div>'+fileInventory({link:{assets:[a]},fileEvents:rows})+timeline(rows);
+    } else if (kind==="sessions" || kind==="collection"){
+      if (state.detail?.kind!==kind || state.detail?.key!==key) state.detail={kind,key};
+      if(kind==="sessions") staffDetail(key); else collectDetail(key);
     } else if (kind === "trackedUser") {
       showTrackedUser(key);
     } else if (kind.startsWith("attachment-")) {
       showAttachmentDetail(kind,key);
-    } else if (["share","shareMetric","overviewShareMetric"].includes(kind)) {
+    } else if (["share","shareMetric","overviewShareMetric","publishedLink","periodLink"].includes(kind)) {
       showShareDetail(kind,key);
     } else if (kind === "metric") {
       const page = state.detail?.kind === kind && state.detail.key === key ? state.detail.metricPage : 1;
@@ -1082,6 +1573,9 @@
     $("end").setCustomValidity($("start").value > $("end").value ? "结束日期应不早于开始日期" : "");
     if (!$("filters").reportValidity()) return;
     const applied = Object.fromEntries(filters.map(key => [key,$(key).value]));
+    for(const [key] of activeFilters()) extras[state.view][key]=$("extra-"+key).value.trim();
+    if(state.view==="reports") for(const key of ["role","company","department"]) applied[key]=state.applied[key];
+    if($("category").parentElement.hidden) applied.category=state.applied.category;
     if (state.view === "overview") state.period = $("period").value;
     else if (applied.start !== state.applied.start || applied.end !== state.applied.end) state.period = "";
     if (state.view === "shares") {
@@ -1113,6 +1607,8 @@
   $("reset").addEventListener("click",() => {
     $("end").setCustomValidity("");
     tableSorts.clear();
+    for(const k in extras) extras[k]={};
+    behaviorFilter.action=behaviorFilter.identity="";
     state.applied = {...defaultFilters}; state.organization = {}; state.shareFilters = {role:"",company:"",department:""}; state.linkScope = "period"; state.page = 1; state.period = ""; state.comparePeriod = "month"; loadFilters(); render();
   });
   $("guide").addEventListener("click",() => showDetail("guide"));
@@ -1178,12 +1674,21 @@
       ["访问口径","链接访问排除分享人自访；按链接包含分类筛选；保留有效访客对已停用分享人链接的行为"],
       ["人员与组织","按行为人当前有效状态和当前组织、分类统计；无法识别的人只计次数"],
       ["导出时间",new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",dateStyle:"short",timeStyle:"medium"}).format(new Date()) + "（北京时间）"]];
-    const url = URL.createObjectURL(excelWorkbook({...report,metadata}));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "素材中心-" + name + "-" + state.applied.start + "至" + state.applied.end + ".xlsx";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const f=state.detail || (state.view==="shares" && state.shareView==="behavior"?behaviorFilter:null);
+    if(f && name.includes("行为")) metadata.push(["行为",f.action||"全部"],["身份",f.identity||"全部"]);
+    if(state.detail){
+      metadata.push(["分享链接",$("dialog-title").textContent]);
+      if(state.detail.kind==="publishedLink"){
+        metadata[2][1]="累计至 "+state.applied.end+" · 北京时间 · 全部访客 · 链接全部文件";
+      }
+    }
+    if(name.includes("经销商") && name.includes("分享")) metadata.push(["分享日期","按链接发布日期筛选，累计访问统计至查询结束日"]);
+    if(name.includes("员工使用")) metadata.push(["访问时长","素材中心访问时间，格式为时、分、秒"],["人均指标","以查询部门全部有效员工为分母"] );
+    if(name.includes("领用")) metadata.push(["领用","按不同已发布链接统计，总计截至查询结束日"]);
+    const range=state.detail?.kind==="publishedLink"?"累计至"+state.applied.end:state.applied.start+"至"+state.applied.end;
+    const snapshot={...report,metadata,name,range,when:metadata.find(m=>m[0]==="导出时间")[1],filename:"素材中心-"+name+"-"+range+".xlsx"};
+    saveReport(snapshot);
+    rememberReport(snapshot);
   }
   function exportCurrent() {
     exportTable(tableForExport,currentExportName());
@@ -1208,9 +1713,11 @@
     }
     if (control.dataset.export === "current") exportCurrent();
     if (control.dataset.export === "company") exportTable(companyExport,"企业使用排行");
-    if (view) { state.view = view; if (view === "attachment") state.attachmentView = "behavior"; state.page = 1; loadFilters(); render(); }
+    if (view) {
+      if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+      state.view = view; if (view === "attachment") state.attachmentView = "behavior"; state.page = 1; loadFilters(); render(); }
     if (page) { state.page = Number(page); render(); }
-    if (shareView) { state.shareView = shareView; render(); }
+    if (shareView) { if(location.hash) history.replaceState(null,"",location.pathname+location.search); state.shareView = shareView; state.page=1; render(); }
     if (attachmentView) { state.attachmentView = attachmentView; state.page = 1; loadFilters(); render(); }
     if (metricPage && state.detail?.metricPage !== undefined) {
       const {kind,key,base} = state.detail;
@@ -1234,7 +1741,7 @@
   });
   $("content").addEventListener("change",event => {
     if (event.target.id === "link-scope") {
-      state.linkScope = event.target.value;
+      state.linkScope = event.target.value; state.page=1;
       render();
       $("link-scope").focus();
       return;
@@ -1246,6 +1753,85 @@
   });
   loadFilters();
   render();
+  // 根据每条访问记录的来源构造层次，只连接同一链接下的人员。
+  function sourceTree(link,entries){
+    const peopleInGraph=new Map(),outgoing=new Map(),incoming=new Set();
+    for(const {person,source,time} of entries){
+      const from=personKey(source),to=personKey(person);
+      if(!from || !to) continue;
+      peopleInGraph.set(from,source);peopleInGraph.set(to,person);
+      incoming.add(to);
+      if(!outgoing.has(from)) outgoing.set(from,new Map());
+      if(!outgoing.get(from).has(to)) outgoing.get(from).set(to,time);
+    }
+    const placed=new Set();
+    function node(key,path,at){
+      const person=peopleInGraph.get(key);
+      const label='<button class="branch-name" data-profile="'+person.id+'">'+escape(person.name)+'<small>'+identity(person)+(at?" · "+at.slice(11):"")+'</small></button>';
+      if(path.has(key)) return '<li>'+label+'</li>';
+      const children=outgoing.get(key);
+      placed.add(key);
+      if(!children) return '<li>'+label+'</li>';
+      const sub=[...children].map(([k,t])=>node(k,new Set([...path,key]),t)).join("");
+      return '<li>'+label+'<details open><summary>下一级 '+children.size+' 人</summary><ul>'+sub+'</ul></details></li>';
+    }
+    const rootKeys=[...peopleInGraph.keys()].filter(k=>!incoming.has(k));
+    const roots=rootKeys.map(k=>node(k,new Set())).join("")+[...peopleInGraph.keys()].map(k=>placed.has(k)?"":node(k,new Set())).join("");
+    return '<div class="scroll"><ul class="tree">'+roots+'</ul></div><div class="profile" aria-live="polite">点击图中姓名可查看演示资料，点击下一级可收起分支。</div>';
+  }
+  function profile(p){
+    const [phone,email,job,province,city,openid]=contact(p);
+    return '<strong>'+escape(p.name)+' · '+identity(p)+'</strong>　'+[p.company||({p11:"云境设计",p14:"远景建筑"})[p.id],job,province,city,phone,email,openid].filter(x=>x&&x!=="—").map(escape).join(" · ");
+  }
+  function fileSample(asset,file){
+    const colors=[["#244766","#5c8096","#e3d7be"],["#514b43","#9b8a76","#c6c3bc"],["#383a3f","#676f7c","#a4b3b7"],["#333e4c","#375c58","#98b5a5"],["#87594b","#725048","#d7ad7f"]][assets.indexOf(asset)];
+    return '<div class="preview-sheet"><div><small>'+asset.category+' / '+asset.child+'</small><h3>'+escape(file)+'</h3>'+
+      '<p>示例样页 · '+escape(asset.name)+'</p></div><div class="swatch">'+Array.from({length:12},(_,i)=>'<i style="--tone:'+colors[(i+Math.floor(i/4))%3]+'"></i>').join("")+'</div></div>';
+  }
+  const removed=new Set();
+  function linkActions(l){
+    return '<div class="actions"><button class="link" data-qr="'+l.id+'">获取二维码</button>'+
+      '<button class="link" data-remove="'+l.id+'">删除</button></div>';
+  }
+  function actionEvents(){
+    document.addEventListener("click",e=>{
+      const el=e.target.closest("button");if(!el) return;
+      const {profile:id,preview,qr,remove,metricType,confirmRemove}=el.dataset;
+      if(id){
+        const person=people.find(p=>p.id===id);
+        el.closest(".flow").querySelector(".profile").innerHTML=profile(person);
+      }
+      if(preview){
+        const asset=assets.find(a=>a.files.includes(preview));
+        const pane=$("file-preview");
+        pane.innerHTML=fileSample(asset,preview);pane.scrollIntoView({block:"nearest"});
+      }
+      if(qr){
+        showDetail("share",qr);state.detail.active="settings";showDetail("share",qr);
+      }
+      if(remove){
+        const l=shareLinks.find(l=>l.id===remove);
+        $("dialog-title").textContent="删除演示链接";
+        $("detail").innerHTML='<p class="dialog-context">将“'+escape(l.name)+'”从本次演示的分享列表移除？历史统计保留，可随时恢复。刷新页面后自动还原。</p><button class="btn" data-confirm-remove="'+l.id+'">确认删除</button>';
+        $("back").hidden=true;$("dialog").showModal();
+      }
+      if(confirmRemove){
+        removed.add(confirmRemove);$("dialog").close();state.page=1;render();
+      }
+      if(el.hasAttribute("data-restore")){removed.clear();render();}
+      if(metricType){
+        if($("dialog").open){
+          Object.assign(state.detail,{active:"behavior",action:metricType,identity:"",metricPage:1});
+          showDetail(state.detail.kind,state.detail.key);
+        }else{
+          Object.assign(behaviorFilter,{action:metricType,identity:""});state.page=1;state.shareView="behavior";render();
+        }
+      }
+    });
+  }
+
+  actionEvents();
+  setupReports();
   let resizeTimer;
   window.addEventListener("resize",() => {
     clearTimeout(resizeTimer);

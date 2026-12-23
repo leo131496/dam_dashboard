@@ -736,7 +736,8 @@ html[data-aurora-motion=off] .metric .metric-icon{animation:none}
 :root{
  --milliken:#00378c;--zq-primary:#ff724f;--zq-hover:#f26c4b;--zq-pressed:#e66647;--zq-selected:#fff3ef;
  --blue:var(--zq-primary);--line:#dbe0e6;--hover:var(--zq-selected);--muted:#627487;--type:#2b3d4f;
- --series-a:var(--zq-primary);--series-b:#3e81c8;--r:9px;--field:#fff;--sheet:#fff;
+ --series-a:var(--milliken);--series-b:#6097c9;--series-b-text:#456e96;--detail:#536d86;
+ --r:9px;--field:#fff;--sheet:#fff;
  color:var(--type);background:#f4f7fa;color-scheme:light;scrollbar-color:#bdc6d0 #f4f7fa
 }
 body{--band:82px;background:linear-gradient(112deg,var(--milliken) 20%,#0c489c 57%,#00327b) no-repeat top center/100% var(--band);color:var(--type)}
@@ -788,19 +789,21 @@ body .el-date-table td.start-date span,body .el-date-table td.end-date span{back
 .footnote i{color:var(--muted)}
 .dam-collapse .el-collapse-item__arrow{color:var(--zq-primary)}
 .layout .scope-note{line-height:1.7}
-.panel-head h2:before{background:var(--zq-primary)}
+.panel-head h2:before{background:var(--milliken)}
 /* zq-button supplies the card's native button and focus semantics. */
 .layout .zq-button.metric{background:white;border:1px solid var(--line);display:flex;align-items:flex-start;white-space:normal;text-align:left;height:auto;line-height:1.4;margin:0!important;width:100%;max-width:none;min-width:0;cursor:pointer;box-shadow:0 3px 10px #16366608}
 .metric.zq-button>span:first-child:not(.mini-trend){display:contents}
 .metric.zq-button .metric-icon{background:none!important}
 .metric.zq-button .metric-label{color:var(--type);line-height:1.4;margin-left:0!important}
 .metric.zq-button strong{color:var(--type)}
-.metric.zq-button .metric-action{color:var(--zq-primary)}
+.metric.zq-button .metric-action{color:var(--detail)}
+.metric.zq-button:is(:hover,:focus-visible) .metric-action{color:var(--zq-primary)}
 .metric.zq-button .metric-action span{margin-left:0!important}
 .layout .metric.zq-button:hover,.layout .metric.zq-button:focus-visible{box-shadow:0 6px 20px #2b3d4f12;border-color:var(--zq-primary)}
-html[data-icon-style=crystal] .layout .metric.zq-button{background:linear-gradient(115deg,#fff 40%,#eff5fc)}
-.metric .mini-trend{color:var(--series-b)}
-.metric[data-key=previews] .mini-trend{color:var(--series-a)}
+html[data-icon-style=crystal] .layout .metric.zq-button{background:linear-gradient(115deg,#fff 52%,#f6f9fd)}
+html[data-icon-style=crystal] .metric .metric-icon .live-art{filter:saturate(.73);scale:.89}
+.metric .live-art .radiance{opacity:.28}
+.metric .mini-trend{color:#457fb9}
 .metric .mini-trend.tracking:before{border-color:#528edd80}
 .metric:not(:hover) .mini-trend.tracking:before{border-color:#5888bb60}
 .metric .mini-trend.tracking:after{background:white}
@@ -817,10 +820,12 @@ body .panel-head .chart-switch .zq-button.el-button--default:hover:not([aria-pre
 .chart-hover line{stroke:#3b79b6}
 #series-popup,.dam-hint.el-tooltip__popper{background:#112b4cf5;color:#fff;border:0;box-shadow:0 8px 24px #0b2e6422}
 .dam-collapse .el-collapse-item__header,.dam-collapse .el-collapse-item__content{color:var(--zq-primary)!important}
+.trend-panel .dam-collapse .el-collapse-item__header,.overview-tables .panel-head .dam-link.el-button--text{color:var(--detail)!important}
+.trend-panel .dam-collapse .el-collapse-item__header:is(:hover,:focus-visible),.overview-tables .panel-head .dam-link.el-button--text:is(:hover,:focus-visible){color:var(--zq-primary)!important}
 .comparison-item h3{color:var(--type)}
 .comparison-item .compare-row{color:var(--muted)}
 .comparison-item .compare-row strong{color:var(--series-a)}
-.comparison-item .compare-row+.compare-row strong{color:var(--series-b)}
+.comparison-item .compare-row+.compare-row strong{color:var(--series-b-text)}
 .comparison-change{color:var(--type);background:none}
 .comparison-change.negative{color:#b3393b}
 .comparison-dates span:first-child .comparison-key{background:none;border-color:var(--series-a)}
@@ -1008,7 +1013,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     compare:{rings:["双环图","M21 12a9 9 0 1 1-9-9v9Zm-5-9v5h5a6 6 0 0 0-5-5Z"],bars:["条形图","M3 5h16M3 10h10M3 15h18M3 20h8"]}
   };
   const prefKey='zq-ui:appearance:v1';
-  const defaults=()=>({style:'duo',trend:'line',compare:'rings',choices:{}});
+  const defaults=()=>({style:'crystal',trend:'line',compare:'rings',choices:{}});
   const view=defaults();
   try {
     const saved=JSON.parse(localStorage.getItem(prefKey));

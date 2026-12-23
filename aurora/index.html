@@ -313,8 +313,8 @@ body .el-date-editor .el-range-separator{color:#a9b9d2}
 .comparison-item .compare-row+.compare-row strong{color:var(--series-b-text)}
 .comparison-item .compare-row+.compare-row{border-left:1px solid var(--line)}
 .comparison-change{position:relative;grid-column:1/-1;grid-row:2;width:var(--size);height:var(--size);display:grid;place-items:center;margin:0 auto;font:600 clamp(13px,1.19vw,19px)/1.25 var(--num);letter-spacing:-.035em;color:#ecf5ff;text-align:center;background:radial-gradient(ellipse,#213e614d,#15233c00 70%)}
-.comparison-change:before,.comparison-change:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 220deg,var(--series-a) 0deg,#64c2ff var(--now,0deg),#1f416d var(--now,0deg) 280deg,transparent 280deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px) calc(100% - 1px),transparent 100%)}
-.comparison-change:after{inset:10%;background:conic-gradient(from 220deg,#6eaeff 0deg,var(--series-b) var(--last,0deg),#1f416d var(--last,0deg) 280deg,transparent 280deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px) calc(100% - 1px),transparent 100%)}
+.comparison-change:before,.comparison-change:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 220deg,var(--series-a) 0deg,#64c2ff min(var(--now,0deg),var(--ring-limit,280deg)),#1f416d min(var(--now,0deg),var(--ring-limit,280deg)) 280deg,transparent 280deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px) calc(100% - 1px),transparent 100%)}
+.comparison-change:after{inset:10%;background:conic-gradient(from 220deg,#6eaeff 0deg,var(--series-b) min(var(--last,0deg),var(--ring-limit,280deg)),#1f416d min(var(--last,0deg),var(--ring-limit,280deg)) 280deg,transparent 280deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px) calc(100% - 1px),transparent 100%)}
 .comparison-item .note{margin:-17px 0 9px;font-size:12px;grid-column:1/-1;grid-row:3;line-height:17px;min-height:17px;z-index:1}
 .comparison-change.positive{color:#deefff}
 .comparison-change.negative{color:#ff9a86}
@@ -504,16 +504,9 @@ button.attachment-leader-link:hover,.branch-name:hover{background:var(--hover)}
  .layout #navigation .el-tabs__item{font-size:12px}
  #navigation .el-tabs__item:before{width:12px;height:12px;margin-right:2px}
 }
-@media(prefers-reduced-motion:no-preference){
- .metric .metric-icon{animation:reveal .6s ease-out}
- .chart svg.ready .plot-group{animation:draw 1s ease-out}
- .comparison-change{animation:reveal .55s ease-out}
- @keyframes reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
- @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-}
 @media(prefers-reduced-motion:reduce){html:not([data-aurora-motion="on"]) *,html:not([data-aurora-motion="on"]) *::before,html:not([data-aurora-motion="on"]) *::after{animation:none!important;transition:none!important}}
 @media(min-width:761px){
- html[data-aurora-motion=on] .aurora-silk{animation:weft 25s ease-in-out infinite alternate;will-change:transform}
+ html[data-aurora-motion=on] .aurora-silk{animation:weft 2.4s ease-out both}
  @keyframes weft{0%{transform:translate(-50%,-7px) scale(.94,1.11);opacity:.38} 60%{opacity:.46} 100%{transform:translate(-50%,-1px) scale(1,.90);opacity:.4}}
 }
 .layout{overflow:clip}
@@ -576,15 +569,12 @@ body{overflow-x:clip}
  .orbit-light i:after{mask-image:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px) calc(100% - 1px),transparent 100%)}
  .orbit-light i+i:after{mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px) calc(100% - 1px),transparent 100%)}
 }
-.comparison-item:nth-child(1){--lag:0s}
-.comparison-item:nth-child(2){--lag:-1.1s}
-.comparison-item:nth-child(3){--lag:-2.2s}
 /* At rest, only the chart and metric artwork move. */
 [data-aurora-motion=on] #navigation .el-tabs__item:is(:hover,:focus-visible):before,
 [data-aurora-motion=on] .el-button:not(:disabled):is(:hover,:focus-visible) i,
 [data-aurora-motion=on] .icon-picker:hover svg{animation:tab-hover .55s ease-out}
-[data-aurora-motion=on] .metric:is(:hover,:focus-visible) .metric-action span{animation:chevron 1.4s ease-in-out infinite}
-[data-aurora-motion=on]:not([data-icon-style=crystal]) .metric .symbol{animation:drift 9s ease-in-out var(--phase) infinite}
+[data-aurora-motion=on] .metric:is(:hover,:focus-visible) .metric-action span{animation:chevron 1.15s ease-in-out}
+[data-aurora-motion=on]:not([data-icon-style=crystal]) .metric .symbol{animation:drift 3.3s ease-in-out calc(var(--sequence,0)*60ms)}
 [data-aurora-motion=on]:not([data-icon-style=crystal]) .metric:is(:hover,:focus-visible) .segment1{animation:accent .85s ease-in-out}
 @keyframes drift{0%,32%,100%{transform:none}16%{transform:translateY(-.95px)}}
 @keyframes accent{0%,100%{transform:none}50%{transform:translateY(-1.3px);stroke:#fff}}
@@ -603,20 +593,19 @@ body{overflow-x:clip}
 [data-aurora-motion=on][data-icon-style=crystal] .metric[data-key=opens] .symbol{animation:levitate 3.35s ease-in-out var(--phase) infinite,link-rock 3.8s ease-in-out infinite}
 [data-aurora-motion=on][data-icon-style=crystal] .metric[data-key=opens] .segment0{animation:connect 3.8s ease-in-out infinite}
 [data-aurora-motion=on][data-icon-style=crystal] .metric[data-key=opens] .segment1{animation:connect 3.8s ease-in-out infinite;--pull:-1}
-[data-aurora-motion=on] .chart .line-lights{visibility:visible;opacity:.58;transition:opacity .18s}
-[data-aurora-motion=on] .chart .line-lights path{animation:flow-path 9s linear -1.1s infinite}
-[data-aurora-motion=on] .chart .series-1 path{animation-duration:11s;animation-delay:-4.5s}
-[data-aurora-motion=on] .orbit-light{visibility:visible;opacity:.45}
-[data-aurora-motion=on] .orbit-light i:after{animation:arc-scan 8s linear var(--lag) infinite}
-[data-aurora-motion=on] .orbit-light i+i:after{animation-duration:7.5s;animation-delay:calc(var(--lag) - 1.45s)}
+[data-aurora-motion=on] .chart .line-lights{visibility:visible;opacity:0;animation:glow-once 1.35s .85s both}
+[data-aurora-motion=on] .chart .line-lights path{animation:flow-path 1.35s linear .85s both}
+[data-aurora-motion=on] .chart .series-1 path{animation-duration:1.2s;animation-delay:.96s}
+[data-aurora-motion=on] .orbit-light{visibility:visible;opacity:0;animation:glow-once 1.26s .84s both}
+[data-aurora-motion=on] .orbit-light i:after{animation:arc-scan 1.26s linear .84s both}
+[data-aurora-motion=on] .orbit-light i+i:after{animation-duration:1.14s;animation-delay:.94s}
 [data-aurora-motion=on] tr:hover .cell-bar:after{background:linear-gradient(to right,transparent var(--amount),#234771 var(--amount)),linear-gradient(105deg,transparent 38%,#effaffda 49%,transparent 60%) 0 0/240% 100% no-repeat,linear-gradient(to right,color-mix(in srgb,var(--key) 50%,transparent),var(--key)) left center/var(--amount) 100% no-repeat,#234771;animation:bar-light 2s ease-out 1}
 [data-aurora-motion=on] .route i:before{content:"";position:absolute;top:-1.5px;left:0;width:5px;height:5px;border-radius:50%;background:#f1faff;box-shadow:0 0 8px 2px #7ecbff;animation:transmit 2.7s ease-in-out infinite}
 [data-aurora-motion=on] .tree ul>li:after{animation:branch 3.3s ease-in-out infinite}
 [data-aurora-motion=on] .flow time:before{animation:led 2.7s ease-in-out infinite}
 [data-aurora-motion=on] .flow li:nth-child(even) :is(i,time):before{animation-delay:-1.35s}
 @media(hover:hover){
- [data-aurora-motion=on] .chart:hover .line-lights{opacity:.2}
- [data-aurora-motion=on] .chart:hover :is(.line-lights path,.peak-aura),[data-aurora-motion=on] .comparison-item:hover .orbit-light i:after{animation-play-state:paused}
+ [data-aurora-motion=on] .chart:hover .line-lights,[data-aurora-motion=on] .comparison-item:hover .orbit-light{visibility:hidden}
 }
 [data-aurora-motion=off] :is(.metric .metric-icon,.chart svg.ready .plot-group,.comparison-change){animation:none}
 @keyframes tab-hover{0%,100%{transform:none}50%{transform:translateY(-2px) scale(1.16)}}
@@ -637,7 +626,6 @@ body{overflow-x:clip}
 @keyframes bar-light{0%{background-position:0 0,104% 0,0 0}72%,100%{background-position:0 0,-4% 0,0 0}}
 @keyframes transmit{0%{left:0;opacity:0}18%,78%{opacity:1}90%,100%{left:calc(100% - 4px);opacity:0}}
 @keyframes branch{0%,100%{border-color:#5575a1}50%{border-color:#8bcaff;filter:drop-shadow(0 0 3px #66adff)}}
-.chart .peak-aura{display:none}
 
 /* Presentation choices. The report controls and the data grid retain their native events. */
 .aurora-silk{opacity:.38}
@@ -767,6 +755,125 @@ html:not([data-icon-style=crystal]) .metric:hover .metric-icon{transform:transla
 [data-aurora-motion=on] [data-chart-view=columns] .chart svg.ready>g:not(.trace)>rect{animation-name:ascend;transform-box:fill-box}
 @keyframes extend{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes ascend{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Fine edges, light from above, and deliberate space around the main values. */
+:root{--glass:#9abff023;--line:#87b2ea26;--muted:#abc1de;--r:13px}
+.heading h1{font-weight:600;letter-spacing:.042em}
+.heading .el-tag{border-color:#cce4ff42;background:#badcff0d}
+#navigation .el-tabs__header{border-bottom-color:#adcfff26}
+#navigation .el-tabs__item{color:#bed3ee}
+.head-actions .el-button.el-button--default:not(.el-button--text){background:#153e732b;border-color:#abceff4d}
+.filters{background:linear-gradient(105deg,#0e294df2,#0d2446f2);box-shadow:inset 0 1px #c7e4ff08,0 7px 22px #010b1c14}
+.field-label{font-weight:400;color:#cbdcf2}
+.layout .footnote,.layout .scope-note{line-height:1.65}
+.layout .scope-note{color:#9eb6d7}
+.panel,.overview-layout .panels:first-child>.panel{
+ background:linear-gradient(170deg,#122a4c 0%,#0e2140 70%);
+ box-shadow:0 8px 26px #020c1d24,inset 0 1px #cae6ff08
+}
+.panel-head h2{font-weight:600;letter-spacing:.018em}
+.panel-head h2:before{height:15px;width:3px;background:linear-gradient(#9ddbff,#3c8ef6);box-shadow:none}
+.overview-layout .panel-note,.overview-layout .chart-range{font-size:12px;line-height:1.7}
+.overview-layout .panels:first-child .panel-head{padding-bottom:10px}
+.compare-row strong,.comparison-change,.metric strong{font-variant-numeric:tabular-nums}
+.comparison-item h3{font-weight:500;color:#e3edfc}
+.comparison-item .compare-row strong{font-weight:600}
+.comparison-item .note{color:#a8bfdf}
+.comparison-item+.comparison-item{border-left-color:var(--line)}
+.chart svg>line{stroke:#87b5f13b}
+.chart svg>line:first-of-type{stroke:#8dbaff52}
+.chart svg>text{fill:#a7bddb}
+body .data-grid .el-table :is(th,td,.el-table__cell){border-inline-color:transparent!important;border-bottom-color:#83abe51c!important}
+.data-grid .el-table th.el-table__cell,.data-grid .el-table__header tr{background:#153055!important}
+.data-grid .el-table .el-table__row:nth-child(even){background-color:#7bb8ff04!important}
+html:not([data-icon-style=crystal]) .metric{
+ --light:#84caff;--accent:#82c6ff;
+ background:radial-gradient(ellipse 64% 135% at 98% -15%,#2b7be72b,transparent),linear-gradient(112deg,#102b50,#102643 79%);
+ border:1px solid #9fcfff2e;
+ box-shadow:inset 0 1px #d6ecff0e,0 6px 18px #010a1b29
+}
+html:not([data-icon-style=crystal]) .metric:before{display:block;left:auto;right:0;top:0;width:73%;height:1px;background:linear-gradient(90deg,transparent,#94d5ff66 75%,transparent)}
+html:not([data-icon-style=crystal]) .metric:is(:hover,:focus-visible){border-color:#639fe2a8;box-shadow:0 8px 20px #02102954,inset 0 1px #e0efff1c,inset 0 0 36px #1a70e526}
+.metric,.dashboard-kpis .metric{min-height:138px;gap:5px;padding:18px 20px 16px}
+.metric .metric-label{font-size:14px;font-weight:500;color:#dbeaff;letter-spacing:.018em}
+.metric strong,.dashboard-kpis .metric strong{font:600 40px/1.18 var(--num);letter-spacing:-.035em}
+.metric .metric-action{margin-top:auto;line-height:18px}
+html:not([data-icon-style=crystal]) .metric .metric-icon{translate:none;inset:17px 7.5% auto auto;width:clamp(32px,2.7vw,44px)}
+html[data-icon-style=crystal] .metric .metric-icon{width:min(35%,86px);inset:2% 5% auto auto}
+.metric[data-key=previews] .mini-trend{color:var(--series-a)}
+.metric:is([data-key=downloads],[data-key=files]) .mini-trend{color:#60a5ff}
+.metric[data-key=downloaders] .mini-trend{color:#87c2ff}
+.metric[data-key=visitors] .mini-trend{color:#87d2ff}
+.metric[data-key=opens] .mini-trend{color:#6fafff}
+.mini-trend{position:absolute;right:7%;bottom:15px;width:min(47%,166px);height:35px;opacity:.85;transition:opacity .18s;cursor:pointer}
+.mini-trend svg{width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
+.mini-trend.quiet{opacity:.35}
+.mini-trend:not(.quiet):after,.mini-trend.tracking:after{content:"";display:block;position:absolute;left:var(--cursor-x,var(--last-x));top:var(--cursor-y,var(--last-y));width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:currentColor;box-shadow:0 0 0 3px #84bfff20}
+.mini-trend:not(.tracking){--cursor-x:var(--last-x)!important;--cursor-y:var(--last-y)!important}
+.metric:is(:hover,:focus-visible) .mini-trend,.mini-trend.tracking{opacity:1}
+.mini-trend.tracking:after{width:6px;height:6px;background:#fff;box-shadow:0 0 0 2px currentColor}
+.mini-trend.tracking:before{content:"";position:absolute;left:var(--cursor-x);top:0;height:100%;border-left:1px dashed #c6e3ff77}
+@media(max-width:1260px){
+ .metric,.dashboard-kpis .metric{min-height:125px;padding:15px 14px;gap:5px}
+ .metric .metric-label{font-size:13px}
+ .metric strong,.dashboard-kpis .metric strong{font-size:35px}
+ .mini-trend{width:46%;height:28px;bottom:14px}
+ html:not([data-icon-style=crystal]) .metric .metric-icon{inset:19px 7% auto auto;width:31px}
+ html[data-icon-style=crystal] .metric .metric-icon{width:62px;top:13px}
+}
+@media(max-width:1080px){
+ .metric .metric-label{font-size:12px;letter-spacing:0}
+ html[data-icon-style=crystal] .metric .metric-icon{width:58px;top:22px}
+}
+@media(max-width:960px){
+ .metric,.dashboard-kpis .metric{padding:13px 11px;min-height:119px}
+ html:not([data-icon-style=crystal]) .metric .metric-icon{top:42px;width:25px}
+ html[data-icon-style=crystal] .metric .metric-icon{top:32px;width:47px}
+ .metric strong,.dashboard-kpis .metric strong{font-size:31px}
+ .mini-trend{width:42%;height:22px;bottom:12px}
+}
+@media(max-width:760px){
+ .metric,.dashboard-kpis .metric{min-height:115px;gap:5px;padding:12px}
+ html:not([data-icon-style=crystal]) .metric .metric-icon{inset:40px 8% auto auto;width:26px}
+ html:not([data-icon-style=crystal]) .metrics:not(.overview-sharing)>.metric:first-child:nth-last-child(odd) .metric-icon{width:32px;top:17px;right:6%}
+ html[data-icon-style=crystal] .metric .metric-icon{width:46px;top:30px}
+ html[data-icon-style=crystal] .metrics:not(.overview-sharing)>.metric:first-child:nth-last-child(odd) .metric-icon{width:60px;top:5px}
+ .mini-trend{height:22px;width:43%;bottom:11px}
+ .metrics:not(.overview-sharing)>.metric:first-child:nth-last-child(odd) .mini-trend{height:31px;right:6%}
+}
+@media(max-width:355px){.mini-trend{width:39%}.metric .metric-action{gap:2px}.metric .metric-label{font-size:12px}}
+/* Highlight the same measure only. The period comparison keeps its own range. */
+.plot-group :is(.curve,.area,.datum),.chart svg>g:not(.trace)>rect,.dot{transition:opacity .16s,stroke-width .16s}
+.metric:not(:hover) .mini-trend.tracking:after{width:4px;height:4px;box-shadow:0 0 0 1px currentColor}
+.metric:not(:hover) .mini-trend.tracking:before{border-color:#c6e3ff4d}
+#content[data-emphasis=previews] .chart .downloads,#content[data-emphasis=downloads] .chart .previews,
+#content[data-emphasis=previews] .chart svg>g:not(.trace)>rect+rect,#content[data-emphasis=downloads] .chart svg>g:not(.trace)>rect:first-of-type{opacity:.23}
+#content[data-emphasis=previews] .chart .curve.previews,#content[data-emphasis=downloads] .chart .curve.downloads{stroke-width:3}
+#content[data-emphasis=previews] .dot:not(.download),#content[data-emphasis=downloads] .dot.download{box-shadow:0 0 0 4px #7ec6ff33}
+#content[data-emphasis=previews] [data-measure=previews],#content[data-emphasis=downloads] [data-measure=downloads],#content[data-emphasis=downloaders] [data-measure=downloaders]{
+ background-color:#3889f31c;border-radius:9px;box-shadow:inset 0 0 0 1px #7ab9ff55
+}
+.chart .chart-hover.from-spark{opacity:1}
+#content[data-emphasis=previews] .chart-hover.from-spark circle:last-child,#content[data-emphasis=downloads] .chart-hover.from-spark circle:first-of-type{visibility:hidden}
+#series-popup{font-variant-numeric:tabular-nums;max-width:calc(100vw - 16px);white-space:pre-line;box-shadow:0 9px 32px #010d24a6}
+/* A single reveal on mount, without animating any value or changing hit areas. */
+@property --ring-limit{syntax:'<angle>';inherits:false;initial-value:280deg}
+@keyframes plot-path{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade-series{from{opacity:0}}
+@keyframes ring-unfold{from{--ring-limit:0deg}to{--ring-limit:280deg}}
+@keyframes slice-draw{from{clip-path:inset(-6px 100% -6px -6px)}to{clip-path:inset(-6px)}}
+@keyframes glyph-in{from{transform:translateY(4px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes glow-once{0%,100%{opacity:0}32%,76%{opacity:.42}}
+html[data-aurora-motion=on] .metric .metric-icon{animation:glyph-in .55s cubic-bezier(.2,.7,.3,1) calc(var(--sequence,0)*50ms) backwards}
+html[data-aurora-motion=on] .mini-trend{animation:slice-draw .76s cubic-bezier(.25,.62,.32,1) calc(.09s + var(--sequence,0)*45ms) backwards}
+html[data-aurora-motion=on] .chart svg.ready .curve{stroke-dasharray:1 1;animation:plot-path 1.1s cubic-bezier(.14,.52,.32,1) backwards}
+html[data-aurora-motion=on] .chart svg.ready :is(.area,.underlay,.datum){animation:fade-series .54s .66s ease-out backwards}
+html[data-aurora-motion=on] [data-chart-view=rings] .comparison-change:before,
+html[data-aurora-motion=on] [data-chart-view=rings] .comparison-change:after{animation:ring-unfold 1.05s cubic-bezier(.2,.68,.28,1) backwards}
+html[data-aurora-motion=on] [data-chart-view=rings] .comparison-change:after{animation-delay:.1s}
+html[data-aurora-motion=on] [data-chart-view=columns] .chart svg.ready .plot-group{display:none}
+html[data-aurora-motion=off] .metric,html[data-aurora-motion=off] .metric .metric-icon,html[data-aurora-motion=off] .mini-trend{transition:none;transform:none}
+html[data-aurora-motion=off] .metric .metric-icon{animation:none}
 
 </style>
 </head>
@@ -2839,14 +2946,159 @@ const words={"common.total":"共","common.records":"条","pagination.perPage":"�
   tip.hidden=true;tip.id='series-popup';tip.setAttribute('aria-hidden','true');
   document.body.append(tip);
   const dismiss=()=>tip.hidden=true;
-  window.addEventListener('scroll',dismiss,{passive:true,capture:true});
-  document.addEventListener('keydown',dismiss);
+  window.addEventListener('scroll',clearCardTip,{passive:true,capture:true});
+  document.addEventListener('keydown',clearCardTip);
   const NS='http://www.w3.org/2000/svg';
   const element=(parent,tag,attributes={})=>{
     const node=document.createElementNS(NS,tag);
     for(const [k,v] of Object.entries(attributes))node.setAttribute(k,v);
     parent.appendChild(node);return node;
   };
+    // Time slices are for drawing only. The card totals come from the original Vue report.
+  function metricSlices(){
+        const {start:from,end:to} = state.applied;
+    const start = new Date(from);
+    const end = new Date(to);
+    const hourly = from === to;
+    const monthly = end - start >= 60 * dayMs;
+    const bars = new Map();
+    if (hourly) {
+      for (let hour = 0; hour < 24; hour++) {
+        const key = String(hour).padStart(2,"0");
+        bars.set(key,{label:key + ":00", range:from + " " + key + ":00–" + key + ":59", preview:0, download:0});
+      }
+    } else {
+      for (const date = new Date(start); date <= end;) {
+        const day = dateLabel(date);
+        if (monthly) {
+          date.setUTCMonth(date.getUTCMonth() + 1,1);
+          const last = dateLabel(new Date(date.getTime() - dayMs));
+          bars.set(day.slice(0,7),{label:day.slice(0,7),range:day + " 至 " + (last > to ? to : last),preview:0,download:0});
+        } else {
+          date.setUTCDate(date.getUTCDate() + 1);
+          bars.set(day,{label:day.slice(5),range:day,preview:0,download:0});
+        }
+      }
+    }
+
+    const bucket=e=>hourly ? e.time.slice(11,13) : monthly ? e.date.slice(0,7) : e.date;
+    const cells=new Map([...bars].map(([key,{range}])=>[key,{range,rows:[],opens:[],fileEvents:[]}]));
+    if(state.view==='overview'){
+      for(const e of selectedEvents())cells.get(bucket(e)).rows.push(e);
+    }
+    for(const link of selectedShares()){
+      for(const field of ['opens','fileEvents']){
+        for(const e of link[field])cells.get(bucket(e))[field].push(e);
+      }
+    }
+    return [...cells.values()].map(cell=>({
+      range:cell.range,...summarize(cell.rows),...shareTotals([cell])
+    }));
+  }
+  const cardPlots=new WeakMap();
+  let activeCard=null;
+  function finishReveal(container){
+    if(!container?.getAnimations)return;
+    for(const animation of container.getAnimations({subtree:true})){
+      if(animation.playState==='running'&&['plot-path','ring-unfold','fade-series','glow-once','slice-draw','extend','ascend'].includes(animation.animationName))animation.finish();
+    }
+  }
+  function lightCard(button){
+    if(activeCard===button)return;
+    activeCard=button;
+    if(button){
+      main.dataset.emphasis=button.dataset.key;
+      finishReveal(main.querySelector('.overview-layout .panels'));
+    }
+    else delete main.dataset.emphasis;
+  }
+  function followPoint(i){
+    for(const card of main.querySelectorAll('.metric')){
+      const plot=cardPlots.get(card);
+      if(!plot)continue;
+      const xy=plot.positions[i];
+      if(xy){
+        plot.host.style.setProperty('--cursor-x',xy[0]/120*100+'%');
+        plot.host.style.setProperty('--cursor-y',xy[1]/36*100+'%');
+      }
+      plot.host.classList.toggle('tracking',!!xy);
+    }
+  }
+  function clearCardTip(){
+    dismiss();
+    followPoint(-1);
+    main.querySelector('.from-spark')?.classList.remove('from-spark');
+  }
+  function addPlot(card,slices,order){
+    const key=card.dataset.key;
+    const points=slices.map(row=>row[key]);
+    const limit=points.reduce((a,b)=>Math.max(a,b),1);
+    const positions=points.map((v,i)=>[3+114*i/Math.max(1,points.length-1),32-27*v/limit]);
+    const host=document.createElement('span');
+    host.className='mini-trend';
+    host.setAttribute('aria-hidden','true');
+    card.style.setProperty('--sequence',order);
+    card.appendChild(host);
+    const svg=element(host,'svg',{viewBox:'0 0 120 36',preserveAspectRatio:'none',focusable:false});
+    const shade=element(element(svg,'defs'),'linearGradient',{id:'spark-'+key,x1:0,y1:0,x2:0,y2:1});
+    element(shade,'stop',{offset:0,'stop-color':'currentColor','stop-opacity':.33});
+    element(shade,'stop',{offset:1,'stop-color':'currentColor','stop-opacity':.015});
+    const [x0,y0]=positions[0];
+    let curve='M'+x0+' '+y0;
+    for(let i=1;i<positions.length;i++){
+      const [px,py]=positions[i-1], [x,y]=positions[i],h=(x-px)*.38;
+      curve+=' C'+(px+h)+' '+py+' '+(x-h)+' '+y+' '+x+' '+y;
+    }
+    if(points.some(Boolean)){
+      element(svg,'path',{d:curve+' L117 35 L3 35 Z',fill:'url(#spark-'+key+')'});
+    }else host.classList.add('quiet');
+    element(svg,'path',{d:curve,fill:'none',stroke:'currentColor','stroke-width':1.55,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'});
+    const last=positions.at(-1);
+    host.style.setProperty('--last-x',last[0]/120*100+'%');
+    host.style.setProperty('--last-y',last[1]/36*100+'%');
+    const plot={host,positions,revision:ui.revision};
+    cardPlots.set(card,plot);
+    host.addEventListener('pointermove',event=>{
+      if(event.pointerType==='touch')return;
+      const r=host.getBoundingClientRect();
+      const i=Math.max(0,Math.min(points.length-1,Math.round(((event.clientX-r.left)/r.width*120-3)/114*(points.length-1))));
+      followPoint(i);
+      const persons=key==='visitors'||key==='downloaders';
+      tip.textContent=slices[i].range+'\n'+card.querySelector('.metric-label').textContent+'  '+points[i]+(persons?' 人':' 次')+
+        (persons?'\n时段内去重，卡片按全期去重':'');
+      tip.hidden=false;
+      tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,event.clientX-tip.offsetWidth/2))+'px';
+      const bounds=card.getBoundingClientRect();
+      tip.style.top=(bounds.top>tip.offsetHeight+14?bounds.top-tip.offsetHeight-10:bounds.bottom+8)+'px';
+      // Only two series exist in the main chart. Never map people or visits to file counts.
+      if(key==='downloads'||key==='previews'){
+        main.querySelector('.from-spark')?.classList.remove('from-spark');
+        main.querySelectorAll('.chart-hover')[i]?.classList.add('from-spark');
+      }
+    });
+    host.addEventListener('pointerleave',clearCardTip);
+    host.addEventListener('pointerdown',clearCardTip);
+  }
+  function decorateMetrics(){
+    const cards=[...main.querySelectorAll('.metric')];
+    if(activeCard&&!activeCard.isConnected){lightCard(null);clearCardTip()}
+    if(!cards.length)return;
+    let slices;
+    for(const [order,card] of cards.entries()){
+      const old=cardPlots.get(card);
+      if(old?.revision===ui.revision && old.host.isConnected)continue;
+      if(!old){
+        card.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')lightCard(card)});
+        card.addEventListener('pointerleave',()=>{if(activeCard===card&&!card.matches(':focus-visible'))lightCard(null)});
+        card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))lightCard(card)});
+        card.addEventListener('blur',()=>{if(activeCard===card)lightCard(null)});
+      }
+      old?.host.remove();
+      slices??=metricSlices();
+      if(slices.length)addPlot(card,slices,order);
+    }
+  }
+
   function graph(svg){
     if(svg.querySelector('.trace'))return;
     const points=[...svg.querySelectorAll(':scope > g')].map(group=>{
@@ -2862,16 +3114,17 @@ const words={"common.total":"共","common.records":"条","pagination.perPage":"�
     for(let i=0;i<2;i++){
       const color=series[i];
       const gradient=element(defs,'linearGradient',{id:'area'+i,x1:0,x2:0,y1:0,y2:1});
-      element(gradient,'stop',{offset:0,'stop-color':color,'stop-opacity':.38});
+      element(gradient,'stop',{offset:0,'stop-color':color,'stop-opacity':.29});
       element(gradient,'stop',{offset:1,'stop-color':color,'stop-opacity':.025});
       let line='M'+points[0].x+' '+points[0].y[i];
       for(let k=1;k<points.length;k++){
         const a=points[k-1],b=points[k],d=(b.x-a.x)*.36;
         line+='C'+(a.x+d)+' '+a.y[i]+' '+(b.x-d)+' '+b.y[i]+' '+b.x+' '+b.y[i];
       }
-      element(curves,'path',{d:line+' L'+points.at(-1).x+' '+base+' L'+points[0].x+' '+base+'Z',fill:'url(#area'+i+')'});
-      element(curves,'path',{d:line,fill:'none',stroke:color,'stroke-width':5,opacity:.12});
-      element(curves,'path',{d:line,fill:'none',stroke:color,'stroke-width':2.35,'stroke-linecap':'round'});
+      const axis=i?'downloads':'previews';
+      element(curves,'path',{class:'area '+axis,d:line+' L'+points.at(-1).x+' '+base+' L'+points[0].x+' '+base+'Z',fill:'url(#area'+i+')'});
+      element(curves,'path',{class:'underlay '+axis,d:line,fill:'none',stroke:color,'stroke-width':5,opacity:.08});
+      element(curves,'path',{class:'curve '+axis,d:line,pathLength:1,fill:'none',stroke:color,'stroke-width':2.35,'stroke-linecap':'round'});
       // Light follows the exact curve. All point coordinates and hit areas stay fixed.
       if(points.some(pt=>pt.y[i]<base)){
         const trail=element(curves,'g',{class:'line-lights series-'+i});
@@ -2881,24 +3134,27 @@ const words={"common.total":"共","common.records":"条","pagination.perPage":"�
             style:'--start:'+span+'px;--finish:'+(span-100)+'px'});
         }
       }
-      for(let [index,pt] of points.entries())if(pt.y[i]<base){
-        element(curves,'circle',{class:'peak-aura',style:'animation-delay:'+(-.22*index-.93*i)+'s',cx:pt.x,cy:pt.y[i],r:5.6,fill:color,opacity:.2});
-        element(curves,'circle',{cx:pt.x,cy:pt.y[i],r:2.9,stroke:color,'stroke-width':1.8,fill:'#082551'});
+      for(const pt of points)if(pt.y[i]<base){
+        element(curves,'circle',{class:'datum '+axis,cx:pt.x,cy:pt.y[i],r:2.7,stroke:color,'stroke-width':1.6,fill:'#0b2243'});
       }
     }
-    for(const p of points){
+    for(const [index,p] of points.entries()){
       const hit=element(svg,'g',{class:'trace','aria-hidden':true});
       element(hit,'rect',{x:p.x-step/2,y:12,width:step,height:base-4,fill:'transparent'});
       const marks=element(hit,'g',{class:'chart-hover','pointer-events':'none'});
       element(marks,'line',{x1:p.x,x2:p.x,y1:18,y2:base,stroke:'#92bfee','stroke-dasharray':'4 3'});
       p.y.forEach((value,i)=>element(marks,'circle',{cx:p.x,cy:value,r:i?3.4:4.6,stroke:'#fbfdff','stroke-width':1.5,fill:series[i]}));
+      hit.addEventListener('pointerenter',()=>{
+        finishReveal(svg);
+        followPoint(index);
+      });
       hit.addEventListener('pointermove',e=>{
         tip.hidden=false;tip.textContent=p.label.replace('：','\n').replace('，','\n');
         const tx=e.clientX+18;
         tip.style.left=Math.max(6,tx+tip.offsetWidth+10>innerWidth?e.clientX-tip.offsetWidth-18:tx)+'px';
         tip.style.top=Math.max(5,Math.min(innerHeight-tip.offsetHeight-6,e.clientY-tip.offsetHeight/2))+'px';
       });
-      hit.addEventListener('pointerleave',dismiss);
+      hit.addEventListener('pointerleave',clearCardTip);
     }
     svg.classList.add('ready');
   }
@@ -2924,15 +3180,18 @@ const words={"common.total":"共","common.records":"条","pagination.perPage":"�
   }
   function decorate() {
     mountSymbols();
+    decorateMetrics();
     decorateTables();
     const svg=document.querySelector('.chart svg');
     if(svg)graph(svg);
     for(const item of document.querySelectorAll('.comparison-item')){
+      item.dataset.measure=Object.keys(statFields).find(k=>statFields[k]===item.querySelector('h3')?.textContent)||'';
       let value=item.querySelector('.comparison-change'),rows=item.querySelectorAll('.compare-fill');if(!value||rows.length!==2)continue;
       const ratio=n=>(parseFloat(rows[n].style.width)||0)*2.8+'deg';
       value.style.setProperty('--now',ratio(0));value.style.setProperty('--last',ratio(1));
       let light=item.querySelector('.orbit-light');
       if(!light){
+        item.addEventListener('pointerenter',()=>finishReveal(item));
         light=document.createElement('span');
         light.className='orbit-light';
         light.setAttribute('aria-hidden','true');

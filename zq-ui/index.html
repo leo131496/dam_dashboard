@@ -837,6 +837,42 @@ body .panel-head .chart-switch .zq-button.el-button--default:hover:not([aria-pre
 body .el-pagination.is-background .el-pager li.active,body .el-pagination .el-pager li.active{background:var(--milliken)!important;color:#fff!important;border-color:var(--milliken)!important}
 body .el-pagination .el-pager li:not(.active):hover{color:var(--milliken)!important;border-color:var(--milliken)!important}
 body .zq-pagination .total-color{color:var(--milliken)!important}
+/* Date controls stay inside the trend, alongside the view selector. */
+.trend-period,.trend-info{display:flex;gap:8px;align-items:center}
+.trend-period{min-width:0}
+.trend-period .zq-button.trend-week{flex:none;min-width:0;font-size:13px;padding:0 12px!important}
+body .trend-period .trend-week.zq-button.el-button--default[aria-pressed=true]{background:#edf5ff;color:var(--milliken);border-color:#aac8ed}
+.trend-period .trend-dates.el-range-editor{width:258px!important;height:36px!important;padding-inline:8px;min-width:0}
+.trend-dates .el-range-input{min-width:0;font-size:13px;width:41%;color:#253e60}
+.trend-dates .el-range__close-icon{display:none}
+.trend-info{justify-content:space-between;padding:0 20px 7px;flex-wrap:wrap;row-gap:3px}
+.trend-info>.note,.trend-info>.chart-range{padding:0;margin:0;font-size:12px;line-height:20px}
+.trend-info>.note:first-child{color:#415b7c}
+.trend-info .dot{margin-right:6px}
+.trend-info .dot.download{margin-left:12px}
+.comparison-item .compare-row>span,.comparison-dates span{white-space:nowrap}
+[data-chart-view=bars] .comparison-item .compare-row{grid-template-columns:max-content minmax(0,1fr) 32px}
+@container(max-width:635px){
+ .trend-panel .panel-head .trend-period{order:3;flex-basis:100%;gap:8px}
+ .trend-panel .trend-period .trend-dates.el-range-editor{width:auto!important;flex:1}
+ .trend-info{padding-inline:15px}
+}
+@container(max-width:485px){
+ .trend-info{padding-bottom:3px}
+ .trend-info>.chart-range{font-size:11px}
+ .trend-period .zq-button.trend-week{font-size:12px;padding:0 9px!important}
+ .trend-period .trend-dates.el-range-editor{padding-inline:5px}
+ .trend-dates .el-range-input{font-size:12px}
+}
+@container(max-width:345px){
+ .trend-period .zq-button.trend-week{padding:0 6px!important}
+ .trend-panel .panel-head .trend-period{gap:5px}
+ .trend-period .trend-dates.el-range-editor{padding-inline:3px}
+ .trend-dates .el-range__icon{width:17px;margin:0}
+ .trend-info{padding-inline:10px}
+ .trend-info>.note:first-child{font-size:11px}
+ .trend-info .dot.download{margin-left:7px}
+}
 body .zq-dialog .el-dialog{border-radius:10px!important;overflow:hidden;border:0!important}
 body .zq-dialog .el-dialog__title,.dialog-name,.icon-dialog h3{color:var(--type)}
 .icon-dialog .el-dialog{max-width:calc(100vw - 24px);max-height:88vh;display:flex;flex-direction:column}
@@ -1112,7 +1148,8 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
       if(!panel)continue;
       panel.dataset.chartView=view[key];
       if(key==='compare')for(const el of panel.querySelectorAll('.comparison-change')){
-        el.title=(view.compare==='rings'?'外环为本期，内环为上期。':'上方为本期，下方为上期。')+'两期较大值为满刻度。';
+        const [current,previous]=comparisonPeriods[state.comparePeriod];
+        el.title=(view.compare==='rings'?'外环为'+current+'，内环为'+previous+'。':'上方为'+current+'，下方为'+previous+'。')+'两期较大值为满刻度。';
       }
     }
   }
@@ -1133,7 +1170,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
 <script>
   const tabs = { overview:"总览", employee:"员工", dealer:"经销商销售", company:"企业与部门", material:"素材", attachment:"附件", shares:"分享传播", reports:"报表中心" };
   const fixedRoles = { employee:"员工", dealer:"经销商销售" };
-  const comparisonPeriods = { month:"本月对比上月", quarter:"本季度对比上一季度", year:"本年对比上一年" };
+  const comparisonPeriods = { month:["本月","上月"], quarter:["本季度","上季度"], year:["本年","上年"] };
   const periods = { "":"自定义", week:"本周", month:"本月", quarter:"本季度", year:"本年", previousYear:"上一年" };
   const filters = ["start","end","role","company","department","category"];
   let exampleToday = "2026-11-22";
@@ -1870,7 +1907,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
       if(classes.contains("panel-head")){
         const block=el.parentElement;
         const kind=block.querySelector(":scope > .chart")?"trend":block.querySelector(":scope > .comparison-grid")?"compare":"";
-        if(kind)return h(tag,{attrs:attr,class:cls},[...nodes(el),h("dam-chart-choice",{props:{kind}})]);
+        if(kind)return h(tag,{attrs:attr,class:cls},[...nodes(el),kind==="trend"?trendControls(h):null,h("dam-chart-choice",{props:{kind}})]);
       }
       if(tag==="select"){
         const items=[...el.options].map(o=>[o.value,o.label]);
@@ -2043,8 +2080,39 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     }
     return {start:dateLabel(periodStart(exampleToday,period)),end:exampleToday};
   }
-  function chart(rows) {
-    const {start:from,end:to} = state.applied;
+  // The trend owns its dates. All non-date filters come from the applied dashboard query.
+  const recentWeek = () => ({start:dayFromToday(-6),end:today});
+  state.trendRange = recentWeek();
+  function updateTrendRange(value) {
+    if(!Array.isArray(value) || value.length!==2)return;
+    const [start,end]=value;
+    const valid=d=>typeof d==="string" && /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+      Number.isFinite(Date.parse(d)) && dateLabel(new Date(d))===d;
+    if(!valid(start) || !valid(end) || start>end){
+      Vue.prototype.$message.warning("请选择有效的趋势起止日期");
+      return;
+    }
+    if(start===state.trendRange.start && end===state.trendRange.end)return;
+    state.trendRange={start,end};
+    render();
+  }
+  function trendControls(h) {
+    const {start,end}=state.trendRange;
+    const week=recentWeek();
+    const active=start===week.start && end===week.end;
+    return h("div",{class:"trend-period",attrs:{role:"group","aria-label":"分享文件行为趋势日期"}},[
+      h("zq-button",{class:"trend-week",attrs:{type:"default",size:"small","native-type":"button",
+        "aria-pressed":String(active),title:"显示最近 7 天（含今天）"},
+        on:{click:()=>updateTrendRange([week.start,week.end])}},"近 7 天"),
+      h("zq-date-picker",{class:"trend-dates",attrs:{type:"daterange",value:[start,end],
+        "value-format":"yyyy-MM-dd","range-separator":"至",size:"small",clearable:false,editable:true,
+        "start-placeholder":"开始日期","end-placeholder":"结束日期","popper-class":"dam-date-range trend-calendar",
+        "aria-label":"趋势日期范围（独立于顶部日期）"},on:{input:updateTrendRange}})
+    ]);
+  }
+  function chart() {
+    const {start:from,end:to} = state.trendRange;
+    const rows = selectedEvents(from,to);
     const start = new Date(from);
     const end = new Date(to);
     const hourly = from === to;
@@ -2075,7 +2143,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     const points = [...bars.values()];
     const peak = points.reduce((highest,b) => Math.max(highest,b.preview,b.download),1);
     const max = Math.max(4,Math.ceil(peak / 4) * 4);
-    const scope = hourly ? from : from + " 至 " + to;
+    const grain = hourly ? "按小时" : monthly ? "按月" : "按日";
     const width = Math.min(720,Math.max(280,window.innerWidth - 82)), left = 38, top = 22, height = 158, plotWidth = width - left - 14;
     const step = plotWidth / points.length, barWidth = Math.min(16,step * 0.34);
     const grid = Array.from({length:5},(_,index) => {
@@ -2087,16 +2155,20 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     const barsSvg = points.map((point,index) => {
       const center = left + step * (index + 0.5);
       const title = escape(point.range + "：预览发起 " + point.preview + " 次，下载 " + point.download + " 次");
-      return '<g><title>' + title + '</title>' + [["preview",-barWidth-1,"#428de3"],["download",1,"#32935b"]].map(([kind,offset,color]) => {
+      return '<g data-slice="' + escape(point.range) + '"><title>' + title + '</title>' + [["preview",-barWidth-1,"#428de3"],["download",1,"#32935b"]].map(([kind,offset,color]) => {
         const size = point[kind] / max * height;
         return '<rect x="' + (center + offset) + '" y="' + (top + height - size) + '" width="' + barWidth + '" height="' + size + '" rx="2" fill="' + color + '"/>';
-      }).join("") + '</g>' + (ticks.has(index) ? '<text x="' + center + '" y="204" text-anchor="' + (index === 0 ? 'start' : index === points.length - 1 ? 'end' : 'middle') + '">' + point.label + '</text>' : "");
+      }).join("") + '</g>' + (ticks.has(index) ? '<text x="' + center + '" y="204" text-anchor="' + (points.length <= 7 ? 'middle' : index === 0 ? 'start' : index === points.length - 1 ? 'end' : 'middle') + '">' + point.label + '</text>' : "");
     }).join("");
-    return '<p class="note chart-range">' + scope + '（北京时间） · 单位：次 · 完整显示所选日期</p><div class="chart"><svg viewBox="0 0 ' + width + ' 220" role="img" aria-label="分享预览发起和下载次数趋势"><title>分享文件行为趋势，具体数值可展开下方数据表查看</title>' + grid + barsSvg + '</svg></div>' +
+    return '<div class="trend-info"><p class="note"><span class="dot"></span>' + statFields.previews +
+      ' <span class="dot download"></span>' + statFields.downloads + '</p>' +
+      '<span class="note chart-range">' + grain + '统计（北京时间） · 单位：次</span></div>' +
+      '<div class="chart"><svg viewBox="0 0 ' + width + ' 220" role="img" aria-label="分享预览发起和下载次数趋势"><title>分享文件行为趋势，具体数值可展开下方数据表查看</title>' + grid + barsSvg + '</svg></div>' +
       '<details class="trend-data"><summary>查看各时段数据</summary>' + table(["时段",statFields.previews,statFields.downloads],points.map(point => [point.range,point.preview,point.download])) + '</details>';
   }
   function comparisonPanel() {
     const period = state.comparePeriod;
+    const [currentName,previousName] = comparisonPeriods[period];
     const end = new Date(state.applied.end);
     const currentStart = periodStart(end,period);
     const previousLast = new Date(currentStart.getTime() - dayMs);
@@ -2105,19 +2177,19 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     const current = summarize(selectedEvents(dateLabel(currentStart),dateLabel(end)));
     const previous = summarize(selectedEvents(dateLabel(previousStart),dateLabel(previousEnd)));
     const items = Object.entries(comparisonPeriods).map(([key,label]) =>
-      '<option value="' + key + '"' + (key === period ? " selected" : "") + ">" + label + "</option>").join("");
+      '<option value="' + key + '"' + (key === period ? " selected" : "") + ">" + label.join("对比") + "</option>").join("");
     const comparisons = Object.keys(statFields).map(key => {
       const now = current[key], before = previous[key];
       const change = before ? 100 * (now-before) / before : null;
       const rate = change === null ? "—" : (change > 0 ? "+" : "") + change.toFixed(1) + "%";
       const scale = Math.max(now,before,1);
       const bar = (label,value,previous) => '<div class="compare-row"><span>' + label + '</span><div class="compare-track"><div class="compare-fill' + (previous ? ' previous' : '') + '" style="width:' + value/scale*100 + '%"></div></div><strong>' + value + '</strong></div>';
-      return '<div class="comparison-item"><h3>' + statFields[key] + '</h3>' + bar("本期",now,false) + bar("上期",before,true) +
-        '<p class="comparison-change">' + rate + '</p><p class="note">' + (before ? "较上期变化" : "上期为 0，暂不计算增长率") + '</p></div>';
+      return '<div class="comparison-item"><h3>' + statFields[key] + '</h3>' + bar(currentName,now,false) + bar(previousName,before,true) +
+        '<p class="comparison-change">' + rate + '</p><p class="note">' + (before ? "较" + previousName + "变化" : previousName + "为 0，增长率不适用") + '</p></div>';
     }).join("");
     return '<section class="panel"><div class="panel-head"><h2>周期累计对比</h2><select id="compare-period" aria-label="对比周期">' + items +
-      '</select></div><p class="note panel-note">截至查询结束日，比较两期累计；独立于顶部查询开始日。</p><div class="comparison-dates note"><span><i class="comparison-key" aria-hidden="true"></i>本期 ' + dateLabel(currentStart) + " 至 " + dateLabel(end) +
-      '</span><span><i class="comparison-key previous" aria-hidden="true"></i>上期 ' + dateLabel(previousStart) + " 至 " + dateLabel(previousEnd) +
+      '</select></div><p class="note panel-note">以顶部查询结束日为准，比较同期累计值。</p><div class="comparison-dates note"><span><i class="comparison-key" aria-hidden="true"></i>' + currentName + ' ' + dateLabel(currentStart) + " 至 " + dateLabel(end) +
+      '</span><span><i class="comparison-key previous" aria-hidden="true"></i>' + previousName + ' ' + dateLabel(previousStart) + " 至 " + dateLabel(previousEnd) +
       '</span></div><div class="comparison-grid">' + comparisons + '</div></section>';
   }
   function attachmentTable(rows) {
@@ -2341,8 +2413,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
       const metrics = Object.fromEntries(Object.entries(statFields).map(([key,label]) => [key,[label]]));
       const cards = metricCards(summarize(rows),"metric",metrics);
       const sharing=metricCards(shareTotals(selectedShares()),"overviewShareMetric",{visitors:shareMetrics.visitors,opens:shareMetrics.opens});
-      const trend = '<section class="panel"><div class="panel-head"><h2>分享文件行为趋势</h2></div><p class="note"><span class="dot"></span>' +
-        statFields.previews + ' <span class="dot download"></span>' + statFields.downloads + '</p>' + chart(rows) + "</section>";
+      const trend = '<section class="panel trend-panel"><div class="panel-head"><h2>分享文件行为趋势</h2></div>' + chart() + "</section>";
       const popular = '<section class="panel"><div class="panel-head"><h2>热门素材</h2></div>' +
         listing(rows,"material",{limit:5,remember:true,compact:true}) + "</section>";
       const attachments = '<section class="panel overview-attachments"><div class="panel-head"><h2>附件使用 Top 5</h2><button type="button" class="link" data-view="attachment">查看全部附件 ›</button></div>' + attachmentTable(rows) + "</section>";
@@ -2604,10 +2675,10 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
         guideMetrics.visitors,guideMetrics.opens
       ]],
       ["趋势、排行与周期",[
-        ["分享文件行为趋势","按所选范围和筛选统计预览发起次数和下载次数。单日按小时，起止日期相差 60 天及以上按月，其余按日；图表完整显示所选区间，下方可展开各时段数据。"],
+        ["分享文件行为趋势","趋势日期单独设置，默认显示最近 7 天（含今天，按北京时间）。选择日期后，图表和下方各时段数据同步更新。人员、企业、部门和素材分类沿用顶部已查询的条件。单日按小时，起止日期相差 60 天及以上按月，其余按日。"],
         ["热门素材和附件统计","热门素材按分享文件下载次数取前 5 条。附件统计先按分享文件下载次数、再按分享页预览发起次数取前 5 项。"],
         ["企业使用排行","按实际行为人可关联的当前组织，统计分享页预览发起次数、分享文件下载次数和分享下载人数。"],
-        ["周期累计对比","独立于查询开始日：从查询结束日所在月、季度或年的第一天累计到结束日，上期从对应周期起点取相同天数，最多到上期末。条形图分别展示两期数值，变化率另行计算；上期为 0 时显示「—」。"]
+        ["周期累计对比","月、季度、年均按顶部查询结束日所在周期计算，和趋势图日期无关。从周期首日累计到查询结束日，前一个周期取相同天数，最多到该周期末。对比基数为 0 时，变化率显示「—」。"]
       ]]
     ],
     employee:[
@@ -3051,11 +3122,11 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     }
     else delete main.dataset.emphasis;
   }
-  function followPoint(i){
+  function followPoint(range){
     for(const card of main.querySelectorAll('.metric')){
       const plot=cardPlots.get(card);
       if(!plot)continue;
-      const xy=plot.positions[i];
+      const xy=plot.byRange.get(range);
       if(xy){
         plot.host.style.setProperty('--cursor-x',xy[0]/120*100+'%');
         plot.host.style.setProperty('--cursor-y',xy[1]/36*100+'%');
@@ -3065,7 +3136,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
   }
   function clearCardTip(){
     dismiss();
-    followPoint(-1);
+    followPoint(null);
     main.querySelector('.from-spark')?.classList.remove('from-spark');
   }
   function addPlot(card,slices,order){
@@ -3095,13 +3166,15 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     const last=positions.at(-1);
     host.style.setProperty('--last-x',last[0]/120*100+'%');
     host.style.setProperty('--last-y',last[1]/36*100+'%');
-    const plot={host,positions,revision:ui.revision};
+    // The card and the trend can use different dates or time units.
+    const byRange=new Map(slices.map((row,i)=>[row.range,positions[i]]));
+    const plot={host,byRange,revision:ui.revision};
     cardPlots.set(card,plot);
     host.addEventListener('pointermove',event=>{
       if(event.pointerType==='touch')return;
       const r=host.getBoundingClientRect();
       const i=Math.max(0,Math.min(points.length-1,Math.round(((event.clientX-r.left)/r.width*120-3)/114*(points.length-1))));
-      followPoint(i);
+      followPoint(slices[i].range);
       const persons=key==='visitors'||key==='downloaders';
       tip.textContent=slices[i].range+'\n'+card.querySelector('.metric-label').textContent+'  '+points[i]+(persons?' 人':' 次')+
         (persons?'\n时段内去重，卡片按全期去重':'');
@@ -3112,7 +3185,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
       // Only two series exist in the main chart. Never map people or visits to file counts.
       if(key==='downloads'||key==='previews'){
         main.querySelector('.from-spark')?.classList.remove('from-spark');
-        main.querySelectorAll('.chart-hover')[i]?.classList.add('from-spark');
+        main.querySelector('.chart-hover[data-slice="'+CSS.escape(slices[i].range)+'"]')?.classList.add('from-spark');
       }
     });
     host.addEventListener('pointerleave',clearCardTip);
@@ -3143,7 +3216,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     const points=[...svg.querySelectorAll(':scope > g')].map(group=>{
       const [a,b]=group.querySelectorAll('rect'); if(!a||!b)return;
       const x=(a.x.baseVal.value+a.width.baseVal.value+b.x.baseVal.value)/2;
-      return {x,y:[a.y.baseVal.value,b.y.baseVal.value],label:group.querySelector('title')?.textContent};
+      return {x,y:[a.y.baseVal.value,b.y.baseVal.value],range:group.dataset.slice,label:group.querySelector('title')?.textContent};
     }).filter(Boolean);
     if(!points.length)return;
     const frame=svg.querySelector('line'),base=frame.y1.baseVal.value;
@@ -3177,15 +3250,15 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
         element(curves,'circle',{class:'datum '+axis,cx:pt.x,cy:pt.y[i],r:2.7,stroke:color,'stroke-width':1.6,fill:'#ffffff'});
       }
     }
-    for(const [index,p] of points.entries()){
+    for(const p of points){
       const hit=element(svg,'g',{class:'trace','aria-hidden':true});
       element(hit,'rect',{x:p.x-step/2,y:12,width:step,height:base-4,fill:'transparent'});
-      const marks=element(hit,'g',{class:'chart-hover','pointer-events':'none'});
+      const marks=element(hit,'g',{class:'chart-hover','data-slice':p.range,'pointer-events':'none'});
       element(marks,'line',{x1:p.x,x2:p.x,y1:18,y2:base,stroke:'#92bfee','stroke-dasharray':'4 3'});
       p.y.forEach((value,i)=>element(marks,'circle',{cx:p.x,cy:value,r:i?3.4:4.6,stroke:'#fbfdff','stroke-width':1.5,fill:series[i]}));
       hit.addEventListener('pointerenter',()=>{
         finishReveal(svg);
-        followPoint(index);
+        followPoint(p.range);
       });
       hit.addEventListener('pointermove',e=>{
         tip.hidden=false;tip.textContent=p.label.replace('：','\n').replace('，','\n');

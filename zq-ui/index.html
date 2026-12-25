@@ -940,6 +940,57 @@ body .icon-dialog .glyph-row .zq-button.el-button--default[aria-pressed=true]{ba
 }
 
 </style>
+<style id="dam-requirements">
+.dam-reading{overflow:hidden}
+#dam-reader{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;border:0;padding:0;background:#f3f6fa;color:#172f4b}
+#dam-reader[open]{display:flex;flex-direction:column}
+#dam-reader iframe{border:0;flex:1 1 auto;width:100%;min-height:0}
+#dam-reader .reader-load{margin:auto;color:#526981}
+#dam-reader .reader-load button{padding:6px 13px;border:1px solid #ccd9e8;background:#fff;border-radius:5px;color:#00378c}
+.reader-nav,.reader-nav>div,.reader-nav a,.reader-nav button{display:flex;align-items:center}
+.reader-nav{flex:none;gap:18px;background:var(--milliken,#00378c);padding:9px clamp(12px,2vw,34px);font-size:14px;color:white}
+.reader-nav>div{margin-left:auto;gap:5px}
+.reader-nav button,.reader-nav a{gap:6px;cursor:pointer;background:transparent;border:1px solid transparent;line-height:1.4;min-height:34px;font:inherit;color:#fff;white-space:nowrap;text-decoration:none;padding:5px 10px;border-radius:5px}
+.reader-nav .reader-back,.reader-nav a{border-color:#ffffff80}
+.reader-nav :is(button,a):hover{background:#ffffff20}
+.reader-nav :is(button,a):focus-visible{outline:2px solid white}
+.reader-nav strong{font-size:16px}
+@media(min-width:761px) and (max-width:1050px){
+ .head .head-actions{gap:6px;flex-wrap:nowrap}
+ .head .head-actions .el-button:not(.el-button--text){padding-inline:8px!important;min-width:0;font-size:12px;white-space:nowrap}
+ .head .head-actions :is(#guide,#requirements,#export) i{display:none}
+ .head .head-actions :is(#guide,#requirements,#export) span{margin-left:0}
+}
+@media(min-width:761px) and (max-width:895px){
+ .head .heading{gap:7px}
+ .head .heading h1{font-size:19px}
+ .head .heading .el-tag{padding-inline:5px}
+ .head .head-actions .el-button:not(.el-button--text){padding-inline:5px!important}
+ .head .motion-option{gap:4px}
+}
+@media(max-width:760px){
+ .head .head-actions #requirements.el-button{position:absolute;right:0;top:18px;margin:0;padding-inline:10px!important}
+ .reader-nav strong{display:none}
+ .reader-nav{padding:7px 10px;gap:2px;font-size:13px}
+ .reader-nav>div{gap:2px}
+ .reader-nav button,.reader-nav a{padding:5px 7px;gap:2px}
+}
+@media(max-width:440px){
+ .head .head-actions #requirements i,.reader-nav a i{display:none}
+ .head .head-actions #requirements span{margin-left:0}
+ .head .heading{gap:6px}
+ .head .heading .el-tag{padding-inline:4px}
+ .head .heading h1{font-size:18px;letter-spacing:0}
+ .head .heading:before{width:24px}
+}
+@media(max-width:360px){
+ .head .heading:before{display:none}
+ .head .heading .el-tag:before{display:none}
+ .head .heading h1{font-size:17px}
+ .reader-nav{font-size:12px;padding:6px}
+ .reader-nav button,.reader-nav a{padding:4px}
+}
+</style>
 </head>
 <body>
 <div id="dashboard"></div>
@@ -1764,6 +1815,65 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
     return h("zq-select",{props:{width:"100%"},attrs:{size:"small",value,placeholder:"全部",...attrs},on:{input:change}},
       items.map(([id,label])=>h("el-option",{key:String(id),props:{label,value:id}})));
   }
+  // Read-only documentation. Keep the live dashboard mounted while the reader is open.
+  function requirementsPage(){
+    const sections={
+      overview:'O1',employee:{use:'E1',visits:'E2'},dealer:{use:'D1',published:'D2'},
+      company:'C1',material:{use:'M1',collect:'M2'},attachment:{behavior:'A1',selection:'A2'},
+      shares:{links:'S1',files:'S2',users:'S3',chain:'S4',behavior:'S5',flow:'S6'},
+      reports:{words:'R1',links:'R2',dealer:'R3',history:'R4'}
+    };
+    const section=sections[state.view];
+    const sub={...groupView,attachment:state.attachmentView,shares:state.shareView,reports:reportView}[state.view];
+    return (typeof section==='string'?section:section?.[sub])||'NAV';
+  }
+  function openRequirements(){
+    if(document.getElementById('dam-reader'))return;
+    const code=requirementsPage(),inline=document.getElementById('dam-inline-spec');
+    const url='requirements.html?v=1.1',reader=document.createElement('dialog');
+    reader.id='dam-reader';
+    reader.setAttribute('aria-label','需求说明书');
+    reader.innerHTML='<div class="reader-nav"><button type="button" class="reader-back" autofocus><i class="el-icon-arrow-left" aria-hidden="true"></i> 返回看板</button><strong>需求说明书</strong><div><button type="button" data-page="top">全文目录</button><button type="button" data-page="current">当前页需求</button><a download="美利肯素材中心数据看板-需求说明书.html"><i class="el-icon-download" aria-hidden="true"></i> 下载全文</a></div></div><div class="reader-load" role="status">正在打开需求说明书…</div><iframe hidden title="看板需求说明书正文"></iframe>';
+    const frame=reader.querySelector('iframe'),download=reader.querySelector('a'),status=reader.querySelector('.reader-load');
+    const embedded=inline?JSON.parse(inline.textContent):'';
+    download.href=inline?URL.createObjectURL(new Blob([embedded],{type:'text/html;charset=utf-8'})):url;
+    if(!inline&&location.protocol==='file:')download.onclick=e=>{
+      e.preventDefault();
+      if(ready)frame.contentWindow.postMessage('dam-book-save','*');
+    };
+    frame.name='dam-reader-'+code;
+    reader.querySelector('.reader-back').onclick=()=>reader.close();
+    let ready=false;
+    const jump=section=>{
+      if(!ready)return;
+      frame.contentWindow.postMessage({type:'dam-book-jump',section},'*');
+    };
+    for(const btn of reader.querySelectorAll('[data-page]'))btn.onclick=()=>jump(btn.dataset.page==='top'?'top':code);
+    const receive=e=>{
+      if(e.source!==frame.contentWindow)return;
+      if(e.data==='dam-book-escape')reader.close();
+      if(e.data==='dam-book-ready'){
+        clearTimeout(timer); ready=true; status.remove();frame.hidden=false;jump(code);
+      }
+    };
+    window.addEventListener('message',receive);
+    const timer=setTimeout(()=>{
+      status.textContent='暂时无法加载说明书。';
+      const retry=document.createElement('button');retry.type='button';retry.textContent='重试';
+      retry.onclick=()=>{reader.close();reader.addEventListener('close',()=>openRequirements(),{once:true})};
+      status.appendChild(retry);
+    },18000);
+    reader.addEventListener('close',()=>{
+      clearTimeout(timer);window.removeEventListener('message',receive);
+      document.documentElement.classList.remove('dam-reading');
+      if(inline)URL.revokeObjectURL(download.href);
+      reader.remove();document.getElementById('requirements')?.focus({preventScroll:true});
+    },{once:true});
+    document.body.appendChild(reader);
+    document.documentElement.classList.add('dam-reading');
+    reader.showModal();
+    if(inline)frame.srcdoc=embedded;else frame.src=url;
+  }
   const Header={
     render(h){
       const f=ui.draft,v=ui.view;
@@ -1797,7 +1907,7 @@ var _e={render:function(){var e=this,t=e.$createElement,a=e._self._c||t;return a
       return h("section",{class:"page"},[
         h("header",{class:"head"},[
           h("div",{class:"heading"},[h("h1","素材中心数据看板"),h("el-tag",{props:{size:"small",type:"warning",effect:"plain"}},"演示数据")]),
-          h("div",{class:"head-actions"},[h("dam-preferences"),button("guide","指标口径","info","default",()=>showDetail("guide")),history?null:button("export","导出"+ui.exportName,"download","primary",exportCurrent)])]),
+          h("div",{class:"head-actions"},[h("dam-preferences"),button("guide","指标口径","info","default",()=>showDetail("guide")),button("requirements","需求说明书","document","default",openRequirements),history?null:button("export","导出"+ui.exportName,"download","primary",exportCurrent)])]),
         tabGroup(h,Object.entries(tabs),v,id=>switchTab({view:id}),{id:"navigation","aria-label":"统计视图"}),
         history?null:h("form",{class:"filters",attrs:{id:"filters"},on:{submit:e=>{e.preventDefault();applyQueries()}}},
           [...fields,h("div",{class:"actions"},[button("query","查询","search","primary"),button("reset","重置","refresh-left","default",resetFilters)])]),

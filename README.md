@@ -4,6 +4,17 @@
 
 zq-ui 浅色版采用美利肯蓝（`#00378C`）页头，趋势图和周期对比用深浅蓝区分两组数据。查询、导出及控件选中状态保留 zq-ui 主题橙（`#FF724F`）。浅色版与极光深色版保留全部八个模块，采用相同的演示数据、统计口径和导出规则。
 
+## 需求说明书
+
+打开浅色版，点击页头「需求说明书」即可查看当前业务页的说明。选择「全文目录」浏览其他模块，点「当前页需求」回到进入时的章节。点「返回看板」后，原有筛选、排序和页签保持不变。
+
+**[在线阅读完整说明书](https://leo131496.github.io/dam_dashboard/zq-ui/requirements.html)**　｜　[查看 Markdown 版](zq-ui/requirements.md)
+
+- [业务场景](https://leo131496.github.io/dam_dashboard/zq-ui/requirements.html#GOAL)覆盖 8 个模块和 20 个页面状态。可按按钮、字段名或编号搜索，放大配图，复制当前检索结果或打印。
+- [跨页面核对示例](https://leo131496.github.io/dam_dashboard/zq-ui/requirements.html#CHECK)解释人员身份、去重、时间范围和累计规则。[导出清单](https://leo131496.github.io/dam_dashboard/zq-ui/requirements.html#XD)逐项列出 27 个导出入口和字段顺序。
+- [验收用例](https://leo131496.github.io/dam_dashboard/zq-ui/requirements.html#AT)包含操作步骤和预期结果。[待确认事项](https://leo131496.github.io/dam_dashboard/zq-ui/requirements.html#Q)单独列出，供正式开发前评审。
+- 点击「下载全文」保存含配图的离线 HTML。直接下载本仓库演示时，请将 `zq-ui/index.html` 和 `zq-ui/requirements.html` 放在同一文件夹内。
+
 ## 图标和图表操作
 
 - 浅色版首次打开时默认使用立体图标，已保存的选择会继续生效。在顶部打开“图标设置”，可切换双色、线框或立体风格。五个指标各有三种图案，选择后点“应用”。点击指标卡可查看明细。
